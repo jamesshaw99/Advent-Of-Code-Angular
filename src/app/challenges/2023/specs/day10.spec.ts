@@ -3,15 +3,22 @@ import { year2023day10 } from '../day10';
 describe('2023 day10', () => {
   describe('part1', () => {
     it('finds the number of steps to the point farthest along the loop from the start', () => {
+      // Arrange
       const dayInstance = new year2023day10();
       dayInstance.input = ['.....', '.S-7.', '.|.|.', '.L-J.', '.....'];
       dayInstance.preChallenge();
-      expect(dayInstance.part1()).toBe('Steps to farthest point: 4');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Steps to farthest point: 4');
     });
   });
 
   describe('part2', () => {
     it('counts the tiles enclosed by the loop', () => {
+      // Arrange
       const dayInstance = new year2023day10();
       dayInstance.input = [
         '...........',
@@ -26,7 +33,12 @@ describe('2023 day10', () => {
       ];
       dayInstance.preChallenge();
       dayInstance.part1();
-      expect(dayInstance.part2()).toBe('Tiles enclosed by the loop: 4');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Tiles enclosed by the loop: 4');
     });
   });
 });

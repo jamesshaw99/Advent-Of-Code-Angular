@@ -14,36 +14,64 @@ describe('2018 day11', () => {
       [217, 196, 39, 0],
       [101, 153, 71, 4],
     ])('computes the power level at (%i,%i) for serial %i as %i', (x, y, serial, expected) => {
+      // Act
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      expect((instance as any).powerLevel(x, y, serial)).toBe(expected);
+      const result = (instance as any).powerLevel(x, y, serial);
+
+      // Assert
+      expect(result).toBe(expected);
     });
   });
 
   describe('part1', () => {
     it('finds the 3x3 square with the largest total power (serial 18)', () => {
+      // Arrange
       instance.input = ['18'];
       instance.preChallenge();
-      expect(instance.part1()).toBe('33,45');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('33,45');
     });
 
     it('finds the 3x3 square with the largest total power (serial 42)', () => {
+      // Arrange
       instance.input = ['42'];
       instance.preChallenge();
-      expect(instance.part1()).toBe('21,61');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('21,61');
     });
   });
 
   describe('part2', () => {
     it('finds the square of any size with the largest total power (serial 18)', () => {
+      // Arrange
       instance.input = ['18'];
       instance.preChallenge();
-      expect(instance.part2()).toBe('90,269,16');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('90,269,16');
     });
 
     it('finds the square of any size with the largest total power (serial 42)', () => {
+      // Arrange
       instance.input = ['42'];
       instance.preChallenge();
-      expect(instance.part2()).toBe('232,251,12');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('232,251,12');
     });
   });
 });

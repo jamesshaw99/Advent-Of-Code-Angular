@@ -17,6 +17,7 @@ describe('2021 day11', () => {
   let dayInstance: year2021day11;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day11();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -24,13 +25,21 @@ describe('2021 day11', () => {
 
   describe('part1', () => {
     it('counts the total number of flashes after 100 steps', () => {
-      expect(dayInstance.part1()).toBe('Total number of flashes after 100 steps: 1656');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total number of flashes after 100 steps: 1656');
     });
   });
 
   describe('part2', () => {
     it('finds the first step where all octopuses flash simultaneously', () => {
-      expect(dayInstance.part2()).toBe('All flash after 195 steps');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('All flash after 195 steps');
     });
   });
 });

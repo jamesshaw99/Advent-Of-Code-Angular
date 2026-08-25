@@ -12,6 +12,7 @@ describe('2021 day9', () => {
   let dayInstance: year2021day9;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day9();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -19,13 +20,21 @@ describe('2021 day9', () => {
 
   describe('part1', () => {
     it('sums the risk levels of all low points', () => {
-      expect(dayInstance.part1()).toBe('Total risk: 15');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total risk: 15');
     });
   });
 
   describe('part2', () => {
     it('multiplies together the sizes of the three largest basins', () => {
-      expect(dayInstance.part2()).toBe('Product of the three largest basins: 1134');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Product of the three largest basins: 1134');
     });
   });
 });

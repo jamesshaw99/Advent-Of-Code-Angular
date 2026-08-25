@@ -4,6 +4,7 @@ describe('2019 day15', () => {
   let instance: year2019day15;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2019day15();
 
     const program =
@@ -17,13 +18,21 @@ describe('2019 day15', () => {
 
   describe('part1', () => {
     it('finds the shortest path to the oxygen system (2 steps east)', async () => {
-      expect(await instance.part1()).toBe('Shortest Path to oxygen: 2');
+      // Act
+      const result = await instance.part1();
+
+      // Assert
+      expect(result).toBe('Shortest Path to oxygen: 2');
     });
   });
 
   describe('part2', () => {
     it('finds how long oxygen takes to fill the reachable corridor (3 minutes)', async () => {
-      expect(await instance.part2()).toBe('Minutes for oxygen to spread: 3');
+      // Act
+      const result = await instance.part2();
+
+      // Assert
+      expect(result).toBe('Minutes for oxygen to spread: 3');
     });
   });
 });

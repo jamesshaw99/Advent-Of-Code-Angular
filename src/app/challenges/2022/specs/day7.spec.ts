@@ -30,19 +30,28 @@ describe('2022 day7', () => {
   let dayInstance: year2022day7;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day7();
     dayInstance.input = officialInput;
   });
 
   describe('part1', () => {
     it('sums the total size of directories no larger than 100000', () => {
-      expect(dayInstance.part1()).toBe('sum of sub 100000 directories: 95437');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('sum of sub 100000 directories: 95437');
     });
   });
 
   describe('part2', () => {
     it('finds the smallest directory that frees up enough space when deleted', () => {
-      expect(dayInstance.part2()).toBe('Size of smallest directory to delete: 24933642');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Size of smallest directory to delete: 24933642');
     });
   });
 });

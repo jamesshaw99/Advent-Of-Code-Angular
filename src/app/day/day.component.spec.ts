@@ -33,6 +33,7 @@ describe('DayComponent', () => {
     }
 
     beforeEach(async () => {
+        // Arrange
         mockRunnerService = {
             runChallenge: vi.fn().mockName("RunnerService.runChallenge")
         } as unknown as MockedObject<RunnerService>;
@@ -62,11 +63,13 @@ describe('DayComponent', () => {
     });
 
     it('should create', () => {
+        // Assert
         expect(component).toBeTruthy();
     });
 
     describe('ngOnInit', () => {
         it('should fetch challenge info and run challenge on init', async () => {
+            // Arrange
             const challengeInfo = {
                 title: 'Test Challenge',
                 part1Description: 'Part 1 Description',
@@ -77,10 +80,12 @@ describe('DayComponent', () => {
             const result = { part1: 'Part 1 Result', part2: 'Part 2 Result', timePart1: 0, timePart2: 0 };
             mockRunnerService.runChallenge.mockResolvedValue(result);
 
+            // Act
             fixture.detectChanges();
             mockParams.next({ year: 2023, day: 5 });
             await flushPromises();
 
+            // Assert
             expect(latestVm().year).toBe(2023);
             expect(latestVm().day).toBe(5);
             expect(latestVm().challengeInfo).toEqual(challengeInfo);
@@ -90,11 +95,11 @@ describe('DayComponent', () => {
         });
 
         it('should stop reflecting a previous day once navigation switches to a new one', async () => {
+            // Arrange
             const infoFor5 = { title: 'Day 5', part1Description: '5a', part2Description: '5b' };
             const infoFor6 = { title: 'Day 6', part1Description: '6a', part2Description: '6b' };
             mockChallengeInfoService.getChallengeInfo.mockImplementation((_year, day) => of(day === 5 ? infoFor5 : infoFor6));
 
-            // runChallenge for day 5 never resolves within this test, simulating a slow/abandoned computation.
             let resolveDay5!: (value: {
                 part1: string;
                 part2: string;
@@ -113,24 +118,25 @@ describe('DayComponent', () => {
                 ? day5Promise
                 : Promise.resolve({ part1: 'Day 6 result A', part2: 'Day 6 result B', timePart1: 0, timePart2: 0 }));
 
+            // Act
             fixture.detectChanges();
             mockParams.next({ year: 2023, day: 5 });
             await flushPromises();
 
-            // Navigate away to day 6 before day 5's challenge finishes running.
             mockParams.next({ year: 2023, day: 6 });
             await flushPromises();
 
-            // Day 5's result finally resolves late — it should not leak into the current (day 6) view.
             resolveDay5({ part1: 'Stale day 5 result A', part2: 'Stale day 5 result B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
+            // Assert
             expect(latestVm().day).toBe(6);
             expect(latestVm().challengeInfo).toEqual(infoFor6);
             expect(latestVm().result).toEqual({ part1: 'Day 6 result A', part2: 'Day 6 result B', timePart1: 0, timePart2: 0 });
         });
 
         it('should stop updating vm$ after the component is destroyed', async () => {
+            // Arrange
             mockChallengeInfoService.getChallengeInfo.mockReturnValue(of({ title: 'Test Challenge', part1Description: '', part2Description: '' }));
             let resolveResult!: (value: {
                 part1: string;
@@ -145,17 +151,21 @@ describe('DayComponent', () => {
             await flushPromises();
 
             const vmBeforeDestroy = latestVm();
+
+            // Act
             fixture.destroy();
 
             resolveResult({ part1: 'Late result A', part2: 'Late result B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
+            // Assert
             expect(latestVm()).toEqual(vmBeforeDestroy);
         });
     });
 
     describe('goBack', () => {
         it('should navigate back to the current year view on goBack', async () => {
+            // Arrange
             mockChallengeInfoService.getChallengeInfo.mockReturnValue(of({ title: 'Test Challenge', part1Description: '', part2Description: '' }));
             mockRunnerService.runChallenge.mockResolvedValue({ part1: 'a', part2: 'b', timePart1: 0, timePart2: 0 });
 
@@ -163,8 +173,10 @@ describe('DayComponent', () => {
             mockParams.next({ year: 2023, day: 5 });
             await flushPromises();
 
+            // Act
             component.goBack();
 
+            // Assert
             expect(mockRouter.navigate).toHaveBeenCalledWith(['/year/2023']);
         });
     });

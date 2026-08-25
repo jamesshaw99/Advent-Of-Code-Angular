@@ -2,9 +2,18 @@ import { ProgramExecutor } from './program-executor';
 
 const STEP_BUDGET = 1000;
 
+/**
+ * A network of Intcode machines (day 23's NAT puzzle) addressed 0..n-1, where each
+ * node's output triples are routed as `(destinationAddress, x, y)` packets to other
+ * nodes, or to a NAT relay at address 255 when the network goes idle.
+ */
 export class Cluster {
   private nodes: ProgramExecutor[] = [];
 
+  /**
+   * @param program The Intcode program source, loaded identically onto every node.
+   * @param nodesAmount Number of nodes to boot, each pre-seeded with its own address as input.
+   */
   constructor(program: string, nodesAmount: number) {
     for (let i = 0; i < nodesAmount; i++) {
       const node = new ProgramExecutor(program);
@@ -31,6 +40,14 @@ export class Cluster {
     return this.nodes.length;
   }
 
+  /**
+   * Drives every node forward in rounds, forwarding output packets to their addressed
+   * node (or capturing them as the latest NAT packet when addressed to 255). When a
+   * full round produces no packets at all, the network is idle: the last NAT packet is
+   * resent to node 0, which is how the simulation continues past a dead end.
+   * @param onNatReceive Called whenever the NAT (address 255) receives a packet; return `true` to stop the run.
+   * @param onIdleResend Called just before an idle-triggered resend to node 0; return `true` to stop the run.
+   */
   async runNetwork(
     onNatReceive: (x: number, y: number) => boolean,
     onIdleResend?: (x: number, y: number) => boolean

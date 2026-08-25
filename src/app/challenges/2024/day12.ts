@@ -111,12 +111,10 @@ export class year2024day12 extends day {
     for (const cellKey of region.cells) {
       const [row, col] = cellKey.split(',').map(Number);
 
-      // Check each direction for this cell
       for (const [dr, dc] of this.directions) {
         const adjRow = row + dr;
         const adjCol = col + dc;
 
-        // If adjacent cell is outside bounds or different plant type, it contributes to perimeter
         if (
           !this.isValidCell(adjRow, adjCol) ||
           this.grid[adjRow][adjCol] !== region.plantType
@@ -129,6 +127,14 @@ export class year2024day12 extends day {
     return perimeter;
   }
 
+  /**
+   * Counts a region's sides by counting its corners instead (a polygon always has
+   * equally many sides as corners). Every grid-line intersection touching the region
+   * is checked once via {@link countCornersAtPoint}, so shared corners between cells
+   * aren't double-counted.
+   * @param region Region to measure.
+   * @returns The number of distinct straight-line sides bounding the region.
+   */
   calculateSides(region: Region): number {
     const cornerPoints = new Set<string>();
     let corners = 0;
@@ -151,6 +157,17 @@ export class year2024day12 extends day {
     return corners;
   }
 
+  /**
+   * Determines how many corners of the region meet at one grid-line intersection, by
+   * examining the 2x2 block of cells around it: an intersection with exactly one or
+   * three region cells present is always a single convex/concave corner, and one with
+   * exactly two diagonally-opposite region cells is a "pinch point" contributing two
+   * corners; two adjacent or zero/four region cells contribute none.
+   * @param region Region being measured.
+   * @param cornerRow Row of the grid-line intersection.
+   * @param cornerCol Column of the grid-line intersection.
+   * @returns The number of region corners meeting at this intersection (0, 1, or 2).
+   */
   countCornersAtPoint(
     region: Region,
     cornerRow: number,

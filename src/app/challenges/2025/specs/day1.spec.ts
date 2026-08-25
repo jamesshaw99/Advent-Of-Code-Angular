@@ -91,130 +91,28 @@ describe('2025 day 1', () => {
   });
 
   describe('countWrapsAndNormalize', () => {
-    it('should not count a wrap when moving within range', () => {
+    it.each([
+      { description: 'should not count a wrap when moving within range', newPosition: 50, oldPosition: 30, expectedWrapCount: 0, expectedNormalizedPosition: 50 },
+      { description: 'should count one wrap when going from 95 to 155 (wrapping forward once)', newPosition: 155, oldPosition: 95, expectedWrapCount: 1, expectedNormalizedPosition: 55 },
+      { description: 'should count one wrap when going from 50 to -18 (wrapping backward once)', newPosition: -18, oldPosition: 50, expectedWrapCount: 1, expectedNormalizedPosition: 82 },
+      { description: 'should not count a wrap when starting at 0 and going negative', newPosition: -5, oldPosition: 0, expectedWrapCount: 0, expectedNormalizedPosition: 95 },
+      { description: 'should not count a wrap when landing exactly on 100 (position normalizes to 0)', newPosition: 100, oldPosition: 52, expectedWrapCount: 0, expectedNormalizedPosition: 0 },
+      { description: 'should count one wrap when landing exactly on 200 (position normalizes to 0)', newPosition: 200, oldPosition: 50, expectedWrapCount: 1, expectedNormalizedPosition: 0 },
+      { description: 'should count multiple wraps when going far forward', newPosition: 350, oldPosition: 10, expectedWrapCount: 3, expectedNormalizedPosition: 50 },
+      { description: 'should count multiple wraps when going far backward', newPosition: -250, oldPosition: 20, expectedWrapCount: 3, expectedNormalizedPosition: 50 },
+      { description: 'should handle landing on exact negative multiple of 100', newPosition: -100, oldPosition: 50, expectedWrapCount: 1, expectedNormalizedPosition: 0 },
+      { description: 'should handle landing on exact negative multiple of 100 with multiple wraps', newPosition: -200, oldPosition: 50, expectedWrapCount: 2, expectedNormalizedPosition: 0 },
+      { description: 'should not count a wrap when position stays at 0', newPosition: 0, oldPosition: 0, expectedWrapCount: 0, expectedNormalizedPosition: 0 },
+      { description: 'should handle moving from 0 to positive values within range', newPosition: 14, oldPosition: 0, expectedWrapCount: 0, expectedNormalizedPosition: 14 },
+      { description: 'should handle the example case: position 99 to 0 (L99)', newPosition: 0, oldPosition: 99, expectedWrapCount: 0, expectedNormalizedPosition: 0 },
+      { description: 'should handle the example case: position 0 to 99 (L1)', newPosition: -1, oldPosition: 0, expectedWrapCount: 0, expectedNormalizedPosition: 99 },
+    ])('$description', ({ newPosition, oldPosition, expectedWrapCount, expectedNormalizedPosition }) => {
       // Act
-      const result = instance.countWrapsAndNormalize(50, 30);
+      const result = instance.countWrapsAndNormalize(newPosition, oldPosition);
 
       // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(50);
-    });
-
-    it('should count one wrap when going from 95 to 155 (wrapping forward once)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(155, 95);
-
-      // Assert
-      expect(result.wrapCount).toBe(1);
-      expect(result.normalizedPosition).toBe(55);
-    });
-
-    it('should count one wrap when going from 50 to -18 (wrapping backward once)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-18, 50);
-
-      // Assert
-      expect(result.wrapCount).toBe(1);
-      expect(result.normalizedPosition).toBe(82);
-    });
-
-    it('should not count a wrap when starting at 0 and going negative', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-5, 0);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(95);
-    });
-
-    it('should not count a wrap when landing exactly on 100 (position normalizes to 0)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(100, 52);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should count one wrap when landing exactly on 200 (position normalizes to 0)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(200, 50);
-
-      // Assert
-      expect(result.wrapCount).toBe(1);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should count multiple wraps when going far forward', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(350, 10);
-
-      // Assert
-      expect(result.wrapCount).toBe(3);
-      expect(result.normalizedPosition).toBe(50);
-    });
-
-    it('should count multiple wraps when going far backward', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-250, 20);
-
-      // Assert
-      expect(result.wrapCount).toBe(3);
-      expect(result.normalizedPosition).toBe(50);
-    });
-
-    it('should handle landing on exact negative multiple of 100', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-100, 50);
-
-      // Assert
-      expect(result.wrapCount).toBe(1);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should handle landing on exact negative multiple of 100 with multiple wraps', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-200, 50);
-
-      // Assert
-      expect(result.wrapCount).toBe(2);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should not count a wrap when position stays at 0', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(0, 0);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should handle moving from 0 to positive values within range', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(14, 0);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(14);
-    });
-
-    it('should handle the example case: position 99 to 0 (L99)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(0, 99);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(0);
-    });
-
-    it('should handle the example case: position 0 to 99 (L1)', () => {
-      // Act
-      const result = instance.countWrapsAndNormalize(-1, 0);
-
-      // Assert
-      expect(result.wrapCount).toBe(0);
-      expect(result.normalizedPosition).toBe(99);
+      expect(result.wrapCount).toBe(expectedWrapCount);
+      expect(result.normalizedPosition).toBe(expectedNormalizedPosition);
     });
   });
 });

@@ -9,6 +9,7 @@ describe('2018 day13', () => {
 
   describe('part1', () => {
     it('finds the location of the first crash', () => {
+      // Arrange
       instance.input = [
         '/->-\\        ',
         '|   |  /----\\',
@@ -18,12 +19,18 @@ describe('2018 day13', () => {
         '  \\------/   ',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('7,3');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('7,3');
     });
   });
 
   describe('part2', () => {
     it('finds the location of the last remaining cart', () => {
+      // Arrange
       instance.input = [
         '/>-<\\  ',
         '|   |  ',
@@ -34,7 +41,12 @@ describe('2018 day13', () => {
         '  \\<->/',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('6,4');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('6,4');
     });
   });
 });

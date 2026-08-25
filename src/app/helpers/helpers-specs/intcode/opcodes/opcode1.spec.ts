@@ -22,10 +22,10 @@ describe('Opcode1', () => {
     describe('run', () => {
         it('should execute addition with position mode parameters', async () => {
             // Arrange
-            const rawCode = 1; // ADD opcode with position mode (00001)
-            const arg1 = 5; // position of first operand
-            const arg2 = 6; // position of second operand  
-            const arg3 = 7; // position to store result
+            const rawCode = 1;
+            const arg1 = 5;
+            const arg2 = 6;
+            const arg3 = 7;
             const value1 = 10;
             const value2 = 20;
             const expectedSum = 30;
@@ -35,69 +35,69 @@ describe('Opcode1', () => {
             mockExecutor.get.mockReturnValueOnce(value1).mockReturnValueOnce(value2);
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0, 0, 0]); // position modes
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0, 0, 0]);
             vi.spyOn(opcode, 'getOpcodeInfo').mockReturnValue({ getArgsAmount: () => 3 } as OpcodeInfo);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(4); // rawCode + 3 args
+            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(4);
             expect(ParameterModeHelper.modesFromRaw).toHaveBeenCalledWith(rawCode);
-            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg1); // first operand
-            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg2); // second operand
+            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg1);
+            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg2);
             expect(mockExecutor.getWriteAddress).toHaveBeenCalledWith(0, arg3);
             expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, expectedSum);
         });
 
         it('should execute addition with immediate mode parameters', async () => {
             // Arrange
-            const rawCode = 1101; // ADD opcode with immediate mode for params 1&2 (01101)
-            const arg1 = 10; // immediate value
-            const arg2 = 20; // immediate value
-            const arg3 = 7; // position to store result
+            const rawCode = 1101;
+            const arg1 = 10;
+            const arg2 = 20;
+            const arg3 = 7;
             const writeAddress = 7;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(arg1).mockReturnValueOnce(arg2).mockReturnValueOnce(arg3);
-            mockExecutor.get.mockReturnValueOnce(arg1).mockReturnValueOnce(arg2); // immediate mode returns the values directly
+            mockExecutor.get.mockReturnValueOnce(arg1).mockReturnValueOnce(arg2);
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 1, 0]); // immediate, immediate, position
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 1, 0]);
             vi.spyOn(opcode, 'getOpcodeInfo').mockReturnValue({ getArgsAmount: () => 3 } as OpcodeInfo);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg1); // immediate mode
-            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg2); // immediate mode
-            expect(mockExecutor.getWriteAddress).toHaveBeenCalledWith(0, arg3); // position mode for write
+            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg1);
+            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg2);
+            expect(mockExecutor.getWriteAddress).toHaveBeenCalledWith(0, arg3);
             expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, 30);
         });
 
         it('should execute addition with mixed parameter modes', async () => {
             // Arrange
-            const rawCode = 1001; // ADD opcode with immediate mode for param 1, position for param 2
-            const arg1 = 15; // immediate value
-            const arg2 = 8; // position of second operand
-            const arg3 = 9; // position to store result
-            const value2 = 25; // value at position 8
+            const rawCode = 1001;
+            const arg1 = 15;
+            const arg2 = 8;
+            const arg3 = 9;
+            const value2 = 25;
             const writeAddress = 9;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(arg1).mockReturnValueOnce(arg2).mockReturnValueOnce(arg3);
-            mockExecutor.get.mockReturnValueOnce(arg1).mockReturnValueOnce(value2); // immediate returns arg1, position returns value2
+            mockExecutor.get.mockReturnValueOnce(arg1).mockReturnValueOnce(value2);
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 0, 0]); // immediate, position, position
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 0, 0]);
             vi.spyOn(opcode, 'getOpcodeInfo').mockReturnValue({ getArgsAmount: () => 3 } as OpcodeInfo);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg1); // immediate mode
-            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg2); // position mode
-            expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, 40); // 15 + 25
+            expect(mockExecutor.get).toHaveBeenCalledWith(1, arg1);
+            expect(mockExecutor.get).toHaveBeenCalledWith(0, arg2);
+            expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, 40);
         });
 
         it('should handle zero values correctly', async () => {
@@ -116,7 +116,7 @@ describe('Opcode1', () => {
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.set).toHaveBeenCalledWith(0, 0); // 0 + 0 = 0
+            expect(mockExecutor.set).toHaveBeenCalledWith(0, 0);
         });
 
         it('should handle negative numbers correctly', async () => {

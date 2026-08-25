@@ -5,6 +5,7 @@ describe('2018 day7', () => {
 
   beforeEach(() => {
     instance = new year2018day7();
+    // Arrange
     instance.input = [
       'Step C must be finished before step A can begin.',
       'Step C must be finished before step F can begin.',
@@ -19,14 +20,22 @@ describe('2018 day7', () => {
 
   describe('part1', () => {
     it('orders steps, preferring the lexicographically smallest ready step', () => {
-      expect(instance.part1()).toBe('Step order: CABDFE');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Step order: CABDFE');
     });
   });
 
   describe('part2', () => {
     it('simulates multiple workers completing steps in parallel', () => {
+      // Act
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      expect((instance as any).simulateWorkers(2, 0)).toBe(15);
+      const result = (instance as any).simulateWorkers(2, 0);
+
+      // Assert
+      expect(result).toBe(15);
     });
   });
 });

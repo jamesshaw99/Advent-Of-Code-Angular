@@ -19,6 +19,7 @@ describe('2021 day3', () => {
   let dayInstance: year2021day3;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day3();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -26,13 +27,21 @@ describe('2021 day3', () => {
 
   describe('part1', () => {
     it('multiplies the gamma rate by the epsilon rate', () => {
-      expect(dayInstance.part1()).toBe('Gamma: 22, Epsilon: 9, Power Consumption: 198');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Gamma: 22, Epsilon: 9, Power Consumption: 198');
     });
   });
 
   describe('part2', () => {
     it('multiplies the oxygen generator rating by the CO2 scrubber rating', () => {
-      expect(dayInstance.part2()).toBe(
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe(
         'Oxygen Generator: 23, CO2 Scrubber: 10, Life Support Rating: 230'
       );
     });

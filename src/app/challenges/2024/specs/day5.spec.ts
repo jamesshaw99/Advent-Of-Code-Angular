@@ -39,28 +39,36 @@ describe('2024 day5', () => {
 
     describe('part1', () => {
         it('should calculate the sum of middle pages for ordered updates', () => {
+            // Arrange
             challenge.preChallenge();
 
+            // Act
             const result = challenge.part1();
 
+            // Assert
             expect(result).toBe('Middle page total number: 143');
         });
     });
 
     describe('part2', () => {
         it('should calculate the sum of middle pages for reordered updates', () => {
+            // Arrange
             challenge.preChallenge();
 
+            // Act
             const result = challenge.part2();
 
+            // Assert
             expect(result).toBe('Middle page total number: 123');
         });
     });
 
     describe('preChallenge', () => {
         it('should parse order rules and updates correctly', () => {
+            // Act
             challenge.preChallenge();
 
+            // Assert
             expect(challenge['orderRules'].size).toBe(6);
             expect(challenge['orderRules'].get(47)).toEqual(new Set([53, 13, 61, 29]));
             expect(challenge['orderRules'].get(97)).toEqual(new Set([13, 61, 47, 29, 53, 75]));
@@ -81,36 +89,52 @@ describe('2024 day5', () => {
 
     describe('isOrdered', () => {
         it('should return true for an ordered update', () => {
+            // Arrange
             challenge['orderRules'].set(1, new Set([2]));
             challenge['orderRules'].set(2, new Set([3]));
 
+            // Act
             const result = challenge.isOrdered([1, 2, 3]);
+
+            // Assert
             expect(result).toBe(true);
         });
 
         it('should return false for an unordered update', () => {
+            // Arrange
             challenge['orderRules'].set(1, new Set([2]));
             challenge['orderRules'].set(2, new Set([3]));
 
+            // Act
             const result = challenge.isOrdered([3, 2, 1]);
+
+            // Assert
             expect(result).toBe(false);
         });
     });
 
     describe('topologicalSort', () => {
         it('should sort an unordered update correctly', () => {
+            // Arrange
             challenge['orderRules'].set(1, new Set([2]));
             challenge['orderRules'].set(2, new Set([3]));
 
+            // Act
             const result = challenge.topologicalSort([3, 2, 1]);
+
+            // Assert
             expect(result).toEqual([1, 2, 3]);
         });
 
         it('should return the original order for an already ordered update', () => {
+            // Arrange
             challenge['orderRules'].set(1, new Set([2]));
             challenge['orderRules'].set(2, new Set([3]));
 
+            // Act
             const result = challenge.topologicalSort([1, 2, 3]);
+
+            // Assert
             expect(result).toEqual([1, 2, 3]);
         });
     });

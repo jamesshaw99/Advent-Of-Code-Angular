@@ -33,41 +33,24 @@ describe('2024 day20', () => {
       expect(instance.startRow).toBe(3);
       expect(instance.startCol).toBe(1);
       expect(instance.distanceFromStart[3][1]).toBe(0);
-      expect(instance.distanceFromStart[2][2]).toBe(-1); // a wall stays unvisited
+      expect(instance.distanceFromStart[2][2]).toBe(-1);
     });
   });
 
   describe('countCheatsWithMinimumSavings', () => {
-    it('should count every cheat that saves at least 2 picoseconds', () => {
+    it.each([
+      { description: 'should count every cheat that saves at least 2 picoseconds', minimumSavings: 2, maxCheatLength: undefined, expected: 44 },
+      { description: 'should count only the largest cheats when the threshold is high', minimumSavings: 50, maxCheatLength: undefined, expected: 1 },
+      { description: 'should count cheats saving at least 20 picoseconds', minimumSavings: 20, maxCheatLength: undefined, expected: 5 },
+      { description: 'should count 20-picosecond cheats saving at least 50 picoseconds', minimumSavings: 50, maxCheatLength: 20, expected: 285 },
+    ])('$description', ({ minimumSavings, maxCheatLength, expected }) => {
       // Act
-      const result = instance.countCheatsWithMinimumSavings(2);
+      const result = maxCheatLength === undefined
+        ? instance.countCheatsWithMinimumSavings(minimumSavings)
+        : instance.countCheatsWithMinimumSavings(minimumSavings, maxCheatLength);
 
       // Assert
-      expect(result).toBe(44);
-    });
-
-    it('should count only the largest cheats when the threshold is high', () => {
-      // Act
-      const result = instance.countCheatsWithMinimumSavings(50);
-
-      // Assert
-      expect(result).toBe(1);
-    });
-
-    it('should count cheats saving at least 20 picoseconds', () => {
-      // Act
-      const result = instance.countCheatsWithMinimumSavings(20);
-
-      // Assert
-      expect(result).toBe(5);
-    });
-
-    it('should count 20-picosecond cheats saving at least 50 picoseconds', () => {
-      // Act
-      const result = instance.countCheatsWithMinimumSavings(50, 20);
-
-      // Assert
-      expect(result).toBe(285);
+      expect(result).toBe(expected);
     });
   });
 

@@ -12,8 +12,10 @@ describe('graphSearch', () => {
     const neighbors = (node: string): string[] => grid[node];
 
     it('finds the shortest distance to every reachable node', () => {
+      // Act
       const result = bfs('A', node => node, neighbors);
 
+      // Assert
       expect(result.get('A')?.distance).toBe(0);
       expect(result.get('B')?.distance).toBe(1);
       expect(result.get('C')?.distance).toBe(1);
@@ -22,8 +24,10 @@ describe('graphSearch', () => {
     });
 
     it('stops early once isEnd matches', () => {
+      // Act
       const result = bfs('A', node => node, neighbors, node => node === 'D');
 
+      // Assert
       expect(result.get('D')?.distance).toBe(2);
       expect(result.has('E')).toBe(false);
     });
@@ -38,14 +42,18 @@ describe('graphSearch', () => {
     };
 
     it('finds the shortest weighted cost to the end node', () => {
+      // Act
       const cost = dijkstra('A', node => node, node => edges[node], node => node === 'D');
 
+      // Assert
       expect(cost).toBe(3);
     });
 
     it('returns Infinity when the end node is unreachable', () => {
+      // Act
       const cost = dijkstra('A', node => node, node => edges[node], node => node === 'unreachable');
 
+      // Assert
       expect(cost).toBe(Infinity);
     });
   });
@@ -59,8 +67,10 @@ describe('graphSearch', () => {
     };
 
     it('finds the best cost to every reachable node from a single seeded start', () => {
+      // Act
       const result = dijkstraAll([{ node: 'A', cost: 0 }], node => node, node => edges[node]);
 
+      // Assert
       expect(result.get('A')).toBe(0);
       expect(result.get('B')).toBe(2);
       expect(result.get('C')).toBe(1);
@@ -68,12 +78,14 @@ describe('graphSearch', () => {
     });
 
     it('supports multiple seeded starts at once', () => {
+      // Act
       const result = dijkstraAll(
         [{ node: 'A', cost: 0 }, { node: 'D', cost: 10 }],
         node => node,
         node => edges[node]
       );
 
+      // Assert
       expect(result.get('D')).toBe(3);
     });
   });

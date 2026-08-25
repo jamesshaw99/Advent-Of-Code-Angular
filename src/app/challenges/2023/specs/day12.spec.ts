@@ -12,17 +12,29 @@ describe('2023 day12', () => {
 
   describe('part1', () => {
     it('sums the number of valid arrangements for each row', () => {
+      // Arrange
       const dayInstance = new year2023day12();
       dayInstance.input = officialInput;
-      expect(dayInstance.part1()).toBe('Total arrangements: 21');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total arrangements: 21');
     });
   });
 
   describe('part2', () => {
     it('sums the number of valid arrangements after unfolding each row fivefold', () => {
+      // Arrange
       const dayInstance = new year2023day12();
       dayInstance.input = officialInput;
-      expect(dayInstance.part2()).toBe('Total arrangements: 525152');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total arrangements: 525152');
     });
   });
 });

@@ -21,6 +21,7 @@ describe('2022 day1', () => {
   let dayInstance: year2022day1;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day1();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -28,13 +29,21 @@ describe('2022 day1', () => {
 
   describe('part1', () => {
     it('finds the most calories carried by a single elf', () => {
-      expect(dayInstance.part1()).toBe('The most calories carried by an elf is 24000');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('The most calories carried by an elf is 24000');
     });
   });
 
   describe('part2', () => {
     it('sums the calories carried by the top three elves', () => {
-      expect(dayInstance.part2()).toBe('The total calories of the top thee elves is 45000');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('The total calories of the top thee elves is 45000');
     });
   });
 });

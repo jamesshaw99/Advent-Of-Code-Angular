@@ -34,6 +34,7 @@ describe('YearComponent', () => {
     }
 
     beforeEach(async () => {
+        // Arrange
         mockRunnerService = {
             runAllChallenges: vi.fn().mockName("RunnerService.runAllChallenges")
         } as unknown as MockedObject<RunnerService>;
@@ -63,26 +64,31 @@ describe('YearComponent', () => {
     });
 
     it('should create the component', () => {
+        // Assert
         expect(component).toBeTruthy();
     });
 
     describe('ngOnInit', () => {
         it('should set the year and day count from route parameters', async () => {
+            // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
             mockChallengeInfoService.getChallengeTitle.mockReturnValue(of(''));
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
+            // Act
             fixture.detectChanges();
             mockParams.next({ year: 2023 });
             await flushPromises();
 
+            // Assert
             expect(latestVm().year).toBe(2023);
             expect(latestVm().noDays).toBe(25);
             expect(mockRunnerService.runAllChallenges).toHaveBeenCalledWith(2023);
         });
 
         it('should insert incoming results in day order regardless of arrival order', async () => {
+            // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
             mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
@@ -92,6 +98,7 @@ describe('YearComponent', () => {
             mockParams.next({ year: 2023 });
             await flushPromises();
 
+            // Act
             mockSubject.next({ day: 3, part1: 'Result 3A', part2: 'Result 3B', timePart1: 0, timePart2: 0 });
             await flushPromises();
             mockSubject.next({ day: 1, part1: 'Result 1A', part2: 'Result 1B', timePart1: 0, timePart2: 0 });
@@ -99,32 +106,34 @@ describe('YearComponent', () => {
             mockSubject.next({ day: 2, part1: 'Result 2A', part2: 'Result 2B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
+            // Assert
             expect(latestVm().dailyResults.map((r) => r.day)).toEqual([1, 2, 3]);
             expect(latestVm().completionPercentage).toBe((3 / 25) * 100);
         });
 
         it('should stop reflecting a previous year once navigation switches to a new one', async () => {
+            // Arrange
             const subjectFor2023 = new Subject<RunnerResults>();
             const subjectFor2024 = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockImplementation((year: number) => Promise.resolve(year === 2023 ? subjectFor2023 : subjectFor2024));
             mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
+            // Act
             fixture.detectChanges();
             mockParams.next({ year: 2023 });
             await flushPromises();
 
-            // Navigate away to 2024 before 2023 finishes streaming results.
             mockParams.next({ year: 2024 });
             await flushPromises();
 
-            // A late result from the abandoned 2023 pipeline should not leak in.
             subjectFor2023.next({ day: 1, part1: 'Stale 1A', part2: 'Stale 1B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
             subjectFor2024.next({ day: 5, part1: '2024 Result A', part2: '2024 Result B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
+            // Assert
             expect(latestVm().year).toBe(2024);
             expect(latestVm().dailyResults).toEqual([
                 { day: 5, part1: '2024 Result A', part2: '2024 Result B', timePart1: 0, timePart2: 0, title: 'Challenge Day 5' },
@@ -132,6 +141,7 @@ describe('YearComponent', () => {
         });
 
         it('should stop updating vm$ after the component is destroyed', async () => {
+            // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
             mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
@@ -142,19 +152,24 @@ describe('YearComponent', () => {
             await flushPromises();
 
             const vmBeforeDestroy = latestVm();
+
+            // Act
             fixture.destroy();
 
             mockSubject.next({ day: 1, part1: 'Late 1A', part2: 'Late 1B', timePart1: 0, timePart2: 0 });
             await flushPromises();
 
+            // Assert
             expect(latestVm()).toEqual(vmBeforeDestroy);
         });
     });
 
     describe('goBack', () => {
         it('should navigate to the root on goBack', () => {
+            // Act
             component.goBack();
 
+            // Assert
             expect(mockRouter.navigate).toHaveBeenCalledWith(['/']);
         });
     });

@@ -32,8 +32,8 @@ describe('Opcode3', () => {
     describe('run', () => {
         it('should read input and store in position mode', async () => {
             // Arrange
-            const rawCode = 3; // INPUT opcode with position mode (00003)
-            const argument = 5; // position to store input
+            const rawCode = 3;
+            const argument = 5;
             const inputValue = 42;
             const writeAddress = 5;
 
@@ -41,13 +41,13 @@ describe('Opcode3', () => {
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
             mockIo.in.mockResolvedValue(inputValue);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]); // position mode
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(2); // rawCode + argument
+            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(2);
             expect(ParameterModeHelper.modesFromRaw).toHaveBeenCalledWith(rawCode);
             expect(mockExecutor.getIo).toHaveBeenCalled();
             expect(mockIo.in).toHaveBeenCalled();
@@ -57,8 +57,8 @@ describe('Opcode3', () => {
 
         it('should read input and store in immediate mode', async () => {
             // Arrange
-            const rawCode = 103; // INPUT opcode with immediate mode (00103)
-            const argument = 10; // immediate address
+            const rawCode = 103;
+            const argument = 10;
             const inputValue = 99;
             const writeAddress = 10;
 
@@ -66,7 +66,7 @@ describe('Opcode3', () => {
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
             mockIo.in.mockResolvedValue(inputValue);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1]); // immediate mode
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1]);
 
             // Act
             await opcode.run(mockExecutor);
@@ -78,52 +78,13 @@ describe('Opcode3', () => {
             expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, inputValue);
         });
 
-        it('should handle zero input value', async () => {
+        it.each([
+            { description: 'should handle zero input value', argument: 0, inputValue: 0, writeAddress: 0 },
+            { description: 'should handle negative input value', argument: 7, inputValue: -123, writeAddress: 7 },
+            { description: 'should handle large input values', argument: 15, inputValue: 999999, writeAddress: 15 },
+        ])('$description', async ({ argument, inputValue, writeAddress }) => {
             // Arrange
             const rawCode = 3;
-            const argument = 0;
-            const inputValue = 0;
-            const writeAddress = 0;
-
-            mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
-            mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
-            mockIo.in.mockResolvedValue(inputValue);
-
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
-
-            // Act
-            await opcode.run(mockExecutor);
-
-            // Assert
-            expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, 0);
-        });
-
-        it('should handle negative input value', async () => {
-            // Arrange
-            const rawCode = 3;
-            const argument = 7;
-            const inputValue = -123;
-            const writeAddress = 7;
-
-            mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
-            mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
-            mockIo.in.mockResolvedValue(inputValue);
-
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
-
-            // Act
-            await opcode.run(mockExecutor);
-
-            // Assert
-            expect(mockExecutor.set).toHaveBeenCalledWith(writeAddress, inputValue);
-        });
-
-        it('should handle large input values', async () => {
-            // Arrange
-            const rawCode = 3;
-            const argument = 15;
-            const inputValue = 999999;
-            const writeAddress = 15;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
@@ -148,7 +109,6 @@ describe('Opcode3', () => {
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.getWriteAddress.mockReturnValue(writeAddress);
 
-            // Simulate delayed input
             let resolveInput: (value: number) => void;
             const inputPromise = new Promise<number>((resolve) => {
                 resolveInput = resolve;
@@ -160,10 +120,8 @@ describe('Opcode3', () => {
             // Act
             const runPromise = opcode.run(mockExecutor);
 
-            // Verify that set hasn't been called yet
             expect(mockExecutor.set).not.toHaveBeenCalled();
 
-            // Resolve the input
             resolveInput!(inputValue);
             await runPromise;
 
@@ -198,14 +156,13 @@ describe('Opcode3', () => {
             mockExecutor.getWriteAddress.mockReturnValue(12);
             mockIo.in.mockResolvedValue(inputValue);
 
-            // Return multiple modes but only first should be used
             vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 0, 1]);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.getWriteAddress).toHaveBeenCalledWith(1, argument); // Only first mode used
+            expect(mockExecutor.getWriteAddress).toHaveBeenCalledWith(1, argument);
         });
 
         it('should pause without consuming the instruction when input would block', async () => {

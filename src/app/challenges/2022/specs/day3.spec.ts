@@ -13,19 +13,28 @@ describe('2022 day3', () => {
   let dayInstance: year2022day3;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day3();
     dayInstance.input = officialInput;
   });
 
   describe('part1', () => {
     it('sums the priority of the item type common to both compartments of each rucksack', () => {
-      expect(dayInstance.part1()).toBe('Sum of priorities: 157');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of priorities: 157');
     });
   });
 
   describe('part2', () => {
     it('sums the priority of the badge item type shared by each group of three elves', () => {
-      expect(dayInstance.part2()).toBe('Group sum of priorities: 70');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Group sum of priorities: 70');
     });
   });
 });

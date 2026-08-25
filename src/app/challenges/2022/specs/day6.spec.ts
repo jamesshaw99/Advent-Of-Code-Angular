@@ -2,6 +2,7 @@ import { year2022day6 } from '../day6';
 
 describe('2022 day6', () => {
   function run(buffer: string): year2022day6 {
+    // Arrange
     const instance = new year2022day6();
     instance.input = [buffer];
     instance.preChallenge();
@@ -16,7 +17,11 @@ describe('2022 day6', () => {
       ['nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg', 10],
       ['zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw', 11],
     ])('finds the start-of-packet marker for %s', (buffer, expected) => {
-      expect(run(buffer).part1()).toBe(`Complete after ${expected} characters`);
+      // Act
+      const result = run(buffer).part1();
+
+      // Assert
+      expect(result).toBe(`Complete after ${expected} characters`);
     });
   });
 
@@ -28,7 +33,11 @@ describe('2022 day6', () => {
       ['nznrnfrfntjfmvfwmzdfjlvtqnbhcprsg', 29],
       ['zcfzfwzzqfrljwzlrfnpqdbhtmscgvjw', 26],
     ])('finds the start-of-message marker for %s', (buffer, expected) => {
-      expect(run(buffer).part2()).toBe(`complete after ${expected} characters`);
+      // Act
+      const result = run(buffer).part2();
+
+      // Assert
+      expect(result).toBe(`complete after ${expected} characters`);
     });
   });
 });

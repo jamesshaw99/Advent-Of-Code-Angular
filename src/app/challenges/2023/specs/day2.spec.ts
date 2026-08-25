@@ -12,6 +12,7 @@ describe('2023 day2', () => {
   let dayInstance: year2023day2;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2023day2();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -19,13 +20,21 @@ describe('2023 day2', () => {
 
   describe('part1', () => {
     it('sums the IDs of games possible with 12 red, 13 green, 14 blue cubes', () => {
-      expect(dayInstance.part1()).toBe('Sum of possible games: 8');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of possible games: 8');
     });
   });
 
   describe('part2', () => {
     it('sums the power of the minimum set of cubes for each game', () => {
-      expect(dayInstance.part2()).toBe('Sum of each games power: 2286');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Sum of each games power: 2286');
     });
   });
 });

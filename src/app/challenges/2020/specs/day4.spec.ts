@@ -9,6 +9,7 @@ describe('2020 day4', () => {
 
   describe('part1', () => {
     it('counts passports that have all required fields (cid optional)', () => {
+      // Arrange
       instance.input = [
         'ecl:gry pid:860033327 eyr:2020 hcl:#fffffd',
         'byr:1937 iyr:2017 cid:147 hgt:183cm',
@@ -25,12 +26,18 @@ describe('2020 day4', () => {
         'iyr:2011 ecl:brn hgt:59in',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('2 passports are valid');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('2 passports are valid');
     });
   });
 
   describe('part2', () => {
     it('rejects passports with invalid field values', () => {
+      // Arrange
       instance.input = [
         'eyr:1972 cid:100',
         'hcl:#18171d ecl:amb hgt:170 pid:186cm iyr:2018 byr:1926',
@@ -47,10 +54,16 @@ describe('2020 day4', () => {
         'pid:3556412378 byr:2007',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('0 passports are valid');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('0 passports are valid');
     });
 
     it('accepts passports with all fields present and valid', () => {
+      // Arrange
       instance.input = [
         'pid:087499704 hgt:74in ecl:grn iyr:2012 eyr:2030 byr:1980',
         'hcl:#623a2f',
@@ -66,7 +79,12 @@ describe('2020 day4', () => {
         'iyr:2010 hgt:158cm hcl:#b6652a ecl:blu byr:1944 eyr:2021 pid:093154719',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('4 passports are valid');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('4 passports are valid');
     });
   });
 });

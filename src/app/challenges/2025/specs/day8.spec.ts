@@ -33,7 +33,7 @@ describe('2025 day 8', () => {
 
   describe('Challenges', () => {
     it('Part 1 should calculate circuits and multiply the three largest', () => {
-        // Assert
+        // Arrange
         instance.connectionsToMake = 10;
         
         // Act

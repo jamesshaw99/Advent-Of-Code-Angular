@@ -3,6 +3,7 @@ import { year2020day19 } from '../day19';
 describe('2020 day19', () => {
   describe('part1', () => {
     it('counts messages matching rule 0 (simple example)', () => {
+      // Arrange
       const instance = new year2020day19();
       instance.input = [
         '0: 4 1 5',
@@ -19,27 +20,40 @@ describe('2020 day19', () => {
         'aaaabbb',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('2 messages match rule 0');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('2 messages match rule 0');
     });
 
     it('counts messages matching rule 0 without the self-referential rules 8/11 (larger example)', () => {
+      // Arrange
       const instance = new year2020day19();
       instance.input = LARGER_EXAMPLE;
       instance.preChallenge();
-      expect(instance.part1()).toBe('3 messages match rule 0');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('3 messages match rule 0');
     });
   });
 
   describe('part2', () => {
-    // part2() doesn't read rules 8/11 from the input at all - it hardcodes the
-    // "count repeated rule 42 matches, then rule 31 matches" logic that only works
-    // because this puzzle's rule 0 is "8 11" with 8: 42 | 42 8 and 11: 42 31 | 42 11 31.
-    // So the same (unmodified) larger example input is reused here.
     it('counts messages matching rule 0 once the self-referential rules 8/11 are accounted for', () => {
+      // Arrange
       const instance = new year2020day19();
       instance.input = LARGER_EXAMPLE;
       instance.preChallenge();
-      expect(instance.part2()).toBe('12 messages match rule 0');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('12 messages match rule 0');
     });
   });
 });

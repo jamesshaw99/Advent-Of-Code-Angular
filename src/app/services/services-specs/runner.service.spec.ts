@@ -214,7 +214,7 @@ describe('RunnerService', () => {
         });
 
         it('should resolve with worker result when input is loaded successfully', async () => {
-            //Arrange
+            // Arrange
             inputService.loadInput.mockReturnValue(of(['test input']));
 
             const mockWorkerResult = {
@@ -230,10 +230,10 @@ describe('RunnerService', () => {
                 }
             }, 10);
 
-            //Act
+            // Act
             const result = await service.runChallenge(2024, 1);
 
-            //Assert
+            // Assert
             expect(workerSpy).toHaveBeenCalled();
             expect(mockWorker.postMessage).toHaveBeenCalledWith({
                 year: 2024,
@@ -245,7 +245,7 @@ describe('RunnerService', () => {
         });
 
         it('should reject with an error message if the worker fails', async () => {
-            //Arrange
+            // Arrange
             inputService.loadInput.mockReturnValue(of(['test input']));
 
             setTimeout(() => {
@@ -256,16 +256,16 @@ describe('RunnerService', () => {
                 }
             }, 10);
 
-            //Act & Assert
+            // Act & Assert
             await expect(service.runChallenge(2024, 1)).rejects.toEqual({ message: 'Worker error occurred' });
             expect(mockWorker.terminate).toHaveBeenCalled();
         });
 
         it('should reject if inputService.loadInput fails', async () => {
-            //Arrange
+            // Arrange
             inputService.loadInput.mockReturnValue(throwError(() => 'Input loading error'));
 
-            //Act & Assert
+            // Act & Assert
             await expect(service.runChallenge(2024, 1)).rejects.toEqual('Input loading failed: Input loading error');
             expect(mockWorker.postMessage).not.toHaveBeenCalled();
             expect(mockWorker.terminate).toHaveBeenCalled();

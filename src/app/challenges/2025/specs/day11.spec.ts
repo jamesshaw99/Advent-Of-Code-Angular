@@ -63,7 +63,7 @@ describe('2025 day 11', () => {
 
   describe('Challenges', () => {
     it(`Part 1 should calculate how many paths lead from 'you' to 'out'`, () => {
-      // Assert
+      // Arrange
       instance.input = input1;
       instance.preChallenge();
 
@@ -75,7 +75,7 @@ describe('2025 day 11', () => {
     });
 
     it(`Part 2 should find all paths from 'svr' to 'out' via both 'dac' and 'fft'`, () => {
-        // Assert
+      // Arrange
       instance.input = input2;
       instance.preChallenge();
 

@@ -5,6 +5,7 @@ describe('2018 day4', () => {
 
   beforeEach(() => {
     instance = new year2018day4();
+    // Arrange
     instance.input = [
       '[1518-11-01 00:00] Guard #10 begins shift',
       '[1518-11-01 00:05] falls asleep',
@@ -29,13 +30,21 @@ describe('2018 day4', () => {
 
   describe('part1', () => {
     it('finds the guard with the most minutes asleep and their sleepiest minute', () => {
-      expect(instance.part1()).toBe('Guard 10 * minute 24 = 240');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Guard 10 * minute 24 = 240');
     });
   });
 
   describe('part2', () => {
     it('finds the guard/minute pair with the single highest sleep count', () => {
-      expect(instance.part2()).toBe('Guard 99 * minute 45 = 4455');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Guard 99 * minute 45 = 4455');
     });
   });
 });

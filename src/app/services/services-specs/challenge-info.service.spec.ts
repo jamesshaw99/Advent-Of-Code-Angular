@@ -18,7 +18,7 @@ describe('ChallengeInfoService', () => {
             ],
         });
 
-        vi.spyOn(console, 'error').mockReturnValue(undefined); //supress during tests
+        vi.spyOn(console, 'error').mockReturnValue(undefined);
         service = TestBed.inject(ChallengeInfoService);
         httpMock = TestBed.inject(HttpTestingController);
     });
@@ -52,27 +52,27 @@ describe('ChallengeInfoService', () => {
 
     describe('getChallengeInfo', () => {
         it('should fetch challenge info from storage if available', () => {
-            //Arrange
+            // Arrange
             service['challengeInfo'] = {
                 2024: {
                     1: new ChallengeInfo('Challenge 1', 'Part 1', 'Part 2'),
                 },
             };
 
-            //Act
+            // Act
             service.getChallengeInfo(2024, 1).subscribe((data) => {
-                //Assert
+                // Assert
                 expect(data).toEqual(new ChallengeInfo('Challenge 1', 'Part 1', 'Part 2'));
             });
         });
 
         it('should fetch challenge info from api if not in storage', () => {
-            //Arrange
+            // Arrange
             const mockResponse = new ChallengeInfo('Challenge 1', 'Part 1', 'Part 2');
 
-            //Act
+            // Act
             service.getChallengeInfo(2024, 1).subscribe((data) => {
-                //Assert
+                // Assert
                 expect(data).toEqual(mockResponse);
             });
 
@@ -82,12 +82,12 @@ describe('ChallengeInfoService', () => {
         });
 
         it('should handle error when fetching challenge info', () => {
-            //Arrange
+            // Arrange
             const defaultResponse = new ChallengeInfo('No data found', '', '');
 
-            //Act
+            // Act
             service.getChallengeInfo(2024, 1).subscribe((data) => {
-                //Assert
+                // Assert
                 expect(data).toEqual(defaultResponse);
             });
 
@@ -99,6 +99,7 @@ describe('ChallengeInfoService', () => {
 
     describe('getChallengeTitle', () => {
         it('should return the cached title if available', async () => {
+            // Arrange
             const year = 2025;
             const day = 1;
             service['challengeInfo'] = {
@@ -107,22 +108,28 @@ describe('ChallengeInfoService', () => {
                 },
             };
 
-            service.getChallengeTitle(year, day).subscribe((title) => {
+            // Act
+            const title$ = service.getChallengeTitle(year, day);
+
+            // Assert
+            title$.subscribe((title) => {
                 expect(title).toBe('Cached Challenge Title');
-                ;
             });
         });
 
         it('should fetch the title from HTTP if not cached and then cache it', async () => {
+            // Arrange
             const year = 2025;
             const day = 1;
             const mockResponse = { title: 'Fetched Challenge Title', part1Description: '', part2Description: '' };
 
-            service.getChallengeTitle(year, day).subscribe((title) => {
+            // Act
+            const title$ = service.getChallengeTitle(year, day);
+
+            // Assert
+            title$.subscribe((title) => {
                 expect(title).toBe('Fetched Challenge Title');
-                // Verify it was cached
                 expect(service['challengeInfo'][year][day]).toEqual(mockResponse);
-                ;
             });
 
             const req = httpMock.expectOne(`http://localhost:3000/scrape/${year}/${day}`);
@@ -131,13 +138,17 @@ describe('ChallengeInfoService', () => {
         });
 
         it('should return "No title available" if the HTTP response has no title', async () => {
+            // Arrange
             const year = 2025;
             const day = 1;
             const mockResponse = {};
 
-            service.getChallengeTitle(year, day).subscribe((title) => {
+            // Act
+            const title$ = service.getChallengeTitle(year, day);
+
+            // Assert
+            title$.subscribe((title) => {
                 expect(title).toBe('No title available');
-                ;
             });
 
             const req = httpMock.expectOne(`http://localhost:3000/scrape/${year}/${day}`);

@@ -16,19 +16,28 @@ describe('2022 day5', () => {
   let dayInstance: year2022day5;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day5();
     dayInstance.input = officialInput;
   });
 
   describe('part1', () => {
     it('finds the top crate of each stack after moving one crate at a time', () => {
-      expect(dayInstance.part1()).toBe('Top crates: CMZ');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Top crates: CMZ');
     });
   });
 
   describe('part2', () => {
     it('finds the top crate of each stack after moving multiple crates while preserving order', () => {
-      expect(dayInstance.part2()).toBe('Top crates: MCD');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Top crates: MCD');
     });
   });
 });

@@ -4,6 +4,7 @@ describe('2020 day21', () => {
   let instance: year2020day21;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day21();
     instance.input = [
       'mxmxvkd kfcds sqjhc nhms (contains dairy, fish)',
@@ -16,13 +17,21 @@ describe('2020 day21', () => {
 
   describe('part1', () => {
     it('counts appearances of ingredients that cannot contain any allergen', () => {
-      expect(instance.part1()).toBe('Number of safe ingredients: 5');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Number of safe ingredients: 5');
     });
   });
 
   describe('part2', () => {
     it('produces the canonical dangerous ingredient list sorted by allergen', () => {
-      expect(instance.part2()).toBe('Dangerous ingredients: mxmxvkd,sqjhc,fvjkl');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Dangerous ingredients: mxmxvkd,sqjhc,fvjkl');
     });
   });
 });

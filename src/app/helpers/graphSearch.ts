@@ -74,6 +74,11 @@ class MinHeap<T> {
 /**
  * Unweighted (unit-cost) breadth-first search from `start`, visiting every reachable node.
  * Stops early once a node matching `isEnd` is dequeued, if provided.
+ * @param start Node to begin the search from.
+ * @param key Produces a unique string identity for a node, used to track visited nodes.
+ * @param neighbors Produces the nodes directly reachable from a given node.
+ * @param isEnd Optional predicate that stops the search early once matched.
+ * @returns A map from node key to the node and its distance (in edges) from `start`.
  */
 export function bfs<T>(
   start: T,
@@ -110,6 +115,10 @@ export function bfs<T>(
 /**
  * Weighted shortest-path search from one or more seeded starting nodes. Returns the best
  * known cost to every reachable node, visiting the whole graph rather than stopping early.
+ * @param starts Seed nodes with their initial cost (e.g. multiple entry points at cost 0).
+ * @param key Produces a unique string identity for a node.
+ * @param neighbors Produces the weighted edges leaving a given node.
+ * @returns A map from node key to the lowest cost found to reach it.
  */
 export function dijkstraAll<T>(
   starts: { node: T; cost: number }[],
@@ -152,6 +161,11 @@ export function dijkstraAll<T>(
 /**
  * Weighted shortest-path search. Returns the cost of the first node matching `isEnd`,
  * or Infinity if no such node is reachable.
+ * @param start Node to begin the search from.
+ * @param key Produces a unique string identity for a node.
+ * @param neighbors Produces the weighted edges leaving a given node.
+ * @param isEnd Predicate identifying the destination node(s).
+ * @returns The lowest cost to reach a node matching `isEnd`, or `Infinity` if unreachable.
  */
 export function dijkstra<T>(
   start: T,

@@ -6,6 +6,7 @@ describe('2021 day2', () => {
   let dayInstance: year2021day2;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day2();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -13,13 +14,21 @@ describe('2021 day2', () => {
 
   describe('part1', () => {
     it('multiplies the final horizontal position by the final depth', () => {
-      expect(dayInstance.part1()).toBe('Horizontal: 15, depth: 10, total: 150');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Horizontal: 15, depth: 10, total: 150');
     });
   });
 
   describe('part2', () => {
     it('multiplies the final horizontal position by the final depth using aim', () => {
-      expect(dayInstance.part2()).toBe('Horizontal: 15, depth: 60, total: 900');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Horizontal: 15, depth: 60, total: 900');
     });
   });
 });

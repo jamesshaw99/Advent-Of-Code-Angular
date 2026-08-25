@@ -4,6 +4,7 @@ describe('2020 day20', () => {
   let instance: year2020day20;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day20();
     instance.input = [
       'Tile 2311:',
@@ -119,13 +120,21 @@ describe('2020 day20', () => {
 
   describe('part1', () => {
     it('multiplies the IDs of the four corner tiles', () => {
-      expect(instance.part1()).toBe('Product of the four corner tiles: 20899048083289');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Product of the four corner tiles: 20899048083289');
     });
   });
 
   describe('part2', () => {
     it('assembles the image and counts # tiles not part of a sea monster', () => {
-      expect(instance.part2()).toBe("273 '#' tiles are not part of a sea monster");
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe("273 '#' tiles are not part of a sea monster");
     });
   });
 });

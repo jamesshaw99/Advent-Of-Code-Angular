@@ -70,7 +70,7 @@ export class year2021day10 extends day {
             }
 
             if (!isCorrupted && stack.length > 0) {
-                incompleteStacks.push([...stack]); // Copy the stack
+                incompleteStacks.push([...stack]);
             }
         }
 

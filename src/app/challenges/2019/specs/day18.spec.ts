@@ -8,37 +8,37 @@ describe('2019 day18', () => {
   });
 
   describe('part1', () => {
-    const examples: [string[], number][] = [
-      [
-        [
+    it.each([
+      {
+        maze: [
           '#########',
           '#b.A.@.a#',
           '#########'
         ],
-        8
-      ],
-      [
-        [
+        expectedSteps: 8
+      },
+      {
+        maze: [
           '########################',
           '#f.D.E.e.C.b.A.@.a.B.c.#',
           '######################.#',
           '#d.....................#',
           '########################'
         ],
-        86
-      ],
-      [
-        [
+        expectedSteps: 86
+      },
+      {
+        maze: [
           '########################',
           '#...............b.C.D.f#',
           '#.######################',
           '#.....@.a.B.c.d.A.e.F.g#',
           '########################'
         ],
-        132
-      ],
-      [
-        [
+        expectedSteps: 132
+      },
+      {
+        maze: [
           '#################',
           '#i.G..c...e..H.p#',
           '########.########',
@@ -49,10 +49,10 @@ describe('2019 day18', () => {
           '#l.F..d...h..C.m#',
           '#################'
         ],
-        136
-      ],
-      [
-        [
+        expectedSteps: 136
+      },
+      {
+        maze: [
           '########################',
           '#@..............ac.GI.b#',
           '###d#e#f################',
@@ -60,21 +60,24 @@ describe('2019 day18', () => {
           '###g#h#i################',
           '########################'
         ],
-        81
-      ]
-    ];
+        expectedSteps: 81
+      }
+    ])('collects all keys in $expectedSteps steps', ({ maze, expectedSteps }) => {
+      // Arrange
+      instance.input = maze;
+      instance.preChallenge();
 
-    for (const [maze, expectedSteps] of examples) {
-      it(`collects all keys in ${expectedSteps} steps for a ${maze[0].length}x${maze.length} vault`, () => {
-        instance.input = maze;
-        instance.preChallenge();
-        expect(instance.part1()).toBe(`${expectedSteps}`);
-      });
-    }
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe(`${expectedSteps}`);
+    });
   });
 
   describe('part2', () => {
     it('collects all keys across four split-entrance robots in 8 steps', () => {
+      // Arrange
       instance.input = [
         '#######',
         '#a.#Cd#',
@@ -85,7 +88,12 @@ describe('2019 day18', () => {
         '#######'
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('8');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('8');
     });
   });
 });

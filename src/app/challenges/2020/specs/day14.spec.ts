@@ -3,6 +3,7 @@ import { year2020day14 } from '../day14';
 describe('2020 day14', () => {
   describe('part1', () => {
     it('masks written values (value-mask example)', () => {
+      // Arrange
       const instance = new year2020day14();
       instance.input = [
         'mask = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXX0X',
@@ -11,12 +12,18 @@ describe('2020 day14', () => {
         'mem[8] = 0',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('Sum of values left in memory: 165');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of values left in memory: 165');
     });
   });
 
   describe('part2', () => {
     it('masks memory addresses with floating bits (address-mask example)', () => {
+      // Arrange
       const instance = new year2020day14();
       instance.input = [
         'mask = 000000000000000000000000000000X1001X',
@@ -25,7 +32,12 @@ describe('2020 day14', () => {
         'mem[26] = 1',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('Sum of values left in memory: 208');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Sum of values left in memory: 208');
     });
   });
 });

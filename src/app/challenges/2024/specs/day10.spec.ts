@@ -20,7 +20,7 @@ describe('2024 day10', () => {
 
   describe('preChallenge', () => {
     it('should parse the input into a map', () => {
-      //Assert
+      // Assert
       expect(instance.map).toEqual([
         [8, 9, 0, 1, 0, 1, 2, 3],
         [7, 8, 1, 2, 1, 8, 7, 4],
@@ -36,48 +36,53 @@ describe('2024 day10', () => {
 
   describe('part1', () => {
     it('should return the sum of the scores of all trailheads', () => {
-      //Act
+      // Act
       const result = instance.part1();
 
-      //Assert
+      // Assert
       expect(result).toBe('Sum of the scores of all trailheads 36');
     });
   });
 
     describe('part2', () => {
         it('should return the sum of the ratings of all trailheads', () => {
-        //Act
+        // Act
         const result = instance.part2();
     
-        //Assert
+        // Assert
         expect(result).toBe('Sum of the ratings of all trailheads 81');
         });
     });
 
   describe('isInBounds', () => {
     it('should return true if the point is within the bounds of the map', () => {
-      //Act
+      // Act
       const result = instance.isInBounds({ x: 1, y: 1 });
 
-      //Assert
+      // Assert
       expect(result).toBe(true);
     });
 
     it('should return false if the point is outside the bounds of the map', () => {
-      //Act & Assert
-      expect(instance.isInBounds({ x: 4, y: 8 })).toBe(false);
-      expect(instance.isInBounds({ x: 4, y: -1 })).toBe(false);
-      expect(instance.isInBounds({ x: 8, y: 4 })).toBe(false);
-      expect(instance.isInBounds({ x: -1, y: 4 })).toBe(false);
+      // Act
+      const results = [
+        instance.isInBounds({ x: 4, y: 8 }),
+        instance.isInBounds({ x: 4, y: -1 }),
+        instance.isInBounds({ x: 8, y: 4 }),
+        instance.isInBounds({ x: -1, y: 4 }),
+      ];
+
+      // Assert
+      results.forEach((result) => expect(result).toBe(false));
     });
   });
 
   describe('getNeighbors', () => {
     it('should return the neighbors of a point that are within the bounds of the map', () => {
-      //Act
+      // Act
       const result = instance.getNeighbors({ x: 1, y: 1 });
 
-      //Assert
+      // Assert
       expect(result).toEqual([
         { x: 0, y: 1 },
         { x: 2, y: 1 },
@@ -89,10 +94,10 @@ describe('2024 day10', () => {
 
   describe('findTrailsFromTrailhead', () => {
     it('should return all the points that are reachable from a trailhead', () => {
-      //Act
+      // Act
       const result = instance.findTrailsFromTrailhead({ x: 0, y: 2 });
 
-      //Assert
+      // Assert
       expect(result).toEqual([
         { x: 0, y: 2 },
         { x: 1, y: 2 },
@@ -120,20 +125,20 @@ describe('2024 day10', () => {
 
   describe('calculateScore', () => {
     it('should return the number of unique nines that are reachable from a trailhead', () => {
-      //Act
+      // Act
       const result = instance.calculateScore({ x: 0, y: 2 });
 
-      //Assert
+      // Assert
       expect(result).toBe(5);
     });
   });
 
   describe('findTrailheads', () => {
     it('should return all the trailheads', () => {
-      //Act
+      // Act
       const result = instance.findTrailheads();
 
-      //Assert
+      // Assert
       expect(result).toEqual([
         { x: 0, y: 2 },
         { x: 0, y: 4 },
@@ -150,10 +155,10 @@ describe('2024 day10', () => {
 
   describe('findDistinctTrails', () => {
     it('should return the number of distinct trails that are reachable from a trailhead', () => {
-      //Act
+      // Act
       const result = instance.findDistinctTrails({ x: 0, y: 2 });
 
-      //Assert
+      // Assert
       expect(result).toBe(20);
     });
   });

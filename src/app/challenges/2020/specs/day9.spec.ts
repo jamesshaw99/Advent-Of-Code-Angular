@@ -4,6 +4,7 @@ describe('2020 day9', () => {
   let instance: year2020day9;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day9();
     instance.preambleLen = 5;
     instance.input = [
@@ -15,14 +16,22 @@ describe('2020 day9', () => {
 
   describe('part1', () => {
     it('finds the first number that is not a sum of two of the preceding 5 numbers', () => {
-      expect(instance.part1()).toBe('First invalid number: 127');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('First invalid number: 127');
     });
   });
 
   describe('part2', () => {
     it('finds the contiguous range summing to the invalid number and adds its min and max', () => {
+      // Act
       instance.part1();
-      expect(instance.part2()).toBe('Encryption weakness: 62');
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Encryption weakness: 62');
     });
   });
 });

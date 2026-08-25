@@ -20,7 +20,6 @@ export class year2024day11 extends day {
   blinkStones(blinks: number): number {
     let stoneMap = new Map<number, number>();
 
-    // Initialize the map with input stones
     for (const stone of this.stones) {
       stoneMap.set(stone, (stoneMap.get(stone) || 0) + 1);
     }

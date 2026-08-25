@@ -25,25 +25,35 @@ describe('2021 day4', () => {
 
   describe('part1', () => {
     it('finds the board that wins first', () => {
+      // Arrange
       const instance = new year2021day4();
       instance.input = officialInput;
       instance.preChallenge();
-      expect(instance.part1()).toBe('Winner: 3, score: 4512');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Winner: 3, score: 4512');
     });
   });
 
   describe('part2', () => {
     it('finds the board that wins last', () => {
+      // Arrange
       const instance = new year2021day4();
       instance.input = officialInput;
       instance.preChallenge();
-      expect(instance.part2()).toBe('Winner: 2, score: 1924');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Winner: 2, score: 1924');
     });
 
-    // Board 1 needs 1,2,3,4,99 to complete its top row; board 2 needs 5,6,7,8,99.
-    // Both boards are still active when 99 is drawn, and both complete on that exact
-    // number - the case the old `winners.length === 1` check couldn't handle.
     it('picks a last winner when the remaining boards all complete on the same draw', () => {
+      // Arrange
       const instance = new year2021day4();
       instance.input = [
         '1,2,3,4,5,6,7,8,99',
@@ -62,7 +72,11 @@ describe('2021 day4', () => {
       ];
       instance.preChallenge();
 
-      expect(instance.part2()).toBe('Winner: 2, score: 416790');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Winner: 2, score: 416790');
     });
   });
 });

@@ -3,6 +3,7 @@ import { year2020day16 } from '../day16';
 describe('2020 day16', () => {
   describe('part1', () => {
     it('sums ticket values invalid for every rule', () => {
+      // Arrange
       const instance = new year2020day16();
       instance.input = [
         'class: 1-3 or 5-7',
@@ -19,16 +20,18 @@ describe('2020 day16', () => {
         '38,6,12',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('71');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('71');
     });
   });
 
   describe('part2', () => {
-    // AoC's own part2 example has no 'departure'-prefixed fields (that naming only
-    // appears in real puzzle input), so the fields are renamed here to exercise the
-    // multiplication step. Per AoC's own worked resolution: position0=row(11),
-    // position1=class(12), position2=seat(13) -> product 11*12*13=1716.
     it('resolves field positions and multiplies the departure fields', () => {
+      // Arrange
       const instance = new year2020day16();
       instance.input = [
         'departure class: 0-1 or 4-19',
@@ -44,7 +47,12 @@ describe('2020 day16', () => {
         '5,14,9',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('1716');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('1716');
     });
   });
 });

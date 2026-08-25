@@ -69,9 +69,17 @@ class HandsRecognizer {
         return pairCount === 2;
     }
 
+    /**
+     * Checks whether some card in `hand` appears exactly `n` times. In part-2 (joker)
+     * mode, every `J` is first substituted with whichever non-`J` card is most
+     * common (ties broken by highest card value), since that substitution always
+     * produces the best possible hand type.
+     * @param hand Cards making up the hand.
+     * @param n Exact count to look for.
+     * @returns `true` if some card appears exactly `n` times after any joker substitution.
+     */
     private hasNOfAKind(hand: string[], n: number): boolean {
         if (this.part2) {
-            // Find most common non-J card
             const nonJCards = hand.filter(s => s !== "J");
             const cardCounts = new Map<string, number>();
             
@@ -92,17 +100,14 @@ class HandsRecognizer {
                 }
             }
 
-            // Replace all J's with the most common card
             hand = hand.map(s => s === "J" ? mostCommonCard : s);
         }
 
-        // Count occurrences of each card
         const cardCounts = new Map<string, number>();
         for (const card of hand) {
             cardCounts.set(card, (cardCounts.get(card) || 0) + 1);
         }
 
-        // Check if any card appears n times
         for (const count of cardCounts.values()) {
             if (count === n) {
                 return true;

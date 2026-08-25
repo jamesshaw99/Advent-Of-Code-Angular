@@ -6,6 +6,7 @@ describe('2023 day9', () => {
   let dayInstance: year2023day9;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2023day9();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -13,13 +14,21 @@ describe('2023 day9', () => {
 
   describe('part1', () => {
     it('sums the extrapolated next value of each history', () => {
-      expect(dayInstance.part1()).toBe('Sum of extrapolated values (forward): 114');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of extrapolated values (forward): 114');
     });
   });
 
   describe('part2', () => {
     it('sums the extrapolated previous value of each history', () => {
-      expect(dayInstance.part2()).toBe('Sum of extrapolated values (backwards): 2');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Sum of extrapolated values (backwards): 2');
     });
   });
 });

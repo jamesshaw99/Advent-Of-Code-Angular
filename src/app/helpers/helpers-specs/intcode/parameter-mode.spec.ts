@@ -19,7 +19,7 @@ describe('ParameterMode', () => {
       // Act
       const modes = ParameterModeHelper.modesFromRaw(2);
 
-      //Assert
+      // Assert
       expect(modes[0]).toBe(ParameterMode.POSITION);
       expect(modes[1]).toBe(ParameterMode.POSITION);
       expect(modes[2]).toBe(ParameterMode.POSITION);

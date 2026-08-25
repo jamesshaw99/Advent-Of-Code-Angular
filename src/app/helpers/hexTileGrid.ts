@@ -5,6 +5,12 @@ interface HexCoordinate {
 
 type Direction = 'ne' | 'nw' | 'se' | 'sw' | 'e' | 'w';
 
+/**
+ * Tracks a set of "black" tiles on a hexagonal grid addressed with doubled offset
+ * coordinates (each hex step moves `x` by ±1/±2 and `y` by ±2/0, avoiding fractional
+ * coordinates while keeping all six neighbors reachable by simple addition), and
+ * simulates the Advent of Code 2020 day 24 daily flip rule generation by generation.
+ */
 export class HexTileGrid {
   private static readonly DIRECTIONS: Record<Direction, HexCoordinate> = {
     ne: { x: 1, y: 2 },
@@ -32,6 +38,13 @@ export class HexTileGrid {
     }
   }
 
+  /**
+   * Walks a path of concatenated direction tokens (e.g. `"nwwsee"`) from the origin,
+   * greedily matching the longest valid direction name at each position.
+   * @param path Concatenated direction tokens with no separators.
+   * @returns The final doubled-offset coordinate reached.
+   * @throws If no known direction matches at the current position in `path`.
+   */
   private parsePathToCoordinate(path: string): HexCoordinate {
     let x = 0;
     let y = 0;
@@ -68,6 +81,12 @@ export class HexTileGrid {
     return this.blackTiles.size;
   }
 
+  /**
+   * Advances the grid by one day under the Game-of-Life-style rule: a black tile with
+   * zero or more than two black neighbors flips to white, and a white tile with
+   * exactly two black neighbors flips to black. All flips for the day are computed
+   * against the prior day's state before any are applied.
+   */
   public simulateDay(): void {
     const tilesToFlip = new Set<string>();
     const whiteTileNeighborCounts = new Map<string, number>();
@@ -114,6 +133,10 @@ export class HexTileGrid {
     }
   }
 
+  /**
+   * Runs {@link simulateDay} repeatedly.
+   * @param days Number of days to simulate.
+   */
   public runSimulation(days: number): void {
     for (let day = 0; day < days; day++) {
       this.simulateDay();

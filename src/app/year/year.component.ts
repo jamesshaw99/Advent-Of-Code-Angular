@@ -72,7 +72,7 @@ export class YearComponent extends RouteViewModelComponent<YearViewModel> {
         completionPercentage: noDays ? (dailyResults.length / noDays) * 100 : 0,
       })),
       catchError((err) => {
-        console.error('Subscription error:', err); // Log errors, keep the pipeline alive for future navigations
+        console.error('Subscription error:', err);
         return of({ year, noDays, dailyResults: [] as DailyResult[], days: this.buildDaySlots(totalDays, []), completionPercentage: 0 });
       }),
     );

@@ -14,9 +14,15 @@ describe('2018 day14', () => {
       ['18', 'Next ten recipe scores: 9251071085'],
       ['2018', 'Next ten recipe scores: 5941429882'],
     ])('finds the ten recipe scores after %s recipes', (input, expected) => {
+      // Arrange
       instance.input = [input];
       instance.preChallenge();
-      expect(instance.part1()).toBe(expected);
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe(expected);
     });
   });
 
@@ -27,9 +33,15 @@ describe('2018 day14', () => {
       ['92510', 'Recipes to the left of the match: 18'],
       ['59414', 'Recipes to the left of the match: 2018'],
     ])('finds how many recipes appear before the sequence %s', (input, expected) => {
+      // Arrange
       instance.input = [input];
       instance.preChallenge();
-      expect(instance.part2()).toBe(expected);
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe(expected);
     });
   });
 });

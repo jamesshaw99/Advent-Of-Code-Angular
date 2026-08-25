@@ -5,8 +5,8 @@ export class year2024day6 extends day {
   map: string[][] = [];
   visited = new Set<string>();
   guardPosition: { row: number; col: number } = { row: 0, col: 0 };
-  directionIndex = 0; // Start facing up
-  directions = ORTHOGONAL_DIRECTIONS.map(([rowDelta, colDelta]) => ({ rowDelta, colDelta })); // Up, Right, Down, Left
+  directionIndex = 0;
+  directions = ORTHOGONAL_DIRECTIONS.map(([rowDelta, colDelta]) => ({ rowDelta, colDelta }));
 
   override preChallenge(): void {
     this.map = parseCharGrid(this.input);
@@ -38,7 +38,7 @@ export class year2024day6 extends day {
   }
 
   override part2(): string {
-    this.preChallenge() //reset map
+    this.preChallenge()
     const possibleObstructions: { row: number; col: number }[] = [];
     for (let row = 0; row < this.map.length; row++) {
       for (let col = 0; col < this.map[row].length; col++) {
@@ -101,12 +101,19 @@ export class year2024day6 extends day {
     this.directionIndex = (this.directionIndex + 1) % 4;
   }
 
+  /**
+   * Replays the guard's patrol on a copy of the map with one extra obstacle placed,
+   * tracking every `(position, direction)` state visited so a repeated state proves
+   * the guard is now looping forever rather than eventually leaving the map.
+   * @param obstacle Grid cell to place a new obstruction at.
+   * @returns `true` if the added obstacle causes the guard to loop indefinitely.
+   */
   simulateWithObstacle(obstacle: {
     row: number;
     col: number;
   }): boolean {
     const mapCopy = this.map.map((row) => [...row]);
-    mapCopy[obstacle.row][obstacle.col] = '#'; // Place the obstacle
+    mapCopy[obstacle.row][obstacle.col] = '#';
 
     const visitedStates = new Set<string>();
     let currentPosition = { ...this.guardPosition };
@@ -114,7 +121,7 @@ export class year2024day6 extends day {
     while (true) {
       const stateKey = `${currentPosition.row},${currentPosition.col},${currentDirection}`;
       if (visitedStates.has(stateKey)) {
-        return true; // Loop detected
+        return true;
       }
       visitedStates.add(stateKey);
 
@@ -128,12 +135,10 @@ export class year2024day6 extends day {
         nextCol < 0 ||
         nextCol >= mapCopy[0].length
       ) {
-        return false; // out of map
+        return false;
       } else if (mapCopy[nextRow][nextCol] === '#') {
-        // Turn right if blocked or out of bounds
         currentDirection = (currentDirection + 1) % 4;
       } else {
-        // Move forward
         currentPosition = { row: nextRow, col: nextCol };
       }
     }

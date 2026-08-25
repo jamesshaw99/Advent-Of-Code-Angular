@@ -6,6 +6,7 @@ describe('2021 day12', () => {
   let dayInstance: year2021day12;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day12();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -13,13 +14,21 @@ describe('2021 day12', () => {
 
   describe('part1', () => {
     it('counts paths that visit small caves at most once', () => {
-      expect(dayInstance.part1()).toBe('Total number of paths: 10');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total number of paths: 10');
     });
   });
 
   describe('part2', () => {
     it('counts paths that allow a single small cave to be visited twice', () => {
-      expect(dayInstance.part2()).toBe('Total number of paths: 36');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total number of paths: 36');
     });
   });
 });

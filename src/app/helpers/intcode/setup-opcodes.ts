@@ -11,6 +11,11 @@ import { Opcode8 } from './opcodes/opcode8';
 import { Opcode9 } from './opcodes/opcode9';
 import { Opcode99 } from './opcodes/opcode99';
 
+/**
+ * Wires each {@link OpcodeInfo} constant to its runnable `Opcode` implementation.
+ * Must run before any program is executed, since `OpcodeInfo` entries start with a
+ * null opcode class to avoid a circular import between the two modules.
+ */
 export function setupOpcodes(): void {
   OpcodeInfo.setOpcodeClass(OpcodeInfo.ADD, new Opcode1);
   OpcodeInfo.setOpcodeClass(OpcodeInfo.MULTIPLY, new Opcode2);

@@ -77,11 +77,11 @@ export class IO {
 
   private getTileChar(tileId: number): string {
     switch (tileId) {
-      case 0: return ' ';  // empty
-      case 1: return 'X';  // wall
-      case 2: return '#';  // block
-      case 3: return '_';  // paddle
-      case 4: return 'o';  // ball
+      case 0: return ' ';
+      case 1: return 'X';
+      case 2: return '#';
+      case 3: return '_';
+      case 4: return 'o';
       default: return ' ';
     }
   }

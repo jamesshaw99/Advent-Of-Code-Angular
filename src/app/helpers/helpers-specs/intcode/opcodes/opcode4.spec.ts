@@ -29,20 +29,20 @@ describe('Opcode4', () => {
     describe('run', () => {
         it('should output value in position mode', async () => {
             // Arrange
-            const rawCode = 4; // OUTPUT opcode with position mode (00004)
-            const argument = 5; // position to read from
+            const rawCode = 4;
+            const argument = 5;
             const valueAtPosition = 42;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.get.mockReturnValue(valueAtPosition);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]); // position mode
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(2); // rawCode + argument
+            expect(mockExecutor.getAtPointerAndIncrement).toHaveBeenCalledTimes(2);
             expect(ParameterModeHelper.modesFromRaw).toHaveBeenCalledWith(rawCode);
             expect(mockExecutor.get).toHaveBeenCalledWith(0, argument);
             expect(mockExecutor.getIo).toHaveBeenCalled();
@@ -51,14 +51,14 @@ describe('Opcode4', () => {
 
         it('should output value in immediate mode', async () => {
             // Arrange
-            const rawCode = 104; // OUTPUT opcode with immediate mode (00104)
-            const argument = 99; // immediate value to output
+            const rawCode = 104;
+            const argument = 99;
             const immediateValue = 99;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.get.mockReturnValue(immediateValue);
 
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1]); // immediate mode
+            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1]);
 
             // Act
             await opcode.run(mockExecutor);
@@ -70,65 +70,14 @@ describe('Opcode4', () => {
             expect(mockIo.out).toHaveBeenCalledWith(immediateValue);
         });
 
-        it('should handle zero output value', async () => {
+        it.each([
+            { description: 'should handle zero output value', argument: 0, outputValue: 0 },
+            { description: 'should handle negative output value', argument: 7, outputValue: -456 },
+            { description: 'should handle large output values', argument: 15, outputValue: 1234567 },
+            { description: 'should call output method synchronously', argument: 8, outputValue: 77 },
+        ])('$description', async ({ argument, outputValue }) => {
             // Arrange
             const rawCode = 4;
-            const argument = 0;
-            const outputValue = 0;
-
-            mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
-            mockExecutor.get.mockReturnValue(outputValue);
-
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
-
-            // Act
-            await opcode.run(mockExecutor);
-
-            // Assert
-            expect(mockIo.out).toHaveBeenCalledWith(0);
-        });
-
-        it('should handle negative output value', async () => {
-            // Arrange
-            const rawCode = 4;
-            const argument = 7;
-            const outputValue = -456;
-
-            mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
-            mockExecutor.get.mockReturnValue(outputValue);
-
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
-
-            // Act
-            await opcode.run(mockExecutor);
-
-            // Assert
-            expect(mockIo.out).toHaveBeenCalledWith(outputValue);
-        });
-
-        it('should handle large output values', async () => {
-            // Arrange
-            const rawCode = 4;
-            const argument = 15;
-            const outputValue = 1234567;
-
-            mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
-            mockExecutor.get.mockReturnValue(outputValue);
-
-            vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([0]);
-
-            // Act
-            await opcode.run(mockExecutor);
-
-            // Assert
-            expect(mockIo.out).toHaveBeenCalledWith(outputValue);
-        });
-
-        it('should call output method synchronously', async () => {
-            // Arrange
-            const rawCode = 4;
-            const argument = 8;
-            const outputValue = 77;
 
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.get.mockReturnValue(outputValue);
@@ -171,14 +120,13 @@ describe('Opcode4', () => {
             mockExecutor.getAtPointerAndIncrement.mockReturnValueOnce(rawCode).mockReturnValueOnce(argument);
             mockExecutor.get.mockReturnValue(outputValue);
 
-            // Return multiple modes but only first should be used
             vi.spyOn(ParameterModeHelper, 'modesFromRaw').mockReturnValue([1, 0, 1]);
 
             // Act
             await opcode.run(mockExecutor);
 
             // Assert
-            expect(mockExecutor.get).toHaveBeenCalledWith(1, argument); // Only first mode used
+            expect(mockExecutor.get).toHaveBeenCalledWith(1, argument);
         });
     });
 

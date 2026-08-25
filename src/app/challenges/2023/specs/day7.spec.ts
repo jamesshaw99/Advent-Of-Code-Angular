@@ -5,19 +5,31 @@ describe('2023 day7', () => {
 
   describe('part1', () => {
     it('ranks hands by strength and sums bid times rank', () => {
+      // Arrange
       const dayInstance = new year2023day7();
       dayInstance.input = officialInput;
       dayInstance.preChallenge();
-      expect(dayInstance.part1()).toBe('Total Winnings: 6440');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total Winnings: 6440');
     });
   });
 
   describe('part2', () => {
     it('treats J as a joker that strengthens hand type but weakens tie-breaks', () => {
+      // Arrange
       const dayInstance = new year2023day7();
       dayInstance.input = officialInput;
       dayInstance.preChallenge();
-      expect(dayInstance.part2()).toBe('Total Winnings: 5905');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total Winnings: 5905');
     });
   });
 });

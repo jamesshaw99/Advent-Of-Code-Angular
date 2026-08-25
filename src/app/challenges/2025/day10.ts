@@ -212,7 +212,7 @@ export class year2025day10 extends day {
         const col = pivotCols[i];
         const row = pivotRows[i];
         
-        let val = aug[row][n]; // RHS
+        let val = aug[row][n];
         for (let j = 0; j < n; j++) {
           if (j !== col) {
             val -= aug[row][j] * x[j];

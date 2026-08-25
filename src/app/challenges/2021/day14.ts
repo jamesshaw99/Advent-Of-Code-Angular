@@ -59,16 +59,26 @@ export class year2021day14 extends day {
     return next;
   }
 
+  /**
+   * Converts adjacent-pair counts (accumulated instead of the full expanded string,
+   * since the string doubles in length every step and would be far too large to
+   * materialize after 40 steps) into per-character counts, then returns the spread
+   * between the most and least common character.
+   *
+   * Each pair contributes its first character once; the template's final character
+   * never changes across steps (it's never the first character of a later pair) and
+   * so must be added back in separately, or it would be undercounted by one.
+   * @param counter Counts of each adjacent character pair after simulation.
+   * @returns The difference between the most and least common character counts.
+   */
   private calculateDifference(counter: Map<string, number>): number {
     const charCounts = new Map<string, number>();
 
-    // Count first character of each pair
     for (const [pair, count] of counter) {
       const char = pair[0];
       charCounts.set(char, (charCounts.get(char) || 0) + count);
     }
 
-    // Add the last character of the original template (never changes)
     const lastChar = this.template[this.template.length - 1];
     charCounts.set(lastChar, (charCounts.get(lastChar) || 0) + 1);
 

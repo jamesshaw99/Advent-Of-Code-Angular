@@ -36,12 +36,14 @@ describe('OpcodeInfo', () => {
 
   describe('getters', () => {
     it('should return correct opcode number', () => {
+      // Assert
       expect(OpcodeInfo.ADD.getOpcode()).toBe(1);
       expect(OpcodeInfo.MULTIPLY.getOpcode()).toBe(2);
       expect(OpcodeInfo.END.getOpcode()).toBe(99);
     });
 
     it('should return correct args amount', () => {
+      // Assert
       expect(OpcodeInfo.ADD.getArgsAmount()).toBe(3);
       expect(OpcodeInfo.INPUT.getArgsAmount()).toBe(1);
       expect(OpcodeInfo.END.getArgsAmount()).toBe(0);
@@ -50,14 +52,17 @@ describe('OpcodeInfo', () => {
 
   describe('setOpcodeClass', () => {
     class MockOpcode extends Opcode {
-      override async run(): Promise<void> {
-        // Mock implementation
-      }
+      override async run(): Promise<void> {} // eslint-disable-line @typescript-eslint/no-empty-function
     }
 
     it('should set opcode class', () => {
+      // Arrange
       const mockOpcode = new MockOpcode();
+
+      // Act
       OpcodeInfo.setOpcodeClass(OpcodeInfo.ADD, mockOpcode);
+
+      // Assert
       expect(OpcodeInfo.ADD.getOpcodeClass()).toBe(mockOpcode);
     });
   });

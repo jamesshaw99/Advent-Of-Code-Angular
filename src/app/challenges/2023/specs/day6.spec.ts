@@ -5,17 +5,29 @@ describe('2023 day6', () => {
 
   describe('part1', () => {
     it('multiplies the number of ways to beat the record in each race', () => {
+      // Arrange
       const dayInstance = new year2023day6();
       dayInstance.input = officialInput;
-      expect(dayInstance.part1()).toBe('Total number of ways to win: 288');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total number of ways to win: 288');
     });
   });
 
   describe('part2', () => {
     it('finds the number of ways to beat the record in the single combined race', () => {
+      // Arrange
       const dayInstance = new year2023day6();
       dayInstance.input = officialInput;
-      expect(dayInstance.part2()).toBe('Total number of ways to win: 71503');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total number of ways to win: 71503');
     });
   });
 });

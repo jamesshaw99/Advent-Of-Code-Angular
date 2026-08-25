@@ -34,6 +34,7 @@ describe('HomeComponent', () => {
     });
 
     it('should create', () => {
+        // Assert
         expect(component).toBeTruthy();
     });
 
@@ -42,7 +43,7 @@ describe('HomeComponent', () => {
             // Act
             component.ngOnInit();
 
-            // Assert that yearInfo array is populated
+            // Assert
             expect(component.yearInfo).toEqual([
                 { year: 2020, days: 0, stars: 0 },
                 { year: 2021, days: 2, stars: 4 },

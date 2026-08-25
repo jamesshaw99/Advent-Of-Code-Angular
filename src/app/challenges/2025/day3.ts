@@ -26,13 +26,11 @@ export class year2025day3 extends day {
     const result: string[] = [];
     let startPos = 0;
 
-    // For each of the 12 positions we need to fill
     for (let pos = 0; pos < digitsNeeded; pos++) {
       const digitsRemaining = digitsNeeded - pos - 1;
       const mustLeaveAtLeast = digitsRemaining;
       const canSearchUntil = bank.length - mustLeaveAtLeast;
 
-      // Find the largest digit in the valid range
       let maxDigit = bank[startPos];
       let maxDigitPos = startPos;
 

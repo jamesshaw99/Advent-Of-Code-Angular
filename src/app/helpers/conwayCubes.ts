@@ -1,5 +1,13 @@
 export type Coordinate = readonly number[];
 
+/**
+ * N-dimensional Conway's Game of Life, generalizing the classic 2D rule (a live cell
+ * with 2-3 live neighbors survives, a dead cell with exactly 3 live neighbors is born)
+ * to an arbitrary number of dimensions. Cells are stored sparsely — only coordinates
+ * ever touched appear in the map — and each generation only re-examines the bounding
+ * box of active cells expanded by one in every dimension, since nothing further away
+ * could change state.
+ */
 export class ConwayCubes {
   private cubes: Map<string, '#' | '.'>;
   private readonly dimensionsCount: number;
@@ -39,6 +47,11 @@ export class ConwayCubes {
     return count;
   }
 
+  /**
+   * Computes the next generation's full cell map by re-evaluating every coordinate in
+   * the current bounding box expanded by one cell in each dimension.
+   * @returns The cell states for the next generation.
+   */
   private nextState(): Map<string, '#' | '.'> {
     const newCubes = new Map<string, '#' | '.'>();
     const [minCoord, maxCoord] = this.getBounds();
@@ -63,13 +76,20 @@ export class ConwayCubes {
     return newCubes;
   }
 
+  /**
+   * Counts active cells among the up to 3^dimensionsCount - 1 neighbors surrounding
+   * `coord` (every combination of -1/0/+1 offset per dimension, excluding the all-zero
+   * offset which is `coord` itself).
+   * @param coord Coordinate to inspect the neighborhood of.
+   * @returns The number of active (`'#'`) neighbors.
+   */
   private countActiveNeighbors(coord: number[]): number {
     let count = 0;
     const start = new Array(this.dimensionsCount).fill(-1);
     const end = new Array(this.dimensionsCount).fill(1);
 
     this.iterateCoordinates(start, end, (offset) => {
-      if (offset.every(o => o === 0)) return; // skip self
+      if (offset.every(o => o === 0)) return;
       const neighbor = coord.map((c, i) => c + offset[i]);
       if (this.cubes.get(ConwayCubes.coordKey(neighbor)) === '#') count++;
     });
@@ -96,6 +116,15 @@ export class ConwayCubes {
     return [minCoords, maxCoords];
   }
 
+  /**
+   * Recursively enumerates every integer coordinate in the inclusive hyperrectangle
+   * `[start, end]`, invoking `callback` once per coordinate.
+   * @param start Minimum coordinate value per dimension.
+   * @param end Maximum coordinate value per dimension.
+   * @param callback Invoked with each generated coordinate.
+   * @param dim Current dimension being iterated (internal recursion state).
+   * @param current Coordinate values fixed so far for outer dimensions (internal recursion state).
+   */
   private iterateCoordinates(start: number[], end: number[], callback: (coords: number[]) => void, dim = 0, current: number[] = []) {
     if (dim === this.dimensionsCount) {
       callback(current);

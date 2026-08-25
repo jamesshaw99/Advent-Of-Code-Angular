@@ -5,6 +5,7 @@ describe('2018 day12', () => {
 
   beforeEach(() => {
     instance = new year2018day12();
+    // Arrange
     instance.input = [
       'initial state: #..#.#..##......###...###',
       '',
@@ -28,7 +29,11 @@ describe('2018 day12', () => {
 
   describe('part1', () => {
     it('sums the numbers of plant-containing pots after 20 generations', () => {
-      expect(instance.part1()).toBe('Sum of plant pot numbers: 325');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of plant pot numbers: 325');
     });
   });
 });

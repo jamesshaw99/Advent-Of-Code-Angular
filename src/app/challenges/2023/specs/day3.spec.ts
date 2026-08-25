@@ -17,6 +17,7 @@ describe('2023 day3', () => {
   let dayInstance: year2023day3;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2023day3();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -24,13 +25,21 @@ describe('2023 day3', () => {
 
   describe('part1', () => {
     it('sums every part number adjacent to a symbol', () => {
-      expect(dayInstance.part1()).toBe('Sum of part numbers: 4361');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of part numbers: 4361');
     });
   });
 
   describe('part2', () => {
     it('sums the gear ratios of every * adjacent to exactly two part numbers', () => {
-      expect(dayInstance.part2()).toBe('Sum of the gear ratios: 467835');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Sum of the gear ratios: 467835');
     });
   });
 });

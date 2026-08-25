@@ -4,6 +4,7 @@ describe('2019 day11', () => {
   let instance: year2019day11;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2019day11();
 
     const program = [
@@ -23,7 +24,11 @@ describe('2019 day11', () => {
 
   describe('part1', () => {
     it('paints 6 panels at least once', async () => {
-      expect(await instance.part1()).toBe('Painted 6 squares');
+      // Act
+      const result = await instance.part1();
+
+      // Assert
+      expect(result).toBe('Painted 6 squares');
     });
   });
 });

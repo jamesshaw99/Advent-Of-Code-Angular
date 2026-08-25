@@ -39,83 +39,31 @@ describe('2024 day2', () => {
     });
 
     describe('isSafeReport', () => {
-        it('should return true for a report with strictly increasing valid differences', () => {
-            // Arrange
-            const levels = [1, 3, 6, 7, 9];
-
+        it.each([
+            { description: 'should return true for a report with strictly increasing valid differences', levels: [1, 3, 6, 7, 9], expected: true },
+            { description: 'should return true for a report with strictly decreasing valid differences', levels: [7, 6, 4, 2, 1], expected: true },
+            { description: 'should return false for a report with invalid differences', levels: [1, 2, 7, 8, 9], expected: false },
+            { description: 'should return false for a report with mixed increasing and decreasing differences', levels: [1, 3, 2, 5], expected: false },
+        ])('$description', ({ levels, expected }) => {
             // Act
             const result = instance.isSafeReport(levels);
 
             // Assert
-            expect(result).toBe(true);
-        });
-
-        it('should return true for a report with strictly decreasing valid differences', () => {
-            // Arrange
-            const levels = [7, 6, 4, 2, 1];
-
-            // Act
-            const result = instance.isSafeReport(levels);
-
-            // Assert
-            expect(result).toBe(true);
-        });
-
-        it('should return false for a report with invalid differences', () => {
-            // Arrange
-            const levels = [1, 2, 7, 8, 9];
-
-            // Act
-            const result = instance.isSafeReport(levels);
-
-            // Assert
-            expect(result).toBe(false);
-        });
-
-        it('should return false for a report with mixed increasing and decreasing differences', () => {
-            // Arrange
-            const levels = [1, 3, 2, 5];
-
-            // Act
-            const result = instance.isSafeReport(levels);
-
-            // Assert
-            expect(result).toBe(false);
+            expect(result).toBe(expected);
         });
     });
 
     describe('isSafeWithDampener', () => {
-        it('should return true if removing one level makes the report safe', () => {
-            // Arrange
-            const levels = [1, 3, 2, 4, 5]; // Removing 3 makes it safe
-
+        it.each([
+            { description: 'should return true if removing one level makes the report safe', levels: [1, 3, 2, 4, 5], expected: true },
+            { description: 'should return false if no single removal can make the report safe', levels: [9, 7, 6, 2, 1], expected: false },
+            { description: 'should return true if the original report is already safe', levels: [1, 3, 6, 7, 9], expected: true },
+        ])('$description', ({ levels, expected }) => {
             // Act
             const result = instance.isSafeWithDampener(levels);
 
             // Assert
-            expect(result).toBe(true);
-        });
-
-        it('should return false if no single removal can make the report safe', () => {
-            // Arrange
-            const levels = [9, 7, 6, 2, 1];
-
-            // Act
-            const result = instance.isSafeWithDampener(levels);
-
-            // Assert
-            expect(result).toBe(false);
-        });
-
-        it('should return true if the original report is already safe', () => {
-            // Arrange
-            const levels = [1, 3, 6, 7, 9];
-
-            // Act
-            const result = instance.isSafeWithDampener(levels);
-
-            // Assert
-            expect(result).toBe(true);
+            expect(result).toBe(expected);
         });
     });
 
@@ -151,7 +99,7 @@ describe('2024 day2', () => {
             const safeWithDampenerResult = instance.isSafeWithDampener(levels);
 
             // Assert
-            expect(safeReportResult).toBe(true); // Single element is trivially safe
+            expect(safeReportResult).toBe(true);
             expect(safeWithDampenerResult).toBe(true);
         });
     });

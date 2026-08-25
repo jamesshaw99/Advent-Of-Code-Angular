@@ -1,17 +1,22 @@
-import { Game } from '../game'; // Adjust the import path based on your file structure
+import { Game } from '../game';
 
 describe('Game Class', () => {
   let game: Game;
 
   beforeEach(() => {
-    game = new Game(1); // Initialize a Game instance with game number 1
+    game = new Game(1);
   });
 
   it('should initialize with correct game number', () => {
-    expect(game.getGameNo()).toBe(1);
+    // Act
+    const result = game.getGameNo();
+
+    // Assert
+    expect(result).toBe(1);
   });
 
   it('should initialize red, green, and blue to 0', () => {
+    // Assert
     expect(game.getRed()).toBe(0);
     expect(game.getGreen()).toBe(0);
     expect(game.getBlue()).toBe(0);
@@ -48,7 +53,7 @@ describe('Game Class', () => {
     const power = game.getPower();
 
     // Assert
-    expect(power).toBe(24); // 2 * 3 * 4 = 24
+    expect(power).toBe(24);
   });
 
   it('should return a power of 0 if any color value is 0', () => {
@@ -59,6 +64,6 @@ describe('Game Class', () => {
     const power = game.getPower();
 
     // Assert
-    expect(power).toBe(0); // 0 * 5 * 6 = 0
+    expect(power).toBe(0);
   });
 });

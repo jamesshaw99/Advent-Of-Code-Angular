@@ -65,7 +65,6 @@ export class year2021day8 extends day {
                     display.matchStringAndNumber(signal, 9);
                     patterns.set(9, segments);
                 } else {
-                    // Must be 0
                     display.matchStringAndNumber(signal, 0);
                     patterns.set(0, segments);
                 }

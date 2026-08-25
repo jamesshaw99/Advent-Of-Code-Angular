@@ -4,7 +4,7 @@ describe('Symbol Class', () => {
   let symbol: Symbol;
 
   beforeEach(() => {
-    symbol = new Symbol(5, 10, 'A'); // Initialize a Symbol instance
+    symbol = new Symbol(5, 10, 'A');
   });
 
   it('should initialize with correct x, y, and val values', () => {

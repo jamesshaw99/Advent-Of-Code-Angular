@@ -58,7 +58,7 @@ describe('2024 day13', () => {
     });
 
     it('should only find prizes winnable after correcting for the unit conversion error in part2', () => {
-      // Arrange: per the puzzle, only the 2nd and 4th machines become winnable after adding the offset
+      // Arrange
       const offset = 10000000000000;
       const machine2 = instance.solveMachine({
         ...instance.machines[1],
@@ -91,46 +91,26 @@ describe('2024 day13', () => {
       instance.preChallenge();
     });
 
-    it('should solve a winnable machine', () => {
+    it.each([
+      { description: 'should solve a winnable machine', machine: { ax: 94, ay: 34, bx: 22, by: 67, px: 8400, py: 5400 }, expected: { a: 80, b: 40 } },
+      { description: 'should return null for an unwinnable machine', machine: { ax: 26, ay: 66, bx: 67, by: 21, px: 12748, py: 12176 }, expected: null },
+      { description: 'should return null when the determinant is zero', machine: { ax: 1, ay: 2, bx: 2, by: 4, px: 10, py: 20 }, expected: null },
+    ])('$description', ({ machine, expected }) => {
       // Act
-      const result = instance.solveMachine(instance.machines[0]);
+      const result = instance.solveMachine(machine);
 
       // Assert
-      expect(result).toEqual({ a: 80, b: 40 });
-    });
-
-    it('should return null for an unwinnable machine', () => {
-      // Act
-      const result = instance.solveMachine(instance.machines[1]);
-
-      // Assert
-      expect(result).toBeNull();
-    });
-
-    it('should return null when the determinant is zero', () => {
-      // Act
-      const result = instance.solveMachine({
-        ax: 1,
-        ay: 2,
-        bx: 2,
-        by: 4,
-        px: 10,
-        py: 20,
-      });
-
-      // Assert
-      expect(result).toBeNull();
+      expect(result).toEqual(expected);
     });
 
     it('should flip winnability after adding the part2 unit conversion offset', () => {
       // Arrange
       const offset = 10000000000000;
 
-      // Act & Assert: machine 1 and machine 3 are winnable pre-correction...
+      // Act & Assert
       expect(instance.solveMachine(instance.machines[0])).not.toBeNull();
       expect(instance.solveMachine(instance.machines[2])).not.toBeNull();
 
-      // ...but become unwinnable once the offset is applied
       expect(
         instance.solveMachine({
           ...instance.machines[0],
@@ -146,7 +126,6 @@ describe('2024 day13', () => {
         })
       ).toBeNull();
 
-      // ...while machine 2 and machine 4, unwinnable pre-correction, become winnable
       expect(instance.solveMachine(instance.machines[1])).toBeNull();
       expect(instance.solveMachine(instance.machines[3])).toBeNull();
 

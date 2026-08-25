@@ -101,6 +101,7 @@ describe('IO', () => {
             // Arrange
             io.enableOutputInterrupt(true);
             const pause = vi.spyOn(executor, 'pause').mockReturnValue(undefined);
+
             // Act
             io.out(1);
 
@@ -162,11 +163,11 @@ describe('IO', () => {
         it('should only process new outputs on each call, not the whole log', async () => {
             // Arrange
             const gameIo = new IO(executor, true);
-            gameIo.out(0); gameIo.out(0); gameIo.out(3); // paddle at x=0
+            gameIo.out(0); gameIo.out(0); gameIo.out(3);
 
             // Act
             await gameIo.in();
-            gameIo.out(0); gameIo.out(0); gameIo.out(4); // ball moves to x=0
+            gameIo.out(0); gameIo.out(0); gameIo.out(4);
             const input = await gameIo.in();
 
             // Assert
@@ -176,11 +177,11 @@ describe('IO', () => {
         it('should retain the score across calls when no new score output arrives', async () => {
             // Arrange
             const gameIo = new IO(executor, true);
-            gameIo.out(-1); gameIo.out(0); gameIo.out(100); // score = 100
+            gameIo.out(-1); gameIo.out(0); gameIo.out(100);
 
             // Act
             await gameIo.in();
-            gameIo.out(1); gameIo.out(1); gameIo.out(3); // unrelated paddle output, no new score
+            gameIo.out(1); gameIo.out(1); gameIo.out(3);
             await gameIo.in();
 
             // Assert

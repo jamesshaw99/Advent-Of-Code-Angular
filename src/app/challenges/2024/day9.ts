@@ -51,19 +51,26 @@ export class year2024day9 extends day {
     return blocks;
   }
 
+  /**
+   * Moves whole files (not individual blocks, as in part 1) into the leftmost free
+   * span they fully fit in, processing files in descending file-ID order so each file
+   * is only ever considered for a move once.
+   * @param blocks Disk blocks, `null` where free, as parsed by {@link parseDiskMap}.
+   * @param fileSizes Size of each file, keyed by file ID.
+   * @returns The block layout after all eligible files have been moved.
+   */
   compactDiskPart2(blocks: (number | null)[], fileSizes: Map<number, number>): (number | null)[] {
-    const fileIDs = Array.from(fileSizes.keys()).sort((a, b) => b - a); // Sort by descending file ID
+    const fileIDs = Array.from(fileSizes.keys()).sort((a, b) => b - a);
 
     for (const fileID of fileIDs) {
       const fileSize = fileSizes.get(fileID)!;
       const currentIndex = blocks.indexOf(fileID);
 
-      if (currentIndex === -1) continue; // Skip if file is already moved
+      if (currentIndex === -1) continue;
 
       const freeSpaceStart = this.findFreeSpace(blocks, fileSize);
 
       if (freeSpaceStart !== null && freeSpaceStart < currentIndex) {
-        // Move the file
         for (let i = 0; i < fileSize; i++) {
           blocks[freeSpaceStart + i] = fileID;
           blocks[currentIndex + i] = null;
@@ -90,11 +97,11 @@ export class year2024day9 extends day {
       }
 
       if (freeSpanSize === fileSize) {
-        return freeSpanStart; // Found a span large enough
+        return freeSpanStart;
       }
     }
 
-    return null; // No suitable span found
+    return null;
   }
 
   calculateChecksum(blocks: (number | null)[]): number {

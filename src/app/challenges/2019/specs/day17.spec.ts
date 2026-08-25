@@ -4,6 +4,7 @@ describe('2019 day17', () => {
   let instance: year2019day17;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2019day17();
 
     const program =
@@ -21,12 +22,17 @@ describe('2019 day17', () => {
 
   describe('part1', () => {
     it('sums the alignment parameters of every scaffold intersection', async () => {
-      expect(await instance.part1()).toBe('Calibration Parameter: 76');
+      // Act
+      const result = await instance.part1();
+
+      // Assert
+      expect(result).toBe('Calibration Parameter: 76');
     });
   });
 
   describe('part2 (movement compression)', () => {
     it('produces a main routine and A/B/C functions, each within the 20-character limit, that reconstruct the original path', async () => {
+      // Arrange
       const zigzagProgram =
         '104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,35,104,' +
         '10,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,46,104,35,1' +
@@ -60,11 +66,13 @@ describe('2019 day17', () => {
       instance.input = [zigzagProgram];
       instance.preChallenge();
 
+      // Act
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const withPrivates = instance as any;
       const map: Map<string, string> = await withPrivates.scanCamera();
       const [routine, a, b, c]: string[] = withPrivates.findMovementRoutine(map);
 
+      // Assert
       for (const line of [routine, a, b, c]) {
         expect(line.length).toBeLessThanOrEqual(20);
       }
@@ -77,11 +85,14 @@ describe('2019 day17', () => {
       expect(b).toBe('R,3,L,3');
       expect(c).toBe('R,4,L,4');
 
+      // Act
       const expanded = routine
         .split(',')
         .map(fn => ({ A: a, B: b, C: c })[fn])
         .join(',');
       const originalPath: string[] = withPrivates.findPathToEnd(map);
+
+      // Assert
       expect(expanded).toBe(originalPath.join(',').replace(/ /g, ','));
     });
   });

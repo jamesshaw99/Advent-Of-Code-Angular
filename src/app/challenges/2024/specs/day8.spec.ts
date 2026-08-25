@@ -25,20 +25,27 @@ describe('2024 day8', () => {
 
     describe('part1', () => {
         it('should return the correct number of unique antinode locations', () => {
+            // Act
             const result = dayInstance.part1();
+
+            // Assert
             expect(result).toBe('Number of unique antinode locations: 14');
         });
     });
 
     describe('part2', () => {
         it('should return the correct number of unique antinode locations with resonance', () => {
+            // Act
             const result = dayInstance.part2();
+
+            // Assert
             expect(result).toBe('Number of unique antinodes with resonance: 34');
         });
     });
 
     describe('preChallenge', () => {
         it('should collect antennas correctly from the input', () => {
+            // Arrange
             const expected: Record<string, Point[]> = {
                 '0': [
                     { x: 1, y: 8 },
@@ -53,35 +60,44 @@ describe('2024 day8', () => {
                 ],
             };
 
+            // Act
             dayInstance.preChallenge();
+
+            // Assert
             expect(dayInstance.antennas).toEqual(expected);
         });
     });
 
     describe('processAntennas', () => {
         it('should correctly calculate antinode positions without resonance', () => {
+            // Arrange
             const points: Point[] = [
                 { x: 4, y: 6 },
                 { x: 6, y: 7 },
             ];
             const antinodePositions = new Set<string>();
 
+            // Act
             dayInstance.processAntennas(points, antinodePositions, false);
 
+            // Assert
             expect(antinodePositions.size).toBe(2);
             expect(antinodePositions.has('2,5')).toBe(true);
             expect(antinodePositions.has('8,8')).toBe(true);
         });
 
         it('should correctly calculate antinode positions with resonance', () => {
+            // Arrange
             const points: Point[] = [
                 { x: 4, y: 6 },
                 { x: 6, y: 7 },
             ];
             const antinodePositions = new Set<string>();
 
+            // Act
             dayInstance.processAntennas(points, antinodePositions, true);
 
+            // Assert
             expect(antinodePositions.size).toBe(6);
             expect(antinodePositions.has('0,4')).toBe(true);
             expect(antinodePositions.has('2,5')).toBe(true);

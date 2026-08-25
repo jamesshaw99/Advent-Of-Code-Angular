@@ -4,6 +4,7 @@ describe('2020 day8', () => {
   let instance: year2020day8;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day8();
     instance.input = [
       'nop +0',
@@ -21,13 +22,21 @@ describe('2020 day8', () => {
 
   describe('part1', () => {
     it('reports the accumulator value right before the program loops', () => {
-      expect(instance.part1()).toBe('Value of accumulator: 5');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Value of accumulator: 5');
     });
   });
 
   describe('part2', () => {
     it('fixes the single corrupted jmp/nop and reports the accumulator at termination', () => {
-      expect(instance.part2()).toBe('Value of accumulator at program termination: 8');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Value of accumulator at program termination: 8');
     });
   });
 });

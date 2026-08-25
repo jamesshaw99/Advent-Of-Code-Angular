@@ -4,6 +4,7 @@ describe('2020 day22', () => {
   let instance: year2020day22;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day22();
     instance.input = [
       'Player 1:',
@@ -25,13 +26,21 @@ describe('2020 day22', () => {
 
   describe('part1', () => {
     it('plays regular Combat and scores the winning deck', () => {
-      expect(instance.part1()).toBe("Winning player's score: 306");
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe("Winning player's score: 306");
     });
   });
 
   describe('part2', () => {
     it('plays Recursive Combat and scores the winning deck', () => {
-      expect(instance.part2()).toBe("Winning player's score: 291");
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe("Winning player's score: 291");
     });
   });
 });

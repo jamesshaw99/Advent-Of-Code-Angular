@@ -3,7 +3,6 @@ export class ChallengeInfo {
     part1Description: string;
     part2Description: string;
 
-    // Constructor with default values
     constructor(
       title = 'No data found',
       part1Description = '',

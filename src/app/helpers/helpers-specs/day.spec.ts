@@ -1,4 +1,4 @@
-import { day } from '../day'; // Adjust the import path based on your file structure
+import { day } from '../day';
 
 describe('day Class', () => {
     let instance: day;
@@ -8,6 +8,7 @@ describe('day Class', () => {
     });
 
     it('should initialize with an empty input array', () => {
+        // Assert
         expect(instance.input).toEqual([]);
     });
 
@@ -21,10 +22,10 @@ describe('day Class', () => {
             vi.spyOn(instance, 'part2').mockReturnValue('result2');
 
             const mockPerformanceNow = vi.fn().mockName('performanceNow');
-            mockPerformanceNow.mockReturnValueOnce(1000).mockReturnValueOnce(// startPart1
-            1100).mockReturnValueOnce(// endPart1
-            1200).mockReturnValueOnce(// startPart2
-            1250 // endPart2
+            mockPerformanceNow.mockReturnValueOnce(1000).mockReturnValueOnce(
+            1100).mockReturnValueOnce(
+            1200).mockReturnValueOnce(
+            1250
             );
             globalThis.performance = { now: mockPerformanceNow } as unknown as Performance;
 
@@ -45,14 +46,26 @@ describe('day Class', () => {
     });
 
     it('should return "not implemented" for part1 by default', () => {
-        expect(instance.part1()).toBe('not implemented');
+        // Act
+        const result = instance.part1();
+
+        // Assert
+        expect(result).toBe('not implemented');
     });
 
     it('should return "not implemented" for part2 by default', () => {
-        expect(instance.part2()).toBe('not implemented');
+        // Act
+        const result = instance.part2();
+
+        // Assert
+        expect(result).toBe('not implemented');
     });
 
     it('should not throw an error in preChallenge()', () => {
-        expect(() => instance.preChallenge()).not.toThrow();
+        // Act
+        const act = () => instance.preChallenge();
+
+        // Assert
+        expect(act).not.toThrow();
     });
 });

@@ -25,6 +25,7 @@ describe('2021 day14', () => {
   let dayInstance: year2021day14;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day14();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -32,13 +33,21 @@ describe('2021 day14', () => {
 
   describe('part1', () => {
     it('finds the quantity difference between the most and least common elements after 10 steps', () => {
-      expect(dayInstance.part1()).toBe('Quantity difference: 1588');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Quantity difference: 1588');
     });
   });
 
   describe('part2', () => {
     it('finds the quantity difference between the most and least common elements after 40 steps', () => {
-      expect(dayInstance.part2()).toBe('Quantity difference: 2188189693529');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Quantity difference: 2188189693529');
     });
   });
 });

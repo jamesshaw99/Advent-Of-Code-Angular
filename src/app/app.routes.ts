@@ -7,6 +7,5 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'year/:year', component: YearComponent },
   { path: ':year/day/:day', component: DayComponent },
-  // Catch-all route
   { path: '**', redirectTo: '' },
 ];

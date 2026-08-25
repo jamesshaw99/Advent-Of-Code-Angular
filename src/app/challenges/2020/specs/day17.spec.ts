@@ -4,6 +4,7 @@ describe('2020 day17', () => {
   let instance: year2020day17;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day17();
     instance.input = ['.#.', '..#', '###'];
     instance.preChallenge();
@@ -11,13 +12,21 @@ describe('2020 day17', () => {
 
   describe('part1', () => {
     it('counts active cubes after 6 cycles in 3D', () => {
-      expect(instance.part1()).toBe('Remaining active cubes after 6th cycle: 112');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Remaining active cubes after 6th cycle: 112');
     });
   });
 
   describe('part2', () => {
     it('counts active cubes after 6 cycles in 4D', () => {
-      expect(instance.part2()).toBe('Remaining active cubes after 6th cycle: 848');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Remaining active cubes after 6th cycle: 848');
     });
   });
 });

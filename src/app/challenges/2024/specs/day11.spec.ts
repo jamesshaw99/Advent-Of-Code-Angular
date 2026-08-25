@@ -36,7 +36,7 @@ describe('2024 day11', () => {
 
   describe('part2', () => {
     it('should call blinkStones and return result', () => {
-        // Arranges
+        // Arrange
         instance.input = ['125 17'];
         instance.preChallenge();
 
@@ -50,11 +50,11 @@ describe('2024 day11', () => {
 
   describe('blinkStones', () => {
     it('should return the number of stones after blinking', () => {
-      //Arrange
+      // Arrange
       instance.input = ['0 1 10 99 999'];
       instance.preChallenge();
 
-      //Act
+      // Act
       const result = instance.blinkStones(1);
 
       // Assert

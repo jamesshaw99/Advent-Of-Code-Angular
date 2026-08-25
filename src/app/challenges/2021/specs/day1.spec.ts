@@ -6,6 +6,7 @@ describe('2021 day1', () => {
   let dayInstance: year2021day1;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day1();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -13,13 +14,21 @@ describe('2021 day1', () => {
 
   describe('part1', () => {
     it('counts the number of measurements larger than the previous measurement', () => {
-      expect(dayInstance.part1()).toBe('Measurements increased 7 times');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Measurements increased 7 times');
     });
   });
 
   describe('part2', () => {
     it('counts the number of three-measurement sliding window sums that increase', () => {
-      expect(dayInstance.part2()).toBe('Measurements increased 5 times');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Measurements increased 5 times');
     });
   });
 });

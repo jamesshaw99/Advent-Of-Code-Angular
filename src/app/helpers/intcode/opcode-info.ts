@@ -1,5 +1,10 @@
 import { Opcode } from './opcode';
 
+/**
+ * Static registry of the ten Intcode opcodes (their numeric code and argument count),
+ * decoupled from their runnable {@link Opcode} implementations so `setup-opcodes.ts`
+ * can wire the two together after both modules have loaded, avoiding a circular import.
+ */
 export class OpcodeInfo {
   private constructor(
     private readonly opcode: number,
@@ -31,6 +36,13 @@ export class OpcodeInfo {
     OpcodeInfo.END
   ];
 
+  /**
+   * Looks up the opcode definition encoded in the last two decimal digits of a raw
+   * instruction value (the remaining leading digits encode parameter modes).
+   * @param opcode Raw instruction value read from program memory.
+   * @returns The matching opcode definition.
+   * @throws If the last two digits don't match a known opcode.
+   */
   static recognise(opcode: number): OpcodeInfo {
     const entry = OpcodeInfo.values.find(entry => entry.getOpcode() === opcode % 100);
     if (!entry) {

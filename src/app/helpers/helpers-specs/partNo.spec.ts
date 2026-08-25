@@ -9,7 +9,11 @@ describe('PartNo Class', () => {
     });
 
     it('should initialize with correct x, y, and number values', () => {
-        expect(partNo.getNumberAsInt()).toBe(123);
+        // Act
+        const result = partNo.getNumberAsInt();
+
+        // Assert
+        expect(result).toBe(123);
     });
 
     it('should append a number to the existing number', () => {

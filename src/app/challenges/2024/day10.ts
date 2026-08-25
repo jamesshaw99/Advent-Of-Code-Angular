@@ -39,10 +39,10 @@ export class year2024day10 extends day {
 
   getNeighbors(point: Point): Point[] {
     const directions: Point[] = [
-      { x: -1, y: 0 }, // Up
-      { x: 1, y: 0 }, // Down
-      { x: 0, y: -1 }, // Left
-      { x: 0, y: 1 }, // Right
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: -1 },
+      { x: 0, y: 1 },
     ];
 
     return directions

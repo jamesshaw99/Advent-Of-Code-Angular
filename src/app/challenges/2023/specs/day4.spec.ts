@@ -12,17 +12,29 @@ describe('2023 day4', () => {
 
   describe('part1', () => {
     it('sums the points won by each scratchcard', () => {
+      // Arrange
       const dayInstance = new year2023day4();
       dayInstance.input = officialInput;
-      expect(dayInstance.part1()).toBe('Total points: 13');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total points: 13');
     });
   });
 
   describe('part2', () => {
     it('counts the total scratchcards after winning copies cascade', () => {
+      // Arrange
       const dayInstance = new year2023day4();
       dayInstance.input = officialInput;
-      expect(dayInstance.part2()).toBe('Total number of cards: 30');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total number of cards: 30');
     });
   });
 });

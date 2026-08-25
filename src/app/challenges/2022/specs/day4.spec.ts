@@ -6,19 +6,28 @@ describe('2022 day4', () => {
   let dayInstance: year2022day4;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day4();
     dayInstance.input = officialInput;
   });
 
   describe('part1', () => {
     it('counts pairs where one range fully contains the other', () => {
-      expect(dayInstance.part1()).toBe('Fully contained pairs: 2');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Fully contained pairs: 2');
     });
   });
 
   describe('part2', () => {
     it('counts pairs where the ranges overlap at all', () => {
-      expect(dayInstance.part2()).toBe('Overlapping pairs: 4');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Overlapping pairs: 4');
     });
   });
 });

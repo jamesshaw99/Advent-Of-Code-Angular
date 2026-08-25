@@ -7,6 +7,14 @@ export enum ParameterMode {
 }
 
 export class ParameterModeHelper {
+  /**
+   * Decodes the parameter modes for an instruction's arguments from the leading
+   * digits of the raw opcode value (each decimal digit above the two-digit opcode
+   * number is one argument's mode, ordered least-significant digit first), padding
+   * any unspecified trailing modes with `POSITION`.
+   * @param opcode Raw instruction value read from program memory.
+   * @returns One parameter mode per argument the opcode expects, in argument order.
+   */
   static modesFromRaw(opcode: number): ParameterMode[] {
     const info = OpcodeInfo.recognise(opcode);
     const amount = info.getArgsAmount();

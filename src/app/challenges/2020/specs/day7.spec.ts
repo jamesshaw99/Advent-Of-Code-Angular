@@ -5,6 +5,7 @@ describe('2020 day7', () => {
 
   describe('part1', () => {
     it('counts bag colours that can eventually contain a shiny gold bag', () => {
+      // Arrange
       instance = new year2020day7();
       instance.input = [
         'light red bags contain 1 bright white bag, 2 muted yellow bags.',
@@ -18,12 +19,18 @@ describe('2020 day7', () => {
         'dotted black bags contain no other bags.',
       ];
       instance.preChallenge();
-      expect(instance.part1()).toBe('Number of bag colours: 4');
+
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Number of bag colours: 4');
     });
   });
 
   describe('part2', () => {
     it('counts bags required inside a single shiny gold bag (first example)', () => {
+      // Arrange
       instance = new year2020day7();
       instance.input = [
         'light red bags contain 1 bright white bag, 2 muted yellow bags.',
@@ -37,10 +44,16 @@ describe('2020 day7', () => {
         'dotted black bags contain no other bags.',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('Number of bags required: 32');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Number of bags required: 32');
     });
 
     it('counts bags required inside a single shiny gold bag (deeper nesting example)', () => {
+      // Arrange
       instance = new year2020day7();
       instance.input = [
         'shiny gold bags contain 2 dark red bags.',
@@ -52,7 +65,12 @@ describe('2020 day7', () => {
         'dark violet bags contain no other bags.',
       ];
       instance.preChallenge();
-      expect(instance.part2()).toBe('Number of bags required: 126');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Number of bags required: 126');
     });
   });
 });

@@ -4,6 +4,7 @@ describe('2020 day18', () => {
   let instance: year2020day18;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day18();
     instance.input = [
       '1 + 2 * 3 + 4 * 5 + 6',
@@ -18,13 +19,21 @@ describe('2020 day18', () => {
 
   describe('part1', () => {
     it('sums expressions evaluated left-to-right with equal precedence', () => {
-      expect(instance.part1()).toBe('Sum of resulting values: 26457');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Sum of resulting values: 26457');
     });
   });
 
   describe('part2', () => {
     it('sums expressions evaluated with addition before multiplication', () => {
-      expect(instance.part2()).toBe('Sum of results: 694173');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Sum of results: 694173');
     });
   });
 });

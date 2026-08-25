@@ -19,19 +19,34 @@ describe('2024 day7', () => {
   });
 
   it('should correctly evaluate expressions with + and *', () => {
+    // Arrange
     const numbers = [10, 19];
     const operators = ['*'];
-    expect(dayInstance.evaluateExpression(numbers, operators)).toBe(190);
+
+    // Act
+    const result = dayInstance.evaluateExpression(numbers, operators);
+
+    // Assert
+    expect(result).toBe(190);
   });
 
   it('should correctly evaluate expressions with ||', () => {
+    // Arrange
     const numbers = [15, 6];
     const operators = ['||'];
-    expect(dayInstance.evaluateExpression(numbers, operators)).toBe(156);
+
+    // Act
+    const result = dayInstance.evaluateExpression(numbers, operators);
+
+    // Assert
+    expect(result).toBe(156);
   });
 
   it('should generate all operator combinations correctly', () => {
+    // Act
     const combinations = dayInstance.generateOperators(2);
+
+    // Assert
     expect(combinations).toEqual([
       ['+', '+'],
       ['+', '*'],
@@ -46,10 +61,18 @@ describe('2024 day7', () => {
   });
 
   it('should calculate part1 correctly', () => {
-    expect(dayInstance.part1()).toBe('Total Calibration Result: 3749');
+    // Act
+    const result = dayInstance.part1();
+
+    // Assert
+    expect(result).toBe('Total Calibration Result: 3749');
   });
 
   it('should calculate part2 correctly', () => {
-    expect(dayInstance.part2()).toBe('Total Calibration Result: 11387');
+    // Act
+    const result = dayInstance.part2();
+
+    // Assert
+    expect(result).toBe('Total Calibration Result: 11387');
   });
 });

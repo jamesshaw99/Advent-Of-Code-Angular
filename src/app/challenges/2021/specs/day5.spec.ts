@@ -17,6 +17,7 @@ describe('2021 day5', () => {
   let dayInstance: year2021day5;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day5();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -24,13 +25,21 @@ describe('2021 day5', () => {
 
   describe('part1', () => {
     it('counts overlaps considering only horizontal and vertical lines', () => {
-      expect(dayInstance.part1()).toBe('overlap points: 5');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('overlap points: 5');
     });
   });
 
   describe('part2', () => {
     it('counts overlaps considering horizontal, vertical, and diagonal lines', () => {
-      expect(dayInstance.part2()).toBe('overlap points: 12');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('overlap points: 12');
     });
   });
 });

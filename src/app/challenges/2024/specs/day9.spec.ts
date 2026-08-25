@@ -11,20 +11,20 @@ describe('2024 day9', () => {
 
   describe('part1', () => {
     it('should return the correct filesystem checksum', () => {
-      //Act
+      // Act
       const result = instance.part1();
 
-      //Assert
+      // Assert
       expect(result).toBe('filesystem checksum: 1928');
     });
   });
 
   describe('part2', () => {
     it('should return the correct filesystem checksum', () => {
-      //Act
+      // Act
       const result = instance.part2();
 
-      //Assert
+      // Assert
       expect(result).toBe('filesystem checksum: 2858');
     });
   });
@@ -32,10 +32,10 @@ describe('2024 day9', () => {
   describe('parseDiskMap', () => {
 
     it('should parse blocks correctly', () => {
-        //Act
+        // Act
         const { blocks } = instance.parseDiskMap();
 
-        //Assert
+        // Assert
         expect(blocks).toEqual([
             0, 0, null, null, null, 1, 1, 1, null, null, null, 2, null, null, 
             null, 3, 3, 3, null, 4, 4, null, 5, 5, 5, 5, null, 6, 6, 6, 6, 
@@ -44,10 +44,10 @@ describe('2024 day9', () => {
     });
     
     it('should parse fileSizes correctly', () => {
-        //Act
+        // Act
         const { fileSizes } = instance.parseDiskMap();
 
-        //Assert
+        // Assert
         expect(fileSizes.get(0)).toBe(2);
         expect(fileSizes.get(1)).toBe(3);
         expect(fileSizes.get(2)).toBe(1);
@@ -63,13 +63,13 @@ describe('2024 day9', () => {
 
   describe('compactDiskPart1', () => {
     it('should return the correct compacted blocks', () => {
-      //Arrange
+      // Arrange
       const { blocks } = instance.parseDiskMap();
 
-      //Act
+      // Act
       const result = instance.compactDiskPart1(blocks);
 
-      //Assert
+      // Assert
       expect(result).toEqual([
         0, 0, 9, 9, 8, 1, 1, 1, 8,
         8, 8, 2, 7, 7, 7, 3, 3, 3,
@@ -83,13 +83,13 @@ describe('2024 day9', () => {
 
   describe('compactDiskPart2', () => {
     it('should return the correct compacted blocks', () => {
-      //Arrange
+      // Arrange
       const { blocks, fileSizes } = instance.parseDiskMap();
 
-      //Act
+      // Act
       const result = instance.compactDiskPart2(blocks, fileSizes);
 
-      //Assert
+      // Assert
       expect(result).toEqual([
         0, 0, 9, 9, 2, 1, 1, 1, 7, 7,
          7, null, 4, 4, null, 3, 3, 3,

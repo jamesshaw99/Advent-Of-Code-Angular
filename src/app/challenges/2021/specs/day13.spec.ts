@@ -28,6 +28,7 @@ describe('2021 day13', () => {
   let dayInstance: year2021day13;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day13();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -35,13 +36,21 @@ describe('2021 day13', () => {
 
   describe('part1', () => {
     it('counts the visible dots after the first fold', () => {
-      expect(dayInstance.part1()).toBe('Visible dots after one fold: 17');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Visible dots after one fold: 17');
     });
   });
 
   describe('part2', () => {
     it('prints the code formed after completing every fold', () => {
-      expect(dayInstance.part2()).toBe(
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe(
         'Infrared thermal imaging camera system code:\n#####\n#   #\n#   #\n#   #\n#####'
       );
     });

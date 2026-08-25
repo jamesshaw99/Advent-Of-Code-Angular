@@ -102,16 +102,16 @@ export class year2023day10 extends day {
       this.visited[row][col] = true;
 
       if (this.isValidMove(1, row, col)) {
-        stack.push([row - 1, col, currentDistance]); // Up
+        stack.push([row - 1, col, currentDistance]);
       }
       if (this.isValidMove(2, row, col)) {
-        stack.push([row + 1, col, currentDistance]); // Down
+        stack.push([row + 1, col, currentDistance]);
       }
       if (this.isValidMove(3, row, col)) {
-        stack.push([row, col - 1, currentDistance]); // Left
+        stack.push([row, col - 1, currentDistance]);
       }
       if (this.isValidMove(4, row, col)) {
-        stack.push([row, col + 1, currentDistance]); // Right
+        stack.push([row, col + 1, currentDistance]);
       }
     }
   }

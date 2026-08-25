@@ -59,7 +59,6 @@ describe('2024 day21', () => {
 
       // Assert
       expect(result).toBe(`Sum of code complexities with 25 robots: ${totalComplexity}`);
-      // more robot layers can only ever cost at least as much as fewer layers
       expect(instance.sequenceCost('numeric', '029A', 25)).toBeGreaterThan(
         instance.sequenceCost('numeric', '029A', 2)
       );

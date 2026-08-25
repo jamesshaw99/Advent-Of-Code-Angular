@@ -4,6 +4,7 @@ describe('2020 day11', () => {
   let instance: year2020day11;
 
   beforeEach(() => {
+    // Arrange
     instance = new year2020day11();
     instance.input = [
       'L.LL.LL.LL',
@@ -22,13 +23,21 @@ describe('2020 day11', () => {
 
   describe('part1', () => {
     it('counts occupied seats once the adjacent-seat rules stabilize', () => {
-      expect(instance.part1()).toBe('Number of occupied seats: 37');
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe('Number of occupied seats: 37');
     });
   });
 
   describe('part2', () => {
     it('counts occupied seats once the visible-seat rules stabilize', () => {
-      expect(instance.part2()).toBe('Number of occupied seats: 26');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Number of occupied seats: 26');
     });
   });
 });

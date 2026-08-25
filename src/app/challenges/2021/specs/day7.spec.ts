@@ -6,6 +6,7 @@ describe('2021 day7', () => {
   let dayInstance: year2021day7;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2021day7();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -13,13 +14,21 @@ describe('2021 day7', () => {
 
   describe('part1', () => {
     it('finds the cheapest alignment position at a constant fuel rate', () => {
-      expect(dayInstance.part1()).toBe('Fuel: 37');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Fuel: 37');
     });
   });
 
   describe('part2', () => {
     it('finds the cheapest alignment position at a triangular fuel rate', () => {
-      expect(dayInstance.part2()).toBe('Fuel: 168');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Fuel: 168');
     });
   });
 });

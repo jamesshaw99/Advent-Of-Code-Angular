@@ -3,6 +3,7 @@ import { year2023day8 } from '../day8';
 describe('2023 day8', () => {
   describe('part1', () => {
     it('counts the steps to reach ZZZ from AAA', () => {
+      // Arrange
       const dayInstance = new year2023day8();
       dayInstance.input = [
         'RL',
@@ -16,10 +17,16 @@ describe('2023 day8', () => {
         'ZZZ = (ZZZ, ZZZ)',
       ];
       dayInstance.preChallenge();
-      expect(dayInstance.part1()).toBe('Number of steps: 2');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Number of steps: 2');
     });
 
     it('repeats the instruction sequence when it runs out before reaching ZZZ', () => {
+      // Arrange
       const dayInstance = new year2023day8();
       dayInstance.input = [
         'LLR',
@@ -29,12 +36,18 @@ describe('2023 day8', () => {
         'ZZZ = (ZZZ, ZZZ)',
       ];
       dayInstance.preChallenge();
-      expect(dayInstance.part1()).toBe('Number of steps: 6');
+
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Number of steps: 6');
     });
   });
 
   describe('part2', () => {
     it('simultaneously navigates from every node ending in A until all end in Z', () => {
+      // Arrange
       const dayInstance = new year2023day8();
       dayInstance.input = [
         'LR',
@@ -49,7 +62,12 @@ describe('2023 day8', () => {
         'XXX = (XXX, XXX)',
       ];
       dayInstance.preChallenge();
-      expect(dayInstance.part2()).toBe('number of steps: 6');
+
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('number of steps: 6');
     });
   });
 });

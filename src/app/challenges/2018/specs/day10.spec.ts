@@ -5,6 +5,7 @@ describe('2018 day10', () => {
 
   beforeEach(() => {
     instance = new year2018day10();
+    // Arrange
     instance.input = [
       'position=< 9,  1> velocity=< 0,  2>',
       'position=< 7,  0> velocity=<-1,  0>',
@@ -43,7 +44,11 @@ describe('2018 day10', () => {
 
   describe('part1', () => {
     it('renders the tightest-frame grid, spelling out the message', () => {
-      expect(instance.part1()).toBe(
+      // Act
+      const result = instance.part1();
+
+      // Assert
+      expect(result).toBe(
         '#...#..###\n' +
         '#...#...#.\n' +
         '#...#...#.\n' +
@@ -58,7 +63,11 @@ describe('2018 day10', () => {
 
   describe('part2', () => {
     it('reports the number of seconds elapsed at the tightest frame', () => {
-      expect(instance.part2()).toBe('Seconds elapsed: 3');
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Seconds elapsed: 3');
     });
   });
 });

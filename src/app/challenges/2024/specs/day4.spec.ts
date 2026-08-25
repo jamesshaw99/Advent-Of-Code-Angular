@@ -20,43 +20,66 @@ describe('2024 day4', () => {
   });
 
   describe('part1', () => {
-    it('should count occurrences of the word "XMAS" in all directions', () => {
+    it.each([
+      {
+        description: 'should count occurrences of the word "XMAS" in all directions',
+        input: [
+          'MMMSXXMASM',
+          'MSAMXMSMSA',
+          'AMXSXMAAMM',
+          'MSAMASMSMX',
+          'XMASAMXAMM',
+          'XXAMMXXAMA',
+          'SMSMSASXSS',
+          'SAXAMASAAA',
+          'MAMMMXMMMM',
+          'MXMXAXMASX'
+        ],
+        expected: "The word 'XMAS' appears 18 times",
+      },
+      {
+        description: 'should return 0 if the word "XMAS" is not present',
+        input: [
+          'ABCD',
+          'EFGH',
+          'IJKL',
+          'MNOP'
+        ],
+        expected: "The word 'XMAS' appears 0 times",
+      },
+      {
+        description: 'should handle input with multiple occurrences in different orientations',
+        input: [
+          'XMAS',
+          'SMAX',
+          'SMAX',
+          'XMAS',
+        ],
+        expected: "The word 'XMAS' appears 4 times",
+      },
+    ])('$description', ({ input, expected }) => {
+      // Arrange
+      instance.input = input;
+
+      // Act
       const result = instance.part1();
-      expect(result).toBe("The word 'XMAS' appears 18 times");
-    });
 
-    it('should return 0 if the word "XMAS" is not present', () => {
-      instance.input = [
-        'ABCD',
-        'EFGH',
-        'IJKL',
-        'MNOP'
-      ];
-
-      const result = instance.part1();
-      expect(result).toBe("The word 'XMAS' appears 0 times");
-    });
-
-    it('should handle input with multiple occurrences in different orientations', () => {
-      instance.input = [
-        'XMAS',
-        'SMAX',
-        'SMAX',
-        'XMAS',
-      ];
-
-      const result = instance.part1();
-      expect(result).toBe("The word 'XMAS' appears 4 times");
+      // Assert
+      expect(result).toBe(expected);
     });
   });
 
   describe('part2', () => {
     it('should count occurrences of "X-MAS" patterns', () => {
+      // Act
       const result = instance.part2();
+
+      // Assert
       expect(result).toBe("An X-MAS appears 9 times");
     });
 
     it('should return 0 if there are no "X-MAS" patterns', () => {
+      // Arrange
       instance.input = [
         'ABCD',
         'EFGH',
@@ -64,7 +87,10 @@ describe('2024 day4', () => {
         'MNOP',
       ];
 
+      // Act
       const result = instance.part2();
+
+      // Assert
       expect(result).toBe("An X-MAS appears 0 times");
     });
   });

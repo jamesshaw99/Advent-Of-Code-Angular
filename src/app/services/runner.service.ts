@@ -46,7 +46,6 @@ export class RunnerService {
   getYears(): YearInfo[] {
     return Object.entries(challengesByYear).map(([year, daysForYear]) => {
       const instances = Object.values(daysForYear);
-      // Count the number of stars earned for the year by checking the number of overrides
       const stars = instances.reduce((count, instance) => {
         let overrides = 0;
         if (instance.part1 !== day.prototype.part1) overrides++;

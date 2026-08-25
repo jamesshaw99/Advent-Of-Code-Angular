@@ -40,6 +40,7 @@ describe('2023 day5', () => {
   let dayInstance: year2023day5;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2023day5();
     dayInstance.input = officialInput;
     dayInstance.preChallenge();
@@ -47,13 +48,21 @@ describe('2023 day5', () => {
 
   describe('part1', () => {
     it('finds the lowest location number reachable from the individual seed numbers', () => {
-      expect(dayInstance.part1()).toBe('Lowest location: 35');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Lowest location: 35');
     });
   });
 
   describe('part2', () => {
     it('finds the lowest location number reachable from the seed ranges', () => {
-      expect(dayInstance.part2()).toBe('Lowest location: 46');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Lowest location: 46');
     });
   });
 });

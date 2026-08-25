@@ -3,6 +3,12 @@ import { OpcodeInfo } from './opcode-info';
 import { ParameterMode } from './parameter-mode';
 import { setupOpcodes } from './setup-opcodes';
 
+/**
+ * Executes an Intcode program (the virtual machine shared across the 2019 puzzles):
+ * holds the program's memory (as a sparse map so out-of-bounds addresses read as 0),
+ * an instruction pointer, a relative-mode base pointer, and hooks for the opcode
+ * classes to read/write memory and perform I/O.
+ */
 export class ProgramExecutor {
   private memory = new Map<number, number>();
   private io: IO;
@@ -25,6 +31,14 @@ export class ProgramExecutor {
     this.io = new IO(this, gameMode);
   }
 
+  /**
+   * Executes opcodes starting at the current instruction pointer until the program
+   * halts, an opcode pauses it (e.g. blocking on input), or `maxInstructions` is
+   * reached — the latter lets a caller run a bounded number of steps and resume later
+   * without the VM ever truly stopping.
+   * @param maxInstructions Optional cap on the number of opcodes to execute this call.
+   * @returns `"FINISHED"` once the run loop exits, regardless of the reason.
+   */
   async run(maxInstructions?: number): Promise<string> {
     this.paused = false;
     let executed = 0;

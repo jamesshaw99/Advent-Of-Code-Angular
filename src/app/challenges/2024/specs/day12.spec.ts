@@ -95,6 +95,7 @@ describe('2024 day12', () => {
             // Arrange
             instance.input = testInput;
             instance.preChallenge();
+
             // Act
             const region = instance.floodFillRegion(0, 0, instance.visited);
 

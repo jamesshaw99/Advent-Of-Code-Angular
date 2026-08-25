@@ -4,6 +4,7 @@ describe('2021 day8', () => {
     let dayInstance: year2021day8;
 
     beforeEach(() => {
+        // Arrange
         dayInstance = new year2021day8();
 
         dayInstance.input = ['be cfbegad cbdgef fgaecd cgeb fdcge agebfd fecdb fabcd edb | fdgacbe cefdb cefbgd gcbe',
@@ -21,13 +22,21 @@ describe('2021 day8', () => {
 
     describe('part1', () => {
         it('counts easy-to-decode digits (1, 4, 7, 8) in the output values', () => {
-            expect(dayInstance.part1()).toBe('Count: 26');
+            // Act
+            const result = dayInstance.part1();
+
+            // Assert
+            expect(result).toBe('Count: 26');
         });
     });
 
     describe('part2', () => {
         it('decodes and sums all four-digit output values', () => {
-            expect(dayInstance.part2()).toBe('Sum of output values: 61229');
+            // Act
+            const result = dayInstance.part2();
+
+            // Assert
+            expect(result).toBe('Sum of output values: 61229');
         });
     });
 });

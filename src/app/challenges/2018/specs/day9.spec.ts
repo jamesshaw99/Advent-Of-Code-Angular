@@ -19,18 +19,30 @@ describe('2018 day9', () => {
 
     for (const [input, expected] of examples) {
       it(`computes the winning score for "${input}"`, () => {
+        // Arrange
         instance.input = [input];
         instance.preChallenge();
-        expect(instance.part1()).toBe(expected);
+
+        // Act
+        const result = instance.part1();
+
+        // Assert
+        expect(result).toBe(expected);
       });
     }
   });
 
   describe('part2', () => {
     it('plays with 100 times as many marbles', () => {
+      // Arrange
       instance.input = ['9 players; last marble is worth 25 points'];
       instance.preChallenge();
-      expect(instance.part2()).toBe('Winning score with 100x marbles: 22563');
+
+      // Act
+      const result = instance.part2();
+
+      // Assert
+      expect(result).toBe('Winning score with 100x marbles: 22563');
     });
   });
 });

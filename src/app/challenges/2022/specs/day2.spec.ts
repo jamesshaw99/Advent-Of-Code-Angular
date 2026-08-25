@@ -6,19 +6,28 @@ describe('2022 day2', () => {
   let dayInstance: year2022day2;
 
   beforeEach(() => {
+    // Arrange
     dayInstance = new year2022day2();
     dayInstance.input = officialInput;
   });
 
   describe('part1', () => {
     it('scores the strategy guide when column two is the shape to play', () => {
-      expect(dayInstance.part1()).toBe('Total score: 15');
+      // Act
+      const result = dayInstance.part1();
+
+      // Assert
+      expect(result).toBe('Total score: 15');
     });
   });
 
   describe('part2', () => {
     it('scores the strategy guide when column two is the desired outcome', () => {
-      expect(dayInstance.part2()).toBe('Total score: 12');
+      // Act
+      const result = dayInstance.part2();
+
+      // Assert
+      expect(result).toBe('Total score: 12');
     });
   });
 });
