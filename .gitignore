@@ -36,11 +36,6 @@ backend/cache/
 # IDEs and editors
 .idea/
 .vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets
 .history/
 .ionide
 
@@ -53,4 +48,5 @@ Thumbs.db
 
 # Claude Code
 .claude/
-.vscode/
+.claudeignore
+CLAUDE.md

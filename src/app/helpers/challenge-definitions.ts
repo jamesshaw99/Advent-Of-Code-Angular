@@ -83,6 +83,24 @@ import { year2022day4 } from '../challenges/2022/day4';
 import { year2022day5 } from '../challenges/2022/day5';
 import { year2022day6 } from '../challenges/2022/day6';
 import { year2022day7 } from '../challenges/2022/day7';
+import { year2022day8 } from '../challenges/2022/day8';
+import { year2022day9 } from '../challenges/2022/day9';
+import { year2022day10 } from '../challenges/2022/day10';
+import { year2022day11 } from '../challenges/2022/day11';
+import { year2022day12 } from '../challenges/2022/day12';
+import { year2022day13 } from '../challenges/2022/day13';
+import { year2022day14 } from '../challenges/2022/day14';
+import { year2022day15 } from '../challenges/2022/day15';
+import { year2022day16 } from '../challenges/2022/day16';
+import { year2022day17 } from '../challenges/2022/day17';
+import { year2022day18 } from '../challenges/2022/day18';
+import { year2022day19 } from '../challenges/2022/day19';
+import { year2022day20 } from '../challenges/2022/day20';
+import { year2022day21 } from '../challenges/2022/day21';
+import { year2022day22 } from '../challenges/2022/day22';
+import { year2022day23 } from '../challenges/2022/day23';
+import { year2022day24 } from '../challenges/2022/day24';
+import { year2022day25 } from '../challenges/2022/day25';
 import { year2023day1 } from '../challenges/2023/day1';
 import { year2023day2 } from '../challenges/2023/day2';
 import { year2023day3 } from '../challenges/2023/day3';
@@ -242,6 +260,24 @@ export const challengesByYear: Record<number, Record<number, InstanceType<typeof
     5: new year2022day5(),
     6: new year2022day6(),
     7: new year2022day7(),
+    8: new year2022day8(),
+    9: new year2022day9(),
+    10: new year2022day10(),
+    11: new year2022day11(),
+    12: new year2022day12(),
+    13: new year2022day13(),
+    14: new year2022day14(),
+    15: new year2022day15(),
+    16: new year2022day16(),
+    17: new year2022day17(),
+    18: new year2022day18(),
+    19: new year2022day19(),
+    20: new year2022day20(),
+    21: new year2022day21(),
+    22: new year2022day22(),
+    23: new year2022day23(),
+    24: new year2022day24(),
+    25: new year2022day25(),
   },
   2023: {
     1: new year2023day1(),
