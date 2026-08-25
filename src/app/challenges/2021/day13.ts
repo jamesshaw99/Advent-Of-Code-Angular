@@ -44,7 +44,7 @@ export class year2021day13 extends day {
   override part2(): string {
     const pointsCopy = this.points.map(p => ({ ...p }));
     this.runInstructions(pointsCopy, this.instructions.length);
-    return `Infrared thermal imaging camera system code:<br>${this.printLetters(pointsCopy)}`;
+    return `Infrared thermal imaging camera system code:\n${this.printLetters(pointsCopy)}`;
   }
 
   private printLetters(points: Point[]): string {

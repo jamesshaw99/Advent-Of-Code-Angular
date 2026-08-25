@@ -42,7 +42,7 @@ describe('2021 day13', () => {
   describe('part2', () => {
     it('prints the code formed after completing every fold', () => {
       expect(dayInstance.part2()).toBe(
-        'Infrared thermal imaging camera system code:<br>#####<br>#   #<br>#   #<br>#   #<br>#####'
+        'Infrared thermal imaging camera system code:\n#####\n#   #\n#   #\n#   #\n#####'
       );
     });
   });
