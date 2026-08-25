@@ -95,6 +95,19 @@ import { year2023day9 } from '../challenges/2023/day9';
 import { year2023day10 } from '../challenges/2023/day10';
 import { year2023day11 } from '../challenges/2023/day11';
 import { year2023day12 } from '../challenges/2023/day12';
+import { year2023day13 } from '../challenges/2023/day13';
+import { year2023day14 } from '../challenges/2023/day14';
+import { year2023day15 } from '../challenges/2023/day15';
+import { year2023day16 } from '../challenges/2023/day16';
+import { year2023day17 } from '../challenges/2023/day17';
+import { year2023day18 } from '../challenges/2023/day18';
+import { year2023day19 } from '../challenges/2023/day19';
+import { year2023day20 } from '../challenges/2023/day20';
+import { year2023day21 } from '../challenges/2023/day21';
+import { year2023day22 } from '../challenges/2023/day22';
+import { year2023day23 } from '../challenges/2023/day23';
+import { year2023day24 } from '../challenges/2023/day24';
+import { year2023day25 } from '../challenges/2023/day25';
 import { year2024day1 } from '../challenges/2024/day1';
 import { year2024day2 } from '../challenges/2024/day2';
 import { year2024day3 } from '../challenges/2024/day3';
@@ -243,6 +256,19 @@ export const challengesByYear: Record<number, Record<number, InstanceType<typeof
     10: new year2023day10(),
     11: new year2023day11(),
     12: new year2023day12(),
+    13: new year2023day13(),
+    14: new year2023day14(),
+    15: new year2023day15(),
+    16: new year2023day16(),
+    17: new year2023day17(),
+    18: new year2023day18(),
+    19: new year2023day19(),
+    20: new year2023day20(),
+    21: new year2023day21(),
+    22: new year2023day22(),
+    23: new year2023day23(),
+    24: new year2023day24(),
+    25: new year2023day25(),
   },
   2024: {
     1: new year2024day1(),
