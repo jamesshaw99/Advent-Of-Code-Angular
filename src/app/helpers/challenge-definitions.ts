@@ -12,6 +12,17 @@ import { year2018day11 } from '../challenges/2018/day11';
 import { year2018day12 } from '../challenges/2018/day12';
 import { year2018day13 } from '../challenges/2018/day13';
 import { year2018day14 } from '../challenges/2018/day14';
+import { year2018day15 } from '../challenges/2018/day15';
+import { year2018day16 } from '../challenges/2018/day16';
+import { year2018day17 } from '../challenges/2018/day17';
+import { year2018day18 } from '../challenges/2018/day18';
+import { year2018day19 } from '../challenges/2018/day19';
+import { year2018day20 } from '../challenges/2018/day20';
+import { year2018day21 } from '../challenges/2018/day21';
+import { year2018day22 } from '../challenges/2018/day22';
+import { year2018day23 } from '../challenges/2018/day23';
+import { year2018day24 } from '../challenges/2018/day24';
+import { year2018day25 } from '../challenges/2018/day25';
 import { year2019day1 } from '../challenges/2019/day1';
 import { year2019day2 } from '../challenges/2019/day2';
 import { year2019day3 } from '../challenges/2019/day3';
@@ -192,6 +203,17 @@ export const challengesByYear: Record<number, Record<number, InstanceType<typeof
     12: new year2018day12(),
     13: new year2018day13(),
     14: new year2018day14(),
+    15: new year2018day15(),
+    16: new year2018day16(),
+    17: new year2018day17(),
+    18: new year2018day18(),
+    19: new year2018day19(),
+    20: new year2018day20(),
+    21: new year2018day21(),
+    22: new year2018day22(),
+    23: new year2018day23(),
+    24: new year2018day24(),
+    25: new year2018day25(),
   },
   2019: {
     1: new year2019day1(),
