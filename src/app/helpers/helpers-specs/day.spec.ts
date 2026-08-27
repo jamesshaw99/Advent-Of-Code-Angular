@@ -21,13 +21,11 @@ describe('day Class', () => {
             vi.spyOn(instance, 'part1').mockReturnValue('result1');
             vi.spyOn(instance, 'part2').mockReturnValue('result2');
 
-            const mockPerformanceNow = vi.fn().mockName('performanceNow');
-            mockPerformanceNow.mockReturnValueOnce(1000).mockReturnValueOnce(
+            vi.spyOn(performance, 'now').mockReturnValueOnce(1000).mockReturnValueOnce(
             1100).mockReturnValueOnce(
             1200).mockReturnValueOnce(
             1250
             );
-            globalThis.performance = { now: mockPerformanceNow } as unknown as Performance;
 
             // Act
             const result = await instance.run(input);

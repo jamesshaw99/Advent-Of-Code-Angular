@@ -10,6 +10,9 @@
     "target": "ES2022",
     "module": "ES2022"
   },
+  "files": [
+    "src/test-setup.ts"
+  ],
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.d.ts",

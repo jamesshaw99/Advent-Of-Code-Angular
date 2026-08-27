@@ -5,10 +5,10 @@
     "ng": "ng",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "npm-run-all --sequential test:frontend test:backend",
-    "test:frontend": "ng test",
-    "test:backend": "vitest run --config backend/vitest.config.mts",
-    "test:ui": "ng test --configuration=ui",
+    "test": "vitest run",
+    "test:frontend": "vitest run --project frontend",
+    "test:backend": "vitest run --project backend",
+    "test:ui": "vitest --ui",
     "generate-challenges": "node generate-challenge-imports.js",
     "start:frontend": "npm run generate-challenges && ng serve",
     "start:backend": "node ./backend/server.js",
@@ -31,6 +31,8 @@
     "zone.js": "~0.16.0"
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.7.1",
+    "@analogjs/vitest-angular": "^2.7.1",
     "@angular-devkit/build-angular": "^22.1.4",
     "@angular/cli": "^22.1.4",
     "@angular/compiler-cli": "^22.1.2",
