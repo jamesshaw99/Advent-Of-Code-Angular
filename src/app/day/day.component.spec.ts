@@ -1,7 +1,9 @@
 import type { MockedObject } from "vitest";
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DayComponent, ChallengeResult, ChallengeDescription } from './day.component';
+import { DayComponent } from './day.component';
 import { RunnerService } from '../services/runner.service';
+import { ChallengeResult } from '../models/ChallengeResult';
+import { ChallengeDescription } from '../models/ChallengeDescription';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChallengeInfoService } from '../services/challenge-info.service';
 import { of, Subject } from 'rxjs';

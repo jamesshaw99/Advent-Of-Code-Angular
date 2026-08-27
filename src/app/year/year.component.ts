@@ -6,13 +6,9 @@ import { Observable, from, map, mergeMap, scan, startWith, catchError, of, switc
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { AsyncPipe } from '@angular/common';
 import { RouteViewModelComponent } from '../shared/route-view-model.component';
+import { RunnerResults } from '../models/RunnerResults';
 
-export interface DailyResult {
-  day: number;
-  part1: string;
-  part2: string;
-  timePart1: number;
-  timePart2: number;
+export interface DailyResult extends RunnerResults {
   title: string;
 }
 

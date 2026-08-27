@@ -1,10 +1,8 @@
 import { day } from "../../helpers/day";
 import { Point } from "../../models/point";
+import { DirectedInstruction } from "../../models/DirectedInstruction";
 
-interface Instruction {
-  direction: 'x' | 'y';
-  value: number;
-}
+type Instruction = DirectedInstruction<'x' | 'y'>;
 
 export class year2021day13 extends day {
     private instructions: Instruction[] = [];

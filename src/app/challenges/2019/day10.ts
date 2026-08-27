@@ -1,10 +1,6 @@
 import { day } from '../../helpers/day';
 import { manhattanDistance } from '../../helpers/grid';
-
-interface Point {
-  x: number;
-  y: number;
-}
+import { Point } from '../../models/point';
 
 export class year2019day10 extends day {
   private asteroids: Point[] = [];

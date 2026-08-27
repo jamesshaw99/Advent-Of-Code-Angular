@@ -1,9 +1,7 @@
 import { day } from '../../helpers/day';
+import { DirectedInstruction } from '../../models/DirectedInstruction';
 
-interface Instruction {
-  direction: 'L' | 'R';
-  value: number;
-}
+type Instruction = DirectedInstruction<'L' | 'R'>;
 
 export class year2025day1 extends day {
   readonly MIN_POSITION = 0;

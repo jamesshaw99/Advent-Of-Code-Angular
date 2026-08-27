@@ -1,9 +1,5 @@
-import { day } from "../../helpers/day";
-
-interface Point {
-    row: number;
-    col: number;
-}
+import { day } from '../../helpers/day';
+import { Point } from '../../models/point';
 
 const MOVES: [number, number][] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
@@ -60,20 +56,20 @@ export class year2022day24 extends day {
             return rightSource !== '>' && leftSource !== '<' && downSource !== 'v' && upSource !== '^';
         };
 
-        let frontier = new Set<string>([`${from.row},${from.col}`]);
+        let frontier = new Set<string>([`${from.x},${from.y}`]);
         let time = startTime;
 
-        while (!frontier.has(`${to.row},${to.col}`)) {
+        while (!frontier.has(`${to.x},${to.y}`)) {
             time++;
             const next = new Set<string>();
 
             for (const key of frontier) {
-                const [row, col] = key.split(',').map(Number);
+                const [col, row] = key.split(',').map(Number);
                 for (const [dRow, dCol] of MOVES) {
                     const nextRow = row + dRow;
                     const nextCol = col + dCol;
                     if (isOpen(nextRow, nextCol, time)) {
-                        next.add(`${nextRow},${nextCol}`);
+                        next.add(`${nextCol},${nextRow}`);
                     }
                 }
             }
@@ -86,8 +82,8 @@ export class year2022day24 extends day {
 
     private parseGrid(): { grid: string[][]; start: Point; end: Point } {
         const grid = this.input.map((line) => [...line]);
-        const start: Point = { row: 0, col: grid[0].indexOf('.') };
-        const end: Point = { row: grid.length - 1, col: grid[grid.length - 1].indexOf('.') };
+        const start: Point = { x: grid[0].indexOf('.'), y: 0 };
+        const end: Point = { x: grid[grid.length - 1].indexOf('.'), y: grid.length - 1 };
 
         return { grid, start, end };
     }

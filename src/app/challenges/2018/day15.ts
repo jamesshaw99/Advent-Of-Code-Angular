@@ -1,5 +1,6 @@
 import { day } from '../../helpers/day';
 import { manhattanDistance, ORTHOGONAL_DIRECTIONS, readingOrder } from '../../helpers/grid';
+import { Point } from '../../models/point';
 
 interface UnitTemplate {
   x: number;
@@ -16,11 +17,6 @@ interface CombatResult {
   rounds: number;
   totalHp: number;
   elvesDied: boolean;
-}
-
-interface Point {
-  x: number;
-  y: number;
 }
 
 export class year2018day15 extends day {

@@ -1,7 +1,6 @@
-export interface Point {
-  x: number;
-  y: number;
-}
+import { Point } from '../models/point';
+
+export type { Point };
 
 export function readingOrder(a: Point, b: Point): number {
   return a.y - b.y || a.x - b.x;

@@ -1,15 +1,11 @@
 import { day } from '../../helpers/day';
 import { manhattanDistance } from '../../helpers/grid';
+import { Point } from '../../models/point';
 
 const REGION_DISTANCE_THRESHOLD = 10000;
 
-interface Coordinate {
-  x: number;
-  y: number;
-}
-
 export class year2018day6 extends day {
-  private coordinates: Coordinate[] = [];
+  private coordinates: Point[] = [];
 
   override preChallenge(): void {
     this.coordinates = this.input.map(line => {

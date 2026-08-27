@@ -1,10 +1,6 @@
 import { day } from '../../helpers/day';
 import { bfs } from '../../helpers/graphSearch';
-
-interface Point {
-  x: number;
-  y: number;
-}
+import { Point } from '../../models/point';
 
 const DIRECTIONS: Record<string, Point> = {
   N: { x: 0, y: -1 },

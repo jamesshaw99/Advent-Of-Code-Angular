@@ -5,19 +5,8 @@ import { ChallengeInfoService } from '../services/challenge-info.service';
 import { Observable, from, merge, of, scan, startWith, map, catchError, finalize } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { RouteViewModelComponent } from '../shared/route-view-model.component';
-
-export interface ChallengeResult {
-  part1: string;
-  part2: string;
-  timePart1: number;
-  timePart2: number;
-}
-
-export interface ChallengeDescription {
-  title: string;
-  part1Description: string;
-  part2Description: string;
-}
+import { ChallengeResult } from '../models/ChallengeResult';
+import { ChallengeDescription } from '../models/ChallengeDescription';
 
 interface DayViewModel {
   year: number;

@@ -5,6 +5,7 @@ import { challengesByYear } from '../helpers/challenge-definitions';
 import { day } from '../helpers/day';
 import { RunnerResults } from '../models/RunnerResults';
 import { YearInfo } from '../models/YearInfo';
+import { ChallengeResult } from '../models/ChallengeResult';
 
 @Injectable({
   providedIn: 'root',
@@ -17,12 +18,7 @@ export class RunnerService {
     Record<
       number,
       {
-        run: (input: string[]) => Promise<{
-          part1: string;
-          part2: string;
-          timePart1: number;
-          timePart2: number;
-        }>;
+        run: (input: string[]) => Promise<ChallengeResult>;
       }
     >
   > = {};
@@ -94,12 +90,7 @@ export class RunnerService {
     day: number,
     timeoutMs = 10000,
     signal?: AbortSignal
-  ): Promise<{
-    part1: string;
-    part2: string;
-    timePart1: number;
-    timePart2: number;
-  }> {
+  ): Promise<ChallengeResult> {
     const challenge = this.challenges[year]?.[day];
     if (!challenge) {
       return {
