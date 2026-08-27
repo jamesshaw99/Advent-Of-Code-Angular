@@ -16,6 +16,7 @@ const TOOLS_BY_REGION: Tool[][] = [
 ];
 
 export class year2018day22 extends day {
+  override title = "Mode Maze";
   private depth = 0;
   private targetX = 0;
   private targetY = 0;

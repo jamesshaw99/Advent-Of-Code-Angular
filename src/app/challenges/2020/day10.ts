@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2020day10 extends day {
+  override title = "Adapter Array";
     private adapters: number[] = [];
 
   override preChallenge(): void {

@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Instruction, parseInstruction, runInstruction } from '../../helpers/elfcode';
 
 export class year2018day19 extends day {
+  override title = "Go With The Flow";
   private ipRegister = 0;
   private instructions: Instruction[] = [];
 

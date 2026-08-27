@@ -3,7 +3,7 @@
     <button class="btn btn-secondary mb-3" (click)="goBack()">← Back to Overview</button>
     <div class="page-header">
       <h1>Advent of Code {{vm.year}}</h1>
-      @if (vm.dailyResults.length !== vm.noDays) {
+      @if (vm.phase === 'running' && vm.dailyResults.length !== vm.noDays) {
         <p>Days run: {{vm.dailyResults.length}} of {{vm.noDays}}</p>
         <mat-progress-bar
           mode="determinate"
@@ -12,20 +12,27 @@
         </mat-progress-bar>
       }
     </div>
-    <div class="calendar-grid">
-      @for (slot of vm.days; track slot.day) {
-        <a
-          class="day-tile"
-          [class.day-tile--gold]="slot.stars === 2"
-          [class.day-tile--partial]="slot.stars === 1"
-          [routerLink]="['/', vm.year, 'day', slot.day]"
-          [title]="slot.title ?? ('Day ' + slot.day)"
-        >
-          <span class="day-tile__number">{{slot.day}}</span>
-          <span class="day-tile__stars" aria-hidden="true">{{slot.starsLabel}}</span>
-        </a>
-      }
-    </div>
+
+    @if (vm.phase === 'fetching-inputs') {
+      <p>Fetching puzzle inputs…</p>
+    }
+
+    @if (vm.phase === 'running') {
+      <div class="calendar-grid">
+        @for (slot of vm.days; track slot.day) {
+          <a
+            class="day-tile"
+            [class.day-tile--gold]="slot.stars === 2"
+            [class.day-tile--partial]="slot.stars === 1"
+            [routerLink]="['/', vm.year, 'day', slot.day]"
+            [title]="'Day ' + slot.day + (slot.title ? ': ' + slot.title : '')"
+          >
+            <span class="day-tile__number">{{slot.day}}</span>
+            <span class="day-tile__stars" aria-hidden="true">{{slot.starsLabel}}</span>
+          </a>
+        }
+      </div>
+    }
 
     @if (vm.dailyResults.length) {
       <div class="results-log">

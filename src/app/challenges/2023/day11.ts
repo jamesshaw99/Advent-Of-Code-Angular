@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { manhattanDistance } from '../../helpers/grid';
 
 export class year2023day11 extends day {
+  override title = "Cosmic Expansion";
     emptyRows: number[] = [];
     emptyCols: number[] = [];
     galaxies: number[][] = [];

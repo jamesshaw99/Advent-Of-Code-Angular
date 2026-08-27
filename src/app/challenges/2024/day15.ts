@@ -15,6 +15,7 @@ const WIDE_TILES: Record<string, string> = {
 };
 
 export class year2024day15 extends day {
+  override title = "Warehouse Woes";
   gridLines: string[] = [];
   grid: string[][] = [];
   moves = '';

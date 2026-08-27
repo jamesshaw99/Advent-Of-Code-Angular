@@ -11,6 +11,7 @@ interface ReindeerState {
 const EAST = 1;
 
 export class year2024day16 extends day {
+  override title = "Reindeer Maze";
   grid: string[][] = [];
   startRow = 0;
   startCol = 0;

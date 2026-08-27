@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { ProgramExecutor } from '../../helpers/intcode/program-executor';
 
 export class year2019day2 extends day {
+  override title = "1202 Program Alarm";
   text!: string;
 
   override preChallenge(): void {

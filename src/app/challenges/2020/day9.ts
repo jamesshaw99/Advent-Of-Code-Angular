@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2020day9 extends day {
+  override title = "Encoding Error";
   preambleLen = 25;
   private data: number[] = [];
   private invalidNumber: number | null = null;

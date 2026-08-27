@@ -22,6 +22,7 @@ const GROUP_PATTERN =
   /^(\d+) units each with (\d+) hit points(?: \(([^)]*)\))? with an attack that does (\d+) (\w+) damage at initiative (\d+)$/;
 
 export class year2018day24 extends day {
+  override title = "Immune System Simulator 20XX";
   private immuneLines: string[] = [];
   private infectionLines: string[] = [];
 

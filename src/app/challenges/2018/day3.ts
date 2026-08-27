@@ -9,6 +9,7 @@ interface Claim {
 }
 
 export class year2018day3 extends day {
+  override title = "No Matter How You Slice It";
   private claims: Claim[] = [];
 
   override preChallenge(): void {

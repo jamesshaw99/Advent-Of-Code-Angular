@@ -17,6 +17,7 @@ interface ProgramState {
 }
 
 export class year2020day8 extends day {
+  override title = "Handheld Halting";
   private instructions: Instruction[] = [];
 
   override preChallenge(): void {

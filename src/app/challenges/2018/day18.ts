@@ -5,6 +5,7 @@ const PART1_MINUTES = 10;
 const PART2_MINUTES = 1_000_000_000;
 
 export class year2018day18 extends day {
+  override title = "Settlers of The North Pole";
   private grid: string[][] = [];
 
   override preChallenge(): void {

@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2018day14 extends day {
+  override title = "Chocolate Charts";
   private inputText = '';
 
   override preChallenge(): void {

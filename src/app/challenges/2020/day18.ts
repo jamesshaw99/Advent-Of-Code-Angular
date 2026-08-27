@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2020day18 extends day {
+  override title = "Operation Order";
   override preChallenge(): void {
     this.input = this.input.map((line) => line.replace(/\s+/g, ''));
   }

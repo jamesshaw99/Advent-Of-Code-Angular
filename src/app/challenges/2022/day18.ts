@@ -10,6 +10,7 @@ const NEIGHBOR_OFFSETS: readonly Cube[] = [
 ];
 
 export class year2022day18 extends day {
+  override title = "Boiling Boulders";
     override part1(): string {
         const cubes = this.parseCubes();
         const occupied = new Set(cubes.map((cube) => cube.join(',')));

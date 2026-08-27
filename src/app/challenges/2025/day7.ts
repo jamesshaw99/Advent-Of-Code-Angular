@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Point } from '../../models/point';
 
 export class year2025day7 extends day {
+  override title = "Laboratories";
   grid: string[][] = [];
   beamStart!: Point;
   rows!: number;

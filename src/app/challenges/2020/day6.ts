@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2020day6 extends day {
+  override title = "Custom Customs";
   private groups: string[][] = [];
 
   override preChallenge(): void {

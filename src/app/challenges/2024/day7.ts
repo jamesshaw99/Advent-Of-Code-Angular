@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day7 extends day {
+  override title = "Bridge Repair";
   override part1(): string {
     let totalCalibrationResult = 0;
 

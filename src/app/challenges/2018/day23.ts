@@ -20,6 +20,7 @@ interface CubeEntry {
 }
 
 export class year2018day23 extends day {
+  override title = "Experimental Emergency Teleportation";
   private bots: Bot[] = [];
 
   override preChallenge(): void {

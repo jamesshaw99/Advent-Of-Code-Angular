@@ -4,6 +4,7 @@ import { DirectedInstruction } from '../../models/DirectedInstruction';
 type Instruction = DirectedInstruction<'L' | 'R'>;
 
 export class year2025day1 extends day {
+  override title = "Secret Entrance";
   readonly MIN_POSITION = 0;
   readonly MAX_POSITION = 99;
   readonly RANGE_SIZE = 100;

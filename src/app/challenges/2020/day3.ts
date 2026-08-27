@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { Point } from "../../models/point";
 
 export class year2020day3 extends day {
+  override title = "Toboggan Trajectory";
   override part1(): string {
     return `We would encounter ${this.countTrees(3, 1)} trees`;
   }

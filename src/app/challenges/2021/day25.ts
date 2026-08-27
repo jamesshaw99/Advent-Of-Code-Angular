@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { parseCharGrid } from '../../helpers/grid';
 
 export class year2021day25 extends day {
+  override title = "Sea Cucumber";
   private initialGrid: { data: Uint8Array<ArrayBufferLike>; width: number; height: number } = {
     data: new Uint8Array(0),
     width: 0,

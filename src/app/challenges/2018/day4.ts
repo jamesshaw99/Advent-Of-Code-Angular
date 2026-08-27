@@ -8,6 +8,7 @@ interface LogEntry {
 }
 
 export class year2018day4 extends day {
+  override title = "Repose Record";
   private sleepMinutesByGuard = new Map<number, number[]>();
 
   override preChallenge(): void {

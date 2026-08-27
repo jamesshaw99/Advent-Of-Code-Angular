@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day8 extends day {
+  override title = "Space Image Format";
   layerWidth = 25;
   layerHeight = 6;
   private pixels = '';

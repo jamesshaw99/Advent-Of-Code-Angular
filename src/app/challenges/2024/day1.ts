@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day1 extends day {
+  override title = "Historian Hysteria";
   leftList: number[] = [];
   rightList: number[] = [];
 

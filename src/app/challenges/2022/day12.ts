@@ -4,6 +4,7 @@ import { gridNeighbors } from "../../helpers/grid";
 import { Point } from "../../models/point";
 
 export class year2022day12 extends day {
+  override title = "Hill Climbing Algorithm";
     override part1(): string {
         const { grid, start, end } = this.parseGrid();
         const result = bfs(

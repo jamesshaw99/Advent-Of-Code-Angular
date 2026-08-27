@@ -45,4 +45,26 @@ describe('InputService', () => {
       req.flush(mockText);
     });
   });
+
+  describe('loadAllInputs', () => {
+    it('should load a batch of inputs and split each into trimmed lines', () => {
+      // Arrange
+      const year = 2023;
+      const days = [1, 2, 3];
+
+      // Act
+      service.loadAllInputs(year, days).subscribe((data) => {
+        // Assert
+        expect(data).toEqual({
+          1: ['line1', 'line2'],
+          2: [''],
+          3: null,
+        });
+      });
+
+      const req = httpMock.expectOne(`http://localhost:3000/challenge/2023/batch?days=1,2,3`);
+      expect(req.request.method).toBe('GET');
+      req.flush({ 1: 'line1\nline2', 2: '', 3: null });
+    });
+  });
 });

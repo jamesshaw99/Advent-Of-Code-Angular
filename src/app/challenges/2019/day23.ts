@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Cluster } from '../../helpers/intcode/cluster';
 
 export class year2019day23 extends day {
+  override title = "Category Six";
   private text = '';
 
   override preChallenge(): void {

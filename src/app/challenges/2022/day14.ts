@@ -4,6 +4,7 @@ import { Line } from "../../helpers/line";
 const SOURCE = { x: 500, y: 0 };
 
 export class year2022day14 extends day {
+  override title = "Regolith Reservoir";
     override part1(): string {
         const blocked = this.buildRockSet();
         const abyss = this.maxY(blocked);

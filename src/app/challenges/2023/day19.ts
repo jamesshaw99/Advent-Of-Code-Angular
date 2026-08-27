@@ -18,6 +18,7 @@ type Part = Record<Category, number>;
 type Range = Record<Category, [number, number]>;
 
 export class year2023day19 extends day {
+  override title = "Aplenty";
     override part1(): string {
         const { workflows, parts } = this.parseInput();
 

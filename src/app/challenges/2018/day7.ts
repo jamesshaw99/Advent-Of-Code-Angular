@@ -4,6 +4,7 @@ const WORKER_COUNT = 5;
 const BASE_STEP_SECONDS = 60;
 
 export class year2018day7 extends day {
+  override title = "The Sum of Its Parts";
   private prerequisites = new Map<string, Set<string>>();
 
   override preChallenge(): void {

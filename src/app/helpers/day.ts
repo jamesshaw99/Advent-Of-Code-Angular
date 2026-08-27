@@ -1,6 +1,7 @@
 
 export class day {
   input: string[] = [];
+  title = '';
 
   async run(input: string[]): Promise<{ part1: string; part2: string; timePart1: number; timePart2: number }> {
     this.input = input;

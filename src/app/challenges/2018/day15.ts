@@ -20,6 +20,7 @@ interface CombatResult {
 }
 
 export class year2018day15 extends day {
+  override title = "Beverage Bandits";
   private walls = new Set<string>();
   private unitsTemplate: UnitTemplate[] = [];
   private rows = 0;

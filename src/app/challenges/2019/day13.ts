@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { ProgramExecutor } from '../../helpers/intcode/program-executor';
 
 export class year2019day13 extends day {
+  override title = "Care Package";
   private text = '';
 
   override preChallenge(): void {

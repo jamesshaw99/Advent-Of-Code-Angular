@@ -5,6 +5,7 @@ import { Point } from '../../models/point';
 const REGION_DISTANCE_THRESHOLD = 10000;
 
 export class year2018day6 extends day {
+  override title = "Chronal Coordinates";
   private coordinates: Point[] = [];
 
   override preChallenge(): void {

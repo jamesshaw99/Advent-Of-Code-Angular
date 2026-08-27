@@ -3,6 +3,7 @@ import { day } from "../../helpers/day";
 type Job = { value: number } | { left: string; operator: string; right: string };
 
 export class year2022day21 extends day {
+  override title = "Monkey Math";
     override part1(): string {
         const monkeys = this.parseMonkeys();
         return `Root yells: ${this.evaluate(monkeys, 'root')}`;

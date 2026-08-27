@@ -12,6 +12,7 @@ interface MapEntry {
 }
 
 export class year2023day5 extends day {
+  override title = "If You Give A Seed A Fertilizer";
   private seeds: number[] = [];
   private maps: MapEntry[][] = [];
   

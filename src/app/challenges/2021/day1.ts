@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2021day1 extends day {
+  override title = "Sonar Sweep";
     depths: number[] = [];
 
     override preChallenge(): void {

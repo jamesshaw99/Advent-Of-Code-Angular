@@ -7,6 +7,7 @@ interface Item {
 const DECRYPTION_KEY = 811589153;
 
 export class year2022day20 extends day {
+  override title = "Grove Positioning System";
     override part1(): string {
         const items = this.parseItems();
         this.mix(items, 1);

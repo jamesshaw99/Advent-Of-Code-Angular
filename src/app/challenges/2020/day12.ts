@@ -7,6 +7,7 @@ interface Instruction {
 }
 
 export class year2020day12 extends day {
+  override title = "Rain Risk";
 private instructions: Instruction[] = [];
 
   override preChallenge(): void {

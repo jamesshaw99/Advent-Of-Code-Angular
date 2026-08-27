@@ -6,6 +6,7 @@ interface Token {
 }
 
 export class year2021day18 extends day {
+  override title = "Snailfish";
   private numbers: Token[][] = [];
 
   override preChallenge(): void {

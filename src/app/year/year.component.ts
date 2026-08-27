@@ -2,14 +2,14 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RunnerService } from '../services/runner.service';
 import { Params, RouterLink } from '@angular/router';
 import { ChallengeInfoService } from '../services/challenge-info.service';
-import { Observable, from, map, mergeMap, scan, startWith, catchError, of, switchMap } from 'rxjs';
+import { Observable, from, map, scan, startWith, catchError, of, switchMap } from 'rxjs';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { AsyncPipe } from '@angular/common';
 import { RouteViewModelComponent } from '../shared/route-view-model.component';
 import { RunnerResults } from '../models/RunnerResults';
 
 export interface DailyResult extends RunnerResults {
-  title: string;
+  title: string | null;
 }
 
 export interface DaySlot {
@@ -22,6 +22,7 @@ export interface DaySlot {
 interface YearViewModel {
   year: number;
   noDays: number;
+  phase: 'fetching-inputs' | 'running';
   dailyResults: DailyResult[];
   days: DaySlot[];
   completionPercentage: number;
@@ -39,7 +40,7 @@ export class YearComponent extends RouteViewModelComponent<YearViewModel> {
   private challengeInfoService = inject(ChallengeInfoService);
 
   protected getInitialVm(): YearViewModel {
-    return { year: 0, noDays: 0, dailyResults: [], days: [], completionPercentage: 0 };
+    return { year: 0, noDays: 0, phase: 'fetching-inputs', dailyResults: [], days: [], completionPercentage: 0 };
   }
 
   protected buildViewModel$(params: Params): Observable<YearViewModel> {
@@ -47,11 +48,18 @@ export class YearComponent extends RouteViewModelComponent<YearViewModel> {
     const noDays = this.challengeInfoService.getNumberOfDaysForYear(year);
     const totalDays = year >= 2025 ? 12 : 25;
 
-    return from(this.runnerService.runAllChallenges(year)).pipe(
+    const base: YearViewModel = {
+      year,
+      noDays,
+      phase: 'fetching-inputs',
+      dailyResults: [],
+      days: this.buildDaySlots(totalDays, []),
+      completionPercentage: 0,
+    };
+
+    const running$ = from(this.runnerService.runAllChallenges(year)).pipe(
       switchMap((subject) => subject.pipe(
-        mergeMap((data) => this.challengeInfoService.getChallengeTitle(year, data.day).pipe(
-          map((title) => ({ ...data, title: title || 'Unknown Title' }))
-        )),
+        map((data) => ({ ...data, title: this.challengeInfoService.getKnownTitle(year, data.day) })),
         scan((acc: DailyResult[], resultWithTitle) => {
           const insertIndex = acc.findIndex((result) => result.day > resultWithTitle.day);
           return insertIndex === -1
@@ -61,15 +69,19 @@ export class YearComponent extends RouteViewModelComponent<YearViewModel> {
         startWith([] as DailyResult[]),
       )),
       map((dailyResults) => ({
-        year,
-        noDays,
+        phase: 'running' as const,
         dailyResults,
         days: this.buildDaySlots(totalDays, dailyResults),
         completionPercentage: noDays ? (dailyResults.length / noDays) * 100 : 0,
       })),
+    );
+
+    return running$.pipe(
+      scan((acc, partial) => ({ ...acc, ...partial }), base),
+      startWith(base),
       catchError((err) => {
         console.error('Subscription error:', err);
-        return of({ year, noDays, dailyResults: [] as DailyResult[], days: this.buildDaySlots(totalDays, []), completionPercentage: 0 });
+        return of({ ...base, phase: 'running' as const });
       }),
     );
   }

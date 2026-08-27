@@ -6,6 +6,7 @@ interface BusInfo {
 }
 
 export class year2020day13 extends day {
+  override title = "Shuttle Search";
   private earliestTimestamp = 0;
   private busSchedule: string[] = [];
 

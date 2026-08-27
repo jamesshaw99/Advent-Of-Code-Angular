@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2023day14 extends day {
+  override title = "Parabolic Reflector Dish";
     override part1(): string {
         const grid = this.parseGrid();
         this.tiltNorth(grid);

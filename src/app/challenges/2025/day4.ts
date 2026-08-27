@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2025day4 extends day {
+  override title = "Printing Department";
   grid: string[][] = [];
   rows = 0;
   cols = 0;

@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Tile } from '../../helpers/tile';
 
 export class year2020day20 extends day {
+  override title = "Jurassic Jigsaw";
   private tiles = new Map<number, Tile>();
 
   override preChallenge(): void {

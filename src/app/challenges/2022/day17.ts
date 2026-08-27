@@ -14,6 +14,7 @@ const CHAMBER_WIDTH = 7;
 const SURFACE_DEPTH = 40;
 
 export class year2022day17 extends day {
+  override title = "Pyroclastic Flow";
     override part1(): string {
         return `Tower height: ${this.simulate(2022)}`;
     }

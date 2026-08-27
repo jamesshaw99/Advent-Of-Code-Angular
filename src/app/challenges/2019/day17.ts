@@ -30,6 +30,7 @@ const AHEAD_DELTA: Record<Facing, { dx: number; dy: number }> = {
 };
 
 export class year2019day17 extends day {
+  override title = "Set and Forget";
   private text = '';
 
   override preChallenge(): void {

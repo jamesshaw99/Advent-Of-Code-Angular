@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { Deck } from "../../helpers/deck";
 
 export class year2020day22 extends day {
+  override title = "Crab Combat";
   private player1Start: number[] = [];
   private player2Start: number[] = [];
 

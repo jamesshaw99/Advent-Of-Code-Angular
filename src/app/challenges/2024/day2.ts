@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day2 extends day {
+  override title = "Red-Nosed Reports";
   override part1(): string {
     let safeCount = 0;
     for (const report of this.input) {

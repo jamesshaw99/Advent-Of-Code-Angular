@@ -11,6 +11,7 @@ interface Edge {
 }
 
 export class year2023day23 extends day {
+  override title = "A Long Walk";
     override part1(): string {
         return `Longest hike: ${this.findLongestHike(true)}`;
     }

@@ -3,6 +3,7 @@ import { dijkstra } from '../../helpers/graphSearch';
 import { gridNeighbors, parseDigitGrid } from '../../helpers/grid';
 
 export class year2021day15 extends day {
+  override title = "Chiton";
   private originalGrid: number[][] = [];
 
   override preChallenge(): void {

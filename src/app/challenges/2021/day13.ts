@@ -5,6 +5,7 @@ import { DirectedInstruction } from "../../models/DirectedInstruction";
 type Instruction = DirectedInstruction<'x' | 'y'>;
 
 export class year2021day13 extends day {
+  override title = "Transparent Origami";
     private instructions: Instruction[] = [];
   private points: Point[] = [];
 

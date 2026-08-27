@@ -3,6 +3,7 @@ import { day } from "../../helpers/day";
 const DIRECTIONS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
 export class year2023day21 extends day {
+  override title = "Step Counter";
     override part1(): string {
         return `Reachable plots: ${this.countReachablePlots(64, false)}`;
     }

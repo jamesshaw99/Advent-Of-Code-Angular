@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2020day19 extends day {
+  override title = "Monster Messages";
   private rules = new Map<number, string>();
     private messages: string[] = [];
 

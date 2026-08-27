@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2021day7 extends day {
+  override title = "The Treachery of Whales";
     crabSubmarines: number[] = [];
 
     override preChallenge(): void {

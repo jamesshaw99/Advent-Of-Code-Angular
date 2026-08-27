@@ -3,6 +3,7 @@ import { day } from "../../helpers/day";
 import { ExitReason } from "../../helpers/enums";
 
 export class year2019day7 extends day {
+  override title = "Amplification Circuit";
   private text = '';
   private phases: number[] = [];
   private listOfPossiblePhases: number[][] = [];

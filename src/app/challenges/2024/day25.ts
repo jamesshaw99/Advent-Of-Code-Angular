@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day25 extends day {
+  override title = "Code Chronicle";
   locks: number[][] = [];
   keys: number[][] = [];
 

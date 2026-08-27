@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2023day10 extends day {
+  override title = "Pipe Maze";
   grid: string[][] = [];
   visited: boolean[][] = [];
 

@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2023day15 extends day {
+  override title = "Lens Library";
     override part1(): string {
         const total = this.buildSteps().reduce((sum, step) => sum + this.hash(step), 0);
         return `Sum of hashes: ${total}`;

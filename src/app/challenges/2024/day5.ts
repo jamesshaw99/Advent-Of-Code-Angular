@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day5 extends day {
+  override title = "Print Queue";
     private orderRules = new Map<number, Set<number>>();
     private updates: number[][] = [];
 

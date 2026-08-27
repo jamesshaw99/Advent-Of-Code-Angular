@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Game } from '../../helpers/game';
 
 export class year2023day2 extends day {
+  override title = "Cube Conundrum";
   private games: Game[] = [];
 
   override preChallenge(): void {

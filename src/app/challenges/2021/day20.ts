@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day20 extends day {
+  override title = "Trench Map";
   private enhancementAlgorithm = '';
   private initialGrid: { data: Uint8Array; width: number; height: number } = {
     data: new Uint8Array(0),

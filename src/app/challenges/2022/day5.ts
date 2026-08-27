@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day5 extends day {
+  override title = "Supply Stacks";
     private stacks: string[][] = [];
     private instructionsList: string[] = [];
 

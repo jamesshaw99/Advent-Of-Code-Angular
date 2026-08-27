@@ -17,7 +17,8 @@ describe('RunnerService', () => {
 
     beforeEach(() => {
         inputService = {
-            loadInput: vi.fn().mockName("InputService.loadInput")
+            loadInput: vi.fn().mockName("InputService.loadInput"),
+            loadAllInputs: vi.fn().mockName("InputService.loadAllInputs")
         } as unknown as MockedObject<InputService>;
 
         mockChallengesByYear = {
@@ -100,81 +101,97 @@ describe('RunnerService', () => {
     });
 
     describe('runAllChallenges', () => {
-        it('should run all challenges for a given year', async () => {
-            vi.useFakeTimers();
-            try {
-                // Arrange
-                const year = 2024;
-                const mockResults = [
-                    {
-                        day: 1,
-                        part1: 'result1',
-                        part2: 'result2',
-                        timePart1: 0,
-                        timePart2: 0,
-                    },
-                    {
-                        day: 2,
-                        part1: 'result1',
-                        part2: 'result2',
-                        timePart1: 0,
-                        timePart2: 0,
-                    },
-                    {
-                        day: 3,
-                        part1: 'result1',
-                        part2: 'result2',
-                        timePart1: 0,
-                        timePart2: 0,
-                    },
-                ];
+        interface FakeWorker {
+            postMessage: Mock;
+            terminate: Mock;
+            onmessage: ((ev: MessageEvent) => void) | null;
+            onerror: ((ev: ErrorEvent) => void) | null;
+            lastMessage?: { year: number; day: number; input: string[] };
+        }
 
-                vi.spyOn(service, 'runChallenge').mockImplementation((_year: number, day: number) => {
-                    return new Promise((resolve) => {
-                        setTimeout(() => {
-                            resolve(mockResults.find((result) => result.day === day)!);
-                        }, 100);
-                    });
-                });
+        it('fetches all inputs via one batch call, then runs every challenge concurrently', async () => {
+            // Arrange
+            const year = 2024;
+            const workers: FakeWorker[] = [];
+            window.Worker ??= class { } as unknown as typeof Worker;
+            vi.spyOn(window, 'Worker').mockImplementation(function (this: FakeWorker) {
+                this.postMessage = vi.fn((msg) => { this.lastMessage = msg; });
+                this.terminate = vi.fn();
+                this.onmessage = null;
+                this.onerror = null;
+                workers.push(this);
+                return this;
+            } as unknown as typeof Worker);
 
-                // Act
-                const emittedResults: RunnerResults[] = [];
-                const subjectPromise = service.runAllChallenges(year);
+            inputService.loadAllInputs.mockReturnValue(of({
+                1: ['input1'],
+                2: ['input2'],
+                3: ['input3'],
+            }));
 
-                subjectPromise.then((subject) => {
-                    subject.subscribe((result) => {
-                        emittedResults.push(result);
-                    });
-                });
+            const mockResults: Record<number, RunnerResults> = {
+                1: { day: 1, part1: 'result1', part2: 'result2', timePart1: 0, timePart2: 0 },
+                2: { day: 2, part1: 'result1', part2: 'result2', timePart1: 0, timePart2: 0 },
+                3: { day: 3, part1: 'result1', part2: 'result2', timePart1: 0, timePart2: 0 },
+            };
 
-                await vi.advanceTimersByTimeAsync(300);
+            // Act
+            const emittedResults: RunnerResults[] = [];
+            const subject = await service.runAllChallenges(year);
+            subject.subscribe((result) => emittedResults.push(result));
 
-                // Assert
-                expect(emittedResults.length).toBe(3);
-                expect(emittedResults[0]).toEqual({
-                    day: 1,
-                    part1: 'result1',
-                    part2: 'result2',
-                    timePart1: 0,
-                    timePart2: 0,
-                });
-                expect(emittedResults[1]).toEqual({
-                    day: 2,
-                    part1: 'result1',
-                    part2: 'result2',
-                    timePart1: 0,
-                    timePart2: 0,
-                });
-                expect(emittedResults[2]).toEqual({
-                    day: 3,
-                    part1: 'result1',
-                    part2: 'result2',
-                    timePart1: 0,
-                    timePart2: 0,
-                });
-            } finally {
-                vi.useRealTimers();
-            }
+            // Let the microtask queue flush so every day's worker gets created and posted to concurrently.
+            await Promise.resolve();
+            await Promise.resolve();
+
+            // Assert every day's input was fetched via the single batch call, not per-day requests.
+            expect(inputService.loadAllInputs).toHaveBeenCalledWith(year, [1, 2, 3]);
+            expect(workers.length).toBe(3);
+
+            // Resolve all three workers "at once" to confirm execution is still fully concurrent.
+            workers.forEach((worker) => {
+                const day = worker.lastMessage!.day;
+                worker.onmessage?.({ data: mockResults[day] } as MessageEvent);
+            });
+
+            await Promise.resolve();
+            await Promise.resolve();
+
+            // Assert
+            expect(emittedResults.length).toBe(3);
+            expect(emittedResults.map((r) => r.day).sort()).toEqual([1, 2, 3]);
+            expect(emittedResults).toEqual(expect.arrayContaining(Object.values(mockResults)));
+        });
+
+        it('reports a per-day error and continues when a day has no input', async () => {
+            // Arrange
+            const year = 2024;
+            window.Worker ??= class { } as unknown as typeof Worker;
+            vi.spyOn(window, 'Worker').mockImplementation(function (this: FakeWorker) {
+                this.postMessage = vi.fn((msg) => { this.lastMessage = msg; });
+                this.terminate = vi.fn();
+                this.onmessage = null;
+                this.onerror = null;
+                return this;
+            } as unknown as typeof Worker);
+
+            inputService.loadAllInputs.mockReturnValue(of({
+                1: null,
+                2: ['input2'],
+                3: ['input3'],
+            }));
+
+            // Act
+            const emittedResults: RunnerResults[] = [];
+            const subject = await service.runAllChallenges(year);
+            subject.subscribe((result) => emittedResults.push(result));
+
+            await Promise.resolve();
+            await Promise.resolve();
+
+            // Assert
+            const dayOneResult = emittedResults.find((r) => r.day === 1);
+            expect(dayOneResult?.part1).toContain('Error');
         });
     });
 

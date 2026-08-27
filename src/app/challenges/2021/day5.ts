@@ -3,6 +3,7 @@ import { Line } from "../../helpers/line";
 import { Point } from "../../models/point";
 
 export class year2021day5 extends day {
+  override title = "Hydrothermal Venture";
     private grid: number[][] = [];
     private lines: Line[] = [];
     private maxX = 0;

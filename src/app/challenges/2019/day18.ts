@@ -16,6 +16,7 @@ interface KeyReachability {
 }
 
 export class year2019day18 extends day {
+  override title = "Many-Worlds Interpretation";
   override part1(): string {
     return `${this.solve(false)}`;
   }

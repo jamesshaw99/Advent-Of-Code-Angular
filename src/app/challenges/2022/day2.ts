@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day2 extends day {
+  override title = "Rock Paper Scissors";
     override part1(): string {
         const outcomes = new Map<string, number>([
             ["A X", 4],

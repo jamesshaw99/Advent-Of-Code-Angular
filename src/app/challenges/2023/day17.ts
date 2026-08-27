@@ -11,6 +11,7 @@ interface CrucibleState {
 const DIRECTIONS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
 export class year2023day17 extends day {
+  override title = "Clumsy Crucible";
     override part1(): string {
         return `Least heat loss: ${this.findLeastHeatLoss(1, 3)}`;
     }

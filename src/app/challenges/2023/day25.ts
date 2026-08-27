@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2023day25 extends day {
+  override title = "Snowverload";
     override part1(): string {
         const { nodeCount, adjacency } = this.buildGraph();
         const [groupA, groupB] = this.findThreeEdgeCutPartition(nodeCount, adjacency);

@@ -7,6 +7,7 @@ interface Machine {
 }
 
 export class year2025day10 extends day {
+  override title = "Factory";
   machines: Machine[] = [];
 
   override preChallenge(): void {

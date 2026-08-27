@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day24 extends day {
+  override title = "Arithmetic Logic Unit";
   private programLines: string[] = [];
 
   override preChallenge(): void {

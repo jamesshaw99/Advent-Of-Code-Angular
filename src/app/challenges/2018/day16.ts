@@ -8,6 +8,7 @@ interface Sample {
 }
 
 export class year2018day16 extends day {
+  override title = "Chronal Classification";
   private samples: Sample[] = [];
   private program: number[][] = [];
 

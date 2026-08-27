@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2018day5 extends day {
+  override title = "Alchemical Reduction";
   private polymer = '';
 
   override preChallenge(): void {

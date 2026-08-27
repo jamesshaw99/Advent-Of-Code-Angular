@@ -6,6 +6,7 @@ interface Brick {
 }
 
 export class year2023day22 extends day {
+  override title = "Sand Slabs";
     override part1(): string {
         const { supports, supportedBy } = this.settleBricks();
 

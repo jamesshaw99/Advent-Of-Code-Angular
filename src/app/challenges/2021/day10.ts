@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2021day10 extends day {
+  override title = "Syntax Scoring";
     private readonly syntaxScores = new Map([
         [')', 3],
         [']', 57],

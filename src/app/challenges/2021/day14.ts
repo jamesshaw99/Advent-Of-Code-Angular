@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day14 extends day {
+  override title = "Extended Polymerization";
   private template = '';
   private rules = new Map<string, string>();
 

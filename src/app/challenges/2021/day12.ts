@@ -2,6 +2,7 @@ import { BigCave, Cave, SmallCave } from '../../helpers/cave';
 import { day } from '../../helpers/day';
 
 export class year2021day12 extends day {
+  override title = "Passage Pathing";
   private caveMap = new Map<string, Cave>();
   private start: Cave | null = null;
   private end: Cave | null = null;

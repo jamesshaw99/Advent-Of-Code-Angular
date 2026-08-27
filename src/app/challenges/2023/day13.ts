@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2023day13 extends day {
+  override title = "Point of Incidence";
     override part1(): string {
         return `Summary: ${this.summarize(0)}`;
     }

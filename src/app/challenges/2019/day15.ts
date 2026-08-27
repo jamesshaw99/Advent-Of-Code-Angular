@@ -28,6 +28,7 @@ const MOVE_DELTA: Record<Direction, { dx: number; dy: number }> = {
 };
 
 export class year2019day15 extends day {
+  override title = "Oxygen System";
   private text = '';
 
   override preChallenge(): void {

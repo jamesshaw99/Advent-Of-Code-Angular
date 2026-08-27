@@ -39,6 +39,7 @@ const FACING_ORDER: Facing[] = ['right', 'down', 'left', 'up'];
 const EDGE_DIRECTIONS: Facing[] = ['left', 'right', 'up', 'down'];
 
 export class year2022day22 extends day {
+  override title = "Monkey Map";
     override part1(): string {
         const { grid, moves } = this.parseInput();
         const finalPosition = this.walkFlat(grid, moves);

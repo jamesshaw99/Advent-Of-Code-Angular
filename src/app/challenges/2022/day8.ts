@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { parseDigitGrid } from "../../helpers/grid";
 
 export class year2022day8 extends day {
+  override title = "Treetop Tree House";
     override part1(): string {
         const grid = parseDigitGrid(this.input);
         let visibleCount = 0;

@@ -3,6 +3,7 @@ import { manhattanDistance } from '../../helpers/grid';
 import { Point } from '../../models/point';
 
 export class year2019day10 extends day {
+  override title = "Monitoring Station";
   private asteroids: Point[] = [];
 
   override preChallenge(): void {

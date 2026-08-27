@@ -8,6 +8,7 @@ interface Gate {
 }
 
 export class year2024day24 extends day {
+  override title = "Crossed Wires";
   wires = new Map<string, number>();
   gates: Gate[] = [];
   gatesByOutput = new Map<string, Gate>();

@@ -9,6 +9,7 @@ interface Edge {
 }
 
 export class year2025day8 extends day {
+  override title = "Playground";
   junctionBoxes: Point3D[] = [];
   connectionsToMake = 1000;
   edges: Edge[] = [];

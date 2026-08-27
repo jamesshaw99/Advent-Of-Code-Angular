@@ -10,6 +10,7 @@ const DIRECTIONS: Record<string, Point> = {
 };
 
 export class year2018day20 extends day {
+  override title = "A Regular Map";
   private regex = '';
 
   override preChallenge(): void {

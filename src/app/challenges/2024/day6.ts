@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { ORTHOGONAL_DIRECTIONS, parseCharGrid } from '../../helpers/grid';
 
 export class year2024day6 extends day {
+  override title = "Guard Gallivant";
   map: string[][] = [];
   visited = new Set<string>();
   guardPosition: { row: number; col: number } = { row: 0, col: 0 };

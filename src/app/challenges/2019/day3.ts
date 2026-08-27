@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day3 extends day {
+  override title = "Crossed Wires";
   private lines: string[][] = [];
   private closestDistance = Number.MAX_SAFE_INTEGER;
   private shortestWire = Number.MAX_SAFE_INTEGER;

@@ -6,6 +6,7 @@ interface Hailstone {
 }
 
 export class year2023day24 extends day {
+  override title = "Never Tell Me The Odds";
     override part1(): string {
         return `Intersecting pairs: ${this.countIntersections(200000000000000, 400000000000000)}`;
     }

@@ -11,6 +11,7 @@ interface Reaction {
 }
 
 export class year2019day14 extends day {
+  override title = "Space Stoichiometry";
   private reactions = new Map<string, Reaction>();
 
   override preChallenge(): void {

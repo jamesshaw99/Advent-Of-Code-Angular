@@ -12,6 +12,7 @@ interface SignedRegion {
 }
 
 export class year2021day22 extends day {
+  override title = "Reactor Reboot";
   private instructions: Instruction[] = [];
 
   override preChallenge(): void {

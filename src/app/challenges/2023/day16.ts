@@ -8,6 +8,7 @@ interface Beam {
 }
 
 export class year2023day16 extends day {
+  override title = "The Floor Will Be Lava";
     override part1(): string {
         const grid = this.buildGrid();
         const energized = this.countEnergized(grid, { row: 0, col: 0, dRow: 0, dCol: 1 });

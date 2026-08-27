@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day9 extends day {
+  override title = "Disk Fragmenter";
   private diskMap!: string;
 
   override preChallenge(): void {

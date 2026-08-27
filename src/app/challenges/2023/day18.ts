@@ -16,6 +16,7 @@ const DIRECTIONS: Record<string, [number, number]> = {
 const HEX_DIRECTIONS: [number, number][] = [[0, 1], [1, 0], [0, -1], [-1, 0]];
 
 export class year2023day18 extends day {
+  override title = "Lavaduct Lagoon";
     override part1(): string {
         const instructions = this.input.map(line => {
             const [dir, distance] = line.split(' ');

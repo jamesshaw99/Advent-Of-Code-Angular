@@ -8,6 +8,7 @@ interface PasswordPolicy {
 }
 
 export class year2020day2 extends day {
+  override title = "Password Philosophy";
   private policies: PasswordPolicy[] = [];
 
   override preChallenge(): void {

@@ -6,6 +6,7 @@ interface FoodItem {
 }
 
 export class year2020day21 extends day {
+  override title = "Allergen Assessment";
   private foods: FoodItem[] = [];
   private allergenToIngredient = new Map<string, string>();
   private allIngredients = new Set<string>();

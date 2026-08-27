@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { DIAGONAL_DIRECTIONS, inBounds, parseDigitGrid } from "../../helpers/grid";
 
 export class year2021day11 extends day {
+  override title = "Dumbo Octopus";
     private octopuses: number[][] = [];
     private readonly directions = DIAGONAL_DIRECTIONS;
 

@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { Record } from "../../helpers/record";
 
 export class year2023day12 extends day {
+  override title = "Hot Springs";
     private cache = new Map<string, number>();
 
     override part1(): string {

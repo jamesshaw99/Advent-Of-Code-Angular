@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2020day5 extends day {
+  override title = "Binary Boarding";
   seatIds: number[] = [];
 
   override preChallenge(): void {

@@ -14,6 +14,7 @@ interface Placement {
 }
 
 export class year2025day12 extends day {
+  override title = "Christmas Tree Farm";
   shapeCells = new Map<number, Cell[]>();
   shapeOrientations = new Map<number, Cell[][]>();
   regions: Region[] = [];

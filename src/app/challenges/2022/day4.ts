@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day4 extends day {
+  override title = "Camp Cleanup";
     override part1(): string {
         let count = 0;
         for (const pairs of this.input) {

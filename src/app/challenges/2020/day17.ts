@@ -2,6 +2,7 @@ import { ConwayCubes } from '../../helpers/conwayCubes';
 import { day } from '../../helpers/day';
 
 export class year2020day17 extends day {
+  override title = "Conway Cubes";
   private lines: string[] = [];
 
   override preChallenge(): void {

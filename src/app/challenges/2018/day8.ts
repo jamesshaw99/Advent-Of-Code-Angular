@@ -6,6 +6,7 @@ interface TreeNode {
 }
 
 export class year2018day8 extends day {
+  override title = "Memory Maneuver";
   private root!: TreeNode;
 
   override preChallenge(): void {

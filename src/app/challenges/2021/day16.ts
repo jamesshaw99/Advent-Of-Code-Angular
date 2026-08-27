@@ -9,6 +9,7 @@ interface Packet {
 }
 
 export class year2021day16 extends day {
+  override title = "Packet Decoder";
   private rootPacket!: Packet;
 
   override preChallenge(): void {

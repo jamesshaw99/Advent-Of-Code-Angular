@@ -3,6 +3,7 @@ import { day } from '../../helpers/day';
 const MODULUS = 16777216n;
 
 export class year2024day22 extends day {
+  override title = "Monkey Market";
   initialSecrets: bigint[] = [];
 
   override preChallenge(): void {

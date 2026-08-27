@@ -3,6 +3,7 @@ import { day } from '../../helpers/day';
 type NodeMap = Map<string, Node>;
 
 export class year2019day6 extends day {
+  override title = "Universal Orbit Map";
   private orbitsMap: NodeMap = new Map<string, Node>();
 
   override preChallenge(): void {

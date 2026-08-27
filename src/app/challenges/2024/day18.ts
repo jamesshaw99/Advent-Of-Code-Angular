@@ -3,6 +3,7 @@ import { inBounds, ORTHOGONAL_DIRECTIONS } from '../../helpers/grid';
 import { bfs } from '../../helpers/graphSearch';
 
 export class year2024day18 extends day {
+  override title = "RAM Run";
   gridSize = 71;
   bytesToSimulate = 1024;
   coordinates: [number, number][] = [];

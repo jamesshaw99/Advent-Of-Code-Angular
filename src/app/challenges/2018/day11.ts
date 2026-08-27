@@ -3,6 +3,7 @@ import { day } from '../../helpers/day';
 const GRID_SIZE = 300;
 
 export class year2018day11 extends day {
+  override title = "Chronal Charge";
   private serial = 0;
   private prefixSums: number[][] = [];
 

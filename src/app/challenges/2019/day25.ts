@@ -32,6 +32,7 @@ type ExploreResult =
   | { status: 'success'; computer: ProgramExecutor; inventory: string[]; sensorDirection: string };
 
 export class year2019day25 extends day {
+  override title = "Cryostasis";
   private text = '';
 
   override preChallenge(): void {

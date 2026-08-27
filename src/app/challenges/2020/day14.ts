@@ -7,6 +7,7 @@ interface Instruction {
 }
 
 export class year2020day14 extends day {
+  override title = "Docking Data";
   private instructions: Instruction[] = [];
 
   override preChallenge(): void {

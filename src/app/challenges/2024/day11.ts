@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day11 extends day {
+  override title = "Plutonian Pebbles";
   stones: number[] = [];
 
   public override preChallenge(): void {

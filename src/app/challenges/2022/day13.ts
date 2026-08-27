@@ -3,6 +3,7 @@ import { day } from "../../helpers/day";
 type Packet = number | Packet[];
 
 export class year2022day13 extends day {
+  override title = "Distress Signal";
     override part1(): string {
         const pairs = this.parsePairs();
         const sum = pairs.reduce((acc, [left, right], index) => {

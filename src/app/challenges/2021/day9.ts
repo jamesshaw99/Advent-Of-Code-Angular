@@ -3,6 +3,7 @@ import { gridNeighbors, parseDigitGrid } from "../../helpers/grid";
 import { bfs } from "../../helpers/graphSearch";
 
 export class year2021day9 extends day {
+  override title = "Smoke Basin";
     heightmap: number[][] = [];
 
     override preChallenge(): void {

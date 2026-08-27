@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { ProgramExecutor } from '../../helpers/intcode/program-executor';
 
 export class year2019day19 extends day {
+  override title = "Tractor Beam";
   private text = '';
 
   override preChallenge(): void {

@@ -2,6 +2,7 @@ import { BingoBoard } from "../../helpers/bingoBoard";
 import { day } from "../../helpers/day";
 
 export class year2021day4 extends day {
+  override title = "Giant Squid";
     private numbers: number[] = [];
     private boards: BingoBoard[] = [];
 

@@ -7,6 +7,7 @@ export interface Problem {
 }
 
 export class year2025day6 extends day {
+  override title = "Trash Compactor";
   problems: Problem[] = [];
 
   override preChallenge(): void {

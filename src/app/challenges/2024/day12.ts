@@ -15,6 +15,7 @@ interface RegionMetrics {
 }
 
 export class year2024day12 extends day {
+  override title = "Garden Groups";
   directions: readonly [number, number][] = ORTHOGONAL_DIRECTIONS;
   grid: string[][] = [];
   rows = 0;

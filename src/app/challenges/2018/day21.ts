@@ -14,6 +14,7 @@ interface HashChainParams {
 }
 
 export class year2018day21 extends day {
+  override title = "Chronal Conversion";
   private ipRegister = 0;
   private instructions: Instruction[] = [];
 

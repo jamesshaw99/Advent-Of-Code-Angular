@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day23 extends day {
+  override title = "LAN Party";
   adjacency = new Map<string, Set<string>>();
 
   override preChallenge(): void {

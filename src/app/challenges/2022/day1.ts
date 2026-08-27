@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day1 extends day {
+  override title = "Calorie Counting";
     calories: number[] = new Array(this.input.length+1);
 
     override preChallenge(): void {

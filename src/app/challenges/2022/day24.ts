@@ -4,6 +4,7 @@ import { Point } from '../../models/point';
 const MOVES: [number, number][] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
 export class year2022day24 extends day {
+  override title = "Blizzard Basin";
     override part1(): string {
         const { grid, start, end } = this.parseGrid();
         const time = this.shortestTime(grid, start, end, 0);

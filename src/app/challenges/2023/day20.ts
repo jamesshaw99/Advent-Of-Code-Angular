@@ -16,6 +16,7 @@ interface Pulse {
 }
 
 export class year2023day20 extends day {
+  override title = "Pulse Propagation";
     override part1(): string {
         const modules = this.parseModules();
         const flipFlopState = new Map<string, boolean>();

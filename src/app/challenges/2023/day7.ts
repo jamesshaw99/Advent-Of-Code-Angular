@@ -118,6 +118,7 @@ class HandsRecognizer {
 }
 
 export class year2023day7 extends day {
+  override title = "Camel Cards";
     private hands: Hand[] = [];
 
     override preChallenge(): void {

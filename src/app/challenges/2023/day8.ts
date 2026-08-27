@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { lcmAll } from "../../helpers/mathUtils";
 
 export class year2023day8 extends day {
+  override title = "Haunted Wasteland";
     instructions = '';
     nodes: Map<string, string[]> = new Map<string, string[]>();
 

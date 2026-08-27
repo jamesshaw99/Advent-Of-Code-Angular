@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2023day9 extends day {
+  override title = "Mirage Maintenance";
   oasisReport: number[][] = [];
 
   override preChallenge(): void {

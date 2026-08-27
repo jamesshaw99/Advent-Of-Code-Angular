@@ -1,8 +1,10 @@
 const puppeteer = require("puppeteer");
+const { AOC_USER_AGENT } = require("./aoc-client");
 
 async function scrapeChallengeData(year, day) {
   const browser = await puppeteer.launch();
   const page = await browser.newPage();
+  await page.setUserAgent(AOC_USER_AGENT);
 
   const cookies = [
     {

@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { InputService } from './input.service';
-import { Subject } from 'rxjs';
+import { firstValueFrom, ReplaySubject, Subject } from 'rxjs';
 import { challengesByYear } from '../helpers/challenge-definitions';
 import { day } from '../helpers/day';
 import { RunnerResults } from '../models/RunnerResults';
@@ -52,18 +52,30 @@ export class RunnerService {
     });
   }
 
+  /**
+   * Uses a ReplaySubject rather than a plain Subject: since inputs are already fetched
+   * by the time this returns, a day with no input throws synchronously (no network
+   * round-trip left to await), so its error can be emitted before the caller subscribes.
+   * Replaying guarantees that emission is never silently lost.
+   */
   async runAllChallenges(year: number): Promise<Subject<RunnerResults>> {
     const days = Object.keys(this.challenges[year] || {}).map((day) =>
       parseInt(day, 10)
     );
-    const resultsSubject = new Subject<RunnerResults>();
+
+    const inputsByDay = await firstValueFrom(this.inputService.loadAllInputs(year, days));
+
+    const resultsSubject = new ReplaySubject<RunnerResults>();
 
     (async () => {
       const challengePromises = days.map(async (day) => {
         try {
-          const result = await this.runChallenge(year, day);
-          const dayResult = { day, ...result };
-          resultsSubject.next(dayResult);
+          const input = inputsByDay[day];
+          if (!input) {
+            throw new Error('No input available');
+          }
+          const result = await this.runWorkerWithInput(year, day, input);
+          resultsSubject.next({ day, ...result });
         } catch (error) {
           console.error(`Error running challenge for Day ${day}:`, error);
           resultsSubject.next({
@@ -75,8 +87,6 @@ export class RunnerService {
           });
         }
       });
-
-      challengePromises.forEach((promise) => promise);
 
       await Promise.all(challengePromises);
       resultsSubject.complete();
@@ -140,6 +150,43 @@ export class RunnerService {
           finish(() => reject(`Input loading failed: ${err}`));
         },
       });
+    });
+  }
+
+  private runWorkerWithInput(
+    year: number,
+    day: number,
+    input: string[],
+    timeoutMs = 10000
+  ): Promise<ChallengeResult> {
+    return new Promise((resolve, reject) => {
+      const worker = new Worker(
+        new URL('../runner.worker.ts', import.meta.url)
+      );
+      let settled = false;
+
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        worker.terminate();
+        reject(`Day ${day} of ${year} timed out after ${timeoutMs}ms`);
+      }, timeoutMs);
+
+      const finish = (fn: () => void) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn();
+        worker.terminate();
+      };
+
+      worker.onmessage = ({ data }) => {
+        finish(() => (data.error ? reject(data.stack) : resolve(data)));
+      };
+      worker.onerror = (err) => {
+        finish(() => reject(err));
+      };
+      worker.postMessage({ year, day, input });
     });
   }
 }

@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2018day2 extends day {
+  override title = "Inventory Management System";
   private ids: string[] = [];
 
   override preChallenge(): void {

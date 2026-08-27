@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day3 extends day {
+  override title = "Binary Diagnostic";
   override part1(): string {
     const gamma = this.getVal(true),
       epsilon = this.getVal(false);

@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day4 extends day {
+  override title = "Ceres Search";
   override part1(): string {
     const word = 'XMAS';
     const wordLength = word.length;

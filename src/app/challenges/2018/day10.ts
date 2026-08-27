@@ -8,6 +8,7 @@ interface LightPoint {
 }
 
 export class year2018day10 extends day {
+  override title = "The Stars Align";
   private points: LightPoint[] = [];
   private seconds = 0;
 

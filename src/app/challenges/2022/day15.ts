@@ -11,6 +11,7 @@ interface Sensor {
 }
 
 export class year2022day15 extends day {
+  override title = "Beacon Exclusion Zone";
     override part1(): string {
         return `Positions without a beacon: ${this.countExcludedOnRow(2000000)}`;
     }

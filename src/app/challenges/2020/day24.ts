@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { HexTileGrid } from "../../helpers/hexTileGrid";
 
 export class year2020day24 extends day {
+  override title = "Lobby Layout";
   private hexGrid = new HexTileGrid();
 
   override preChallenge(): void {

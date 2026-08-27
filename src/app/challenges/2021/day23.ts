@@ -7,6 +7,7 @@ const STEP_COST: Record<string, number> = { A: 1, B: 10, C: 100, D: 1000 };
 const VALID_HALLWAY_STOPS = [0, 1, 3, 5, 7, 9, 10];
 
 export class year2021day23 extends day {
+  override title = "Amphipod";
   private rawLines: string[] = [];
 
   override preChallenge(): void {

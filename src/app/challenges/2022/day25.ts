@@ -4,6 +4,7 @@ const DIGIT_VALUES: Record<string, number> = { '2': 2, '1': 1, '0': 0, '-': -1, 
 const VALUE_DIGITS: [number, string][] = [[2, '2'], [1, '1'], [0, '0'], [-1, '-'], [-2, '=']];
 
 export class year2022day25 extends day {
+  override title = "Full of Hot Air";
     override part1(): string {
         const sum = this.input.reduce((acc, line) => acc + this.snafuToDecimal(line), 0);
         return `SNAFU sum: ${this.decimalToSnafu(sum)}`;

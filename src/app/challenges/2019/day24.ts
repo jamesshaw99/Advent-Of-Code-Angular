@@ -3,6 +3,7 @@ import { day } from '../../helpers/day';
 type Grid = string[][];
 
 export class year2019day24 extends day {
+  override title = "Planet of Discord";
   minutes = 200;
 
   private static readonly directions: [number, number][] = [

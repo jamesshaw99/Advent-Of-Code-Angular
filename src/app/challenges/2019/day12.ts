@@ -9,6 +9,7 @@ interface Moon {
 }
 
 export class year2019day12 extends day {
+  override title = "The N-Body Problem";
   steps = 1000;
   private initialPositions: Axes[] = [];
 

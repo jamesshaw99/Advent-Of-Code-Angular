@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { catchError, map, Observable, of, tap } from 'rxjs';
+import { catchError, Observable, of, tap } from 'rxjs';
 import { ChallengeInfo } from '../models/ChallengeInfo';
 import { challengesByYear } from '../helpers/challenge-definitions';
 
@@ -29,19 +29,8 @@ export class ChallengeInfoService {
     );
   }
 
-  getChallengeTitle(
-    year: number,
-    day: number
-  ): Observable<string> {
-      const cached = this.challengeInfo[year]?.[day];
-      if (cached) {
-        return of(cached.title);
-      }
-
-      return this.fetchAndCache(year, day).pipe(
-        map((data) => data.title || 'No title available'),
-        catchError(() => of('No title available'))
-      );
+  getKnownTitle(year: number, day: number): string | null {
+    return challengesByYear[year]?.[day]?.title || null;
   }
 
   private fetchAndCache(year: number, day: number): Observable<ChallengeInfo> {

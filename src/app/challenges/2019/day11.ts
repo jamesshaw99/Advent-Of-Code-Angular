@@ -16,6 +16,7 @@ const MOVE_DELTA: Record<Direction, { dx: number; dy: number }> = {
 };
 
 export class year2019day11 extends day {
+  override title = "Space Police";
   private text = '';
 
   override preChallenge(): void {

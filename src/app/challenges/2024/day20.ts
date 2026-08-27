@@ -15,6 +15,7 @@ function generateCheatOffsets(maxLength: number): [number, number][] {
 }
 
 export class year2024day20 extends day {
+  override title = "Race Condition";
   grid: string[][] = [];
   rows = 0;
   cols = 0;

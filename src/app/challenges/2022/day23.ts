@@ -15,6 +15,7 @@ const PROPOSALS: { check: Point[]; move: Point }[] = [
 ];
 
 export class year2022day23 extends day {
+  override title = "Unstable Diffusion";
     override part1(): string {
         let elves = this.parseElves();
         for (let round = 0; round < 10; round++) {

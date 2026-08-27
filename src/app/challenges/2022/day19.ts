@@ -9,6 +9,7 @@ interface Blueprint {
 }
 
 export class year2022day19 extends day {
+  override title = "Not Enough Minerals";
     override part1(): string {
         const blueprints = this.parseBlueprints();
         const sum = blueprints.reduce((acc, bp) => acc + bp.id * this.maxGeodes(bp, 24), 0);

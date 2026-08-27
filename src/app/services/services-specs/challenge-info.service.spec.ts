@@ -97,63 +97,27 @@ describe('ChallengeInfoService', () => {
         });
     });
 
-    describe('getChallengeTitle', () => {
-        it('should return the cached title if available', async () => {
+    describe('getKnownTitle', () => {
+        it('should return the title already set on a challenge day, synchronously and with no HTTP call', () => {
             // Arrange
-            const year = 2025;
-            const day = 1;
-            service['challengeInfo'] = {
-                [year]: {
-                    [day]: { title: 'Cached Challenge Title', part1Description: '', part2Description: '' },
-                },
-            };
+            const [yearWithChallenges] = Object.keys(challengesByYear).map(Number);
+            const [dayWithChallenge] = Object.keys(challengesByYear[yearWithChallenges]).map(Number);
+            const expectedTitle = challengesByYear[yearWithChallenges][dayWithChallenge].title;
 
             // Act
-            const title$ = service.getChallengeTitle(year, day);
+            const result = service.getKnownTitle(yearWithChallenges, dayWithChallenge);
 
             // Assert
-            title$.subscribe((title) => {
-                expect(title).toBe('Cached Challenge Title');
-            });
+            expect(result).toBe(expectedTitle);
+            expect(result).toBeTruthy();
         });
 
-        it('should fetch the title from HTTP if not cached and then cache it', async () => {
-            // Arrange
-            const year = 2025;
-            const day = 1;
-            const mockResponse = { title: 'Fetched Challenge Title', part1Description: '', part2Description: '' };
-
+        it('should return null for a year/day with no known challenge', () => {
             // Act
-            const title$ = service.getChallengeTitle(year, day);
+            const result = service.getKnownTitle(1900, 1);
 
             // Assert
-            title$.subscribe((title) => {
-                expect(title).toBe('Fetched Challenge Title');
-                expect(service['challengeInfo'][year][day]).toEqual(mockResponse);
-            });
-
-            const req = httpMock.expectOne(`http://localhost:3000/scrape/${year}/${day}`);
-            expect(req.request.method).toBe('GET');
-            req.flush(mockResponse);
-        });
-
-        it('should return "No title available" if the HTTP response has no title', async () => {
-            // Arrange
-            const year = 2025;
-            const day = 1;
-            const mockResponse = {};
-
-            // Act
-            const title$ = service.getChallengeTitle(year, day);
-
-            // Assert
-            title$.subscribe((title) => {
-                expect(title).toBe('No title available');
-            });
-
-            const req = httpMock.expectOne(`http://localhost:3000/scrape/${year}/${day}`);
-            expect(req.request.method).toBe('GET');
-            req.flush(mockResponse);
+            expect(result).toBeNull();
         });
     });
 });

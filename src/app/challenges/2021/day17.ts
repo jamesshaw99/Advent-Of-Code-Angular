@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day17 extends day {
+  override title = "Trick Shot";
   private xMin = 0;
   private xMax = 0;
   private yMin = 0;

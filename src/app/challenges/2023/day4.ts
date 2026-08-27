@@ -7,6 +7,7 @@ interface Card {
 }
 
 export class year2023day4 extends day {
+  override title = "Scratchcards";
   cardCopies = new Map<number, number>();
 
   override part1(): string {

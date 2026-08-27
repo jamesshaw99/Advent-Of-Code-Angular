@@ -4,7 +4,7 @@ import { YearComponent, DailyResult } from './year.component';
 import { RunnerService } from '../services/runner.service';
 import { ChallengeInfoService } from '../services/challenge-info.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 import { RunnerResults } from '../models/RunnerResults';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
@@ -26,6 +26,7 @@ describe('YearComponent', () => {
         let vm!: {
             year: number;
             noDays: number;
+            phase: 'fetching-inputs' | 'running';
             dailyResults: DailyResult[];
             completionPercentage: number;
         };
@@ -39,7 +40,7 @@ describe('YearComponent', () => {
             runAllChallenges: vi.fn().mockName("RunnerService.runAllChallenges")
         } as unknown as MockedObject<RunnerService>;
         mockChallengeInfoService = {
-            getChallengeTitle: vi.fn().mockName("ChallengeInfoService.getChallengeTitle"),
+            getKnownTitle: vi.fn().mockName("ChallengeInfoService.getKnownTitle"),
             getNumberOfDaysForYear: vi.fn().mockName("ChallengeInfoService.getNumberOfDaysForYear")
         } as unknown as MockedObject<ChallengeInfoService>;
         mockRouter = {
@@ -73,7 +74,7 @@ describe('YearComponent', () => {
             // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
-            mockChallengeInfoService.getChallengeTitle.mockReturnValue(of(''));
+            mockChallengeInfoService.getKnownTitle.mockReturnValue(null);
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
             // Act
@@ -87,11 +88,36 @@ describe('YearComponent', () => {
             expect(mockRunnerService.runAllChallenges).toHaveBeenCalledWith(2023);
         });
 
+        it('should start in the fetching-inputs phase before runAllChallenges resolves, then move to running', async () => {
+            // Arrange
+            let resolveRunAllChallenges!: (subject: Subject<RunnerResults>) => void;
+            mockRunnerService.runAllChallenges.mockReturnValue(
+                new Promise((resolve) => { resolveRunAllChallenges = resolve; })
+            );
+            mockChallengeInfoService.getKnownTitle.mockReturnValue(null);
+            mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
+
+            // Act
+            fixture.detectChanges();
+            mockParams.next({ year: 2023 });
+            await flushPromises();
+
+            // Assert: still waiting on runAllChallenges to resolve
+            expect(latestVm().phase).toBe('fetching-inputs');
+
+            // Act: inputs have now been fetched
+            resolveRunAllChallenges(new Subject<RunnerResults>());
+            await flushPromises();
+
+            // Assert
+            expect(latestVm().phase).toBe('running');
+        });
+
         it('should insert incoming results in day order regardless of arrival order', async () => {
             // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
-            mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
+            mockChallengeInfoService.getKnownTitle.mockImplementation((_year, day) => `Challenge Day ${day}`);
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
             fixture.detectChanges();
@@ -116,7 +142,7 @@ describe('YearComponent', () => {
             const subjectFor2023 = new Subject<RunnerResults>();
             const subjectFor2024 = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockImplementation((year: number) => Promise.resolve(year === 2023 ? subjectFor2023 : subjectFor2024));
-            mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
+            mockChallengeInfoService.getKnownTitle.mockImplementation((_year, day) => `Challenge Day ${day}`);
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
             // Act
@@ -144,7 +170,7 @@ describe('YearComponent', () => {
             // Arrange
             const mockSubject = new Subject<RunnerResults>();
             mockRunnerService.runAllChallenges.mockResolvedValue(mockSubject);
-            mockChallengeInfoService.getChallengeTitle.mockImplementation((_year, day) => of(`Challenge Day ${day}`));
+            mockChallengeInfoService.getKnownTitle.mockImplementation((_year, day) => `Challenge Day ${day}`);
             mockChallengeInfoService.getNumberOfDaysForYear.mockReturnValue(25);
 
             fixture.detectChanges();

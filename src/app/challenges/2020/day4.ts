@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2020day4 extends day {
+  override title = "Passport Processing";
   private passports: Map<string, string>[] = [];
   private readonly REQUIRED_FIELDS = ['byr', 'iyr', 'eyr', 'hgt', 'hcl', 'pid', 'ecl'] as const;
   private readonly EYE_COLORS = new Set(['amb', 'blu', 'brn', 'gry', 'grn', 'hzl', 'oth']);

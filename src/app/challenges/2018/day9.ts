@@ -8,6 +8,7 @@ class MarbleNode {
 }
 
 export class year2018day9 extends day {
+  override title = "Marble Mania";
   private playerCount = 0;
   private lastMarble = 0;
 

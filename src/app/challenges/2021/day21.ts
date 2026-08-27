@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2021day21 extends day {
+  override title = "Dirac Dice";
   private player1Start = 0;
   private player2Start = 0;
 

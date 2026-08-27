@@ -5,6 +5,7 @@ interface Range {
   end: number;
 }
 export class year2025day5 extends day {
+  override title = "Cafeteria";
   freshRanges: Range[] = [];
   ingredientIds: number[] = [];
 

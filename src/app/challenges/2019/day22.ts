@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day22 extends day {
+  override title = "Slam Shuffle";
   deckSize = 10007;
   targetCard = 2019;
 

@@ -9,6 +9,7 @@ interface Point4 {
 }
 
 export class year2018day25 extends day {
+  override title = "Four-Dimensional Adventure";
   private points: Point4[] = [];
 
   override preChallenge(): void {

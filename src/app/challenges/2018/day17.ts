@@ -6,6 +6,7 @@ interface RowScanResult {
 }
 
 export class year2018day17 extends day {
+  override title = "Reservoir Research";
   private clay = new Set<string>();
   private water = new Map<string, string>();
   private minY = 0;

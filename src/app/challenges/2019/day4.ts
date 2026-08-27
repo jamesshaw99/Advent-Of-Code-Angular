@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day4 extends day {
+  override title = "Secure Container";
   private min!: number;
   private max!: number;
 

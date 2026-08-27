@@ -3,6 +3,7 @@ import { day } from "../../helpers/day";
 import { Display } from "../../helpers/display";
 
 export class year2021day8 extends day {
+  override title = "Seven Segment Search";
     override part1(): string {
         const count = this.input
             .flatMap(line => line.substring(line.lastIndexOf('|') + 1).trim().split(/\s+/))

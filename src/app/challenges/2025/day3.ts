@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2025day3 extends day {
+  override title = "Lobby";
   override part1(): string | Promise<string> {
     const total = this.input
       .map((bank) => this.findMaxJoltage(bank, 2))

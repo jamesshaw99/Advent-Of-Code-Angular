@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day"
 
 export class year2023day6 extends day {
+  override title = "Wait For It";
 private time: number[] = [];
     private distance: number[] = [];
 

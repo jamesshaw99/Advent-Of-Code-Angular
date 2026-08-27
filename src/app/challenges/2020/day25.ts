@@ -2,6 +2,7 @@ import { CryptoDevice } from "../../helpers/cryptoDevice";
 import { day } from "../../helpers/day";
 
 export class year2020day25 extends day {
+  override title = "Combo Breaker";
   private cardPublicKey!: number;
   private doorPublicKey!: number;
 

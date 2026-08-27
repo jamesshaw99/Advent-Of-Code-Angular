@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2024day3 extends day {
+  override title = "Mull It Over";
   memory = '';
   override preChallenge(): void {
     this.memory = this.input.join('');

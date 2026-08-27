@@ -8,6 +8,7 @@ interface Valve {
 }
 
 export class year2022day16 extends day {
+  override title = "Proboscidea Volcanium";
     override part1(): string {
         const best = this.bestPressurePerValveSet(30);
         const max = Math.max(...best.values());

@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day16 extends day {
+  override title = "Flawed Frequency Transmission";
   private static readonly basePattern = [0, 1, 0, -1];
 
   private line = '';

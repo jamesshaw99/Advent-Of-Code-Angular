@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2025day2 extends day {
+  override title = "Gift Shop";
   ranges: string[] = [];
 
   override preChallenge(): void {

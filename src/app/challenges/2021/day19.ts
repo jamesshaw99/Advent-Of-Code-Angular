@@ -17,6 +17,7 @@ interface Match {
 }
 
 export class year2021day19 extends day {
+  override title = "Beacon Scanner";
   private scannerBeacons: Point3[][] = [];
   private resolution: Resolution | undefined;
 

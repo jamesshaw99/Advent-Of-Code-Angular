@@ -12,6 +12,7 @@ interface Monkey {
 }
 
 export class year2022day11 extends day {
+  override title = "Monkey in the Middle";
     override part1(): string {
         const monkeys = this.parseMonkeys();
         this.runRounds(monkeys, 20, (item) => Math.floor(item / 3));

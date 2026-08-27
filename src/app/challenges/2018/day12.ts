@@ -4,6 +4,7 @@ const TOTAL_GENERATIONS_PART2 = 50_000_000_000;
 const STABLE_STREAK_REQUIRED = 5;
 
 export class year2018day12 extends day {
+  override title = "Subterranean Sustainability";
   private initialState = new Set<number>();
   private rules = new Map<string, boolean>();
 

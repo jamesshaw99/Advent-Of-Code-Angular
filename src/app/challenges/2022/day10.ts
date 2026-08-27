@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day10 extends day {
+  override title = "Cathode-Ray Tube";
     override part1(): string {
         const signalStrengths = this.runProgram((cycle, x) => {
             if (cycle >= 20 && (cycle - 20) % 40 === 0) {

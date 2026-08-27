@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2023day1 extends day {
+  override title = "Trebuchet?!";
   private values: number[] = [];
 
   public override part1(): string {

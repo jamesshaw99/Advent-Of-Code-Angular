@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2025day11 extends day {
+  override title = "Reactor";
   graph = new Map<string, string[]>();
 
   override preChallenge(): void {

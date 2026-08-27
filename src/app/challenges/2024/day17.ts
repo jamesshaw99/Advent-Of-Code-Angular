@@ -8,6 +8,7 @@ interface RunResult {
 }
 
 export class year2024day17 extends day {
+  override title = "Chronospatial Computer";
   registerA = 0n;
   registerB = 0n;
   registerC = 0n;

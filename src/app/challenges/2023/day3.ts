@@ -3,6 +3,7 @@ import { PartNo } from '../../helpers/partNo';
 import { Symbol } from '../../helpers/symbol';
 
 export class year2023day3 extends day {
+  override title = "Gear Ratios";
   private partNos: PartNo[] = [];
   private symbols: Symbol[] = [];
 

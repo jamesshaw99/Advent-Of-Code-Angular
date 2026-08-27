@@ -8,6 +8,7 @@ interface Robot {
 }
 
 export class year2024day14 extends day {
+  override title = "Restroom Redoubt";
   robots: Robot[] = [];
   width = 101;
   height = 103;

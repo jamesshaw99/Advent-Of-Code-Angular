@@ -10,6 +10,7 @@ interface ParsedMaze {
 }
 
 export class year2019day20 extends day {
+  override title = "Donut Maze";
   private grid: string[] = [];
   private width = 0;
   private height = 0;

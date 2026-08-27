@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2021day2 extends day {
+  override title = "Dive!";
     override part1(): string {
         let horizontal = 0, depth = 0;
         for(const command of this.input) {

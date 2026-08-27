@@ -10,6 +10,7 @@ interface ClawMachine {
 }
 
 export class year2024day13 extends day {
+  override title = "Claw Contraption";
   machines: ClawMachine[] = [];
 
   override preChallenge(): void {

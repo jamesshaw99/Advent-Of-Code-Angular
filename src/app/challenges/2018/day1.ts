@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2018day1 extends day {
+  override title = "Chronal Calibration";
   private changes: number[] = [];
 
   override preChallenge(): void {

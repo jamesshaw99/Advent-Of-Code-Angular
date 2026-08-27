@@ -25,6 +25,7 @@ function gapFor(type: KeypadType): [number, number] {
 }
 
 export class year2024day21 extends day {
+  override title = "Keypad Conundrum";
   codes: string[] = [];
   memo = new Map<string, number>();
 

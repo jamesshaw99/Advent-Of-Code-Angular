@@ -14,4 +14,14 @@ export class InputService {
       map((text: string) => text.trimEnd().split('\n'))
     );
   }
+
+  loadAllInputs(year: number, days: number[]): Observable<Record<number, string[] | null>> {
+    return this.http
+      .get<Record<number, string | null>>(`http://localhost:3000/challenge/${year}/batch?days=${days.join(',')}`)
+      .pipe(
+        map((byDay) => Object.fromEntries(
+          Object.entries(byDay).map(([day, text]) => [day, text != null ? text.trimEnd().split('\n') : null])
+        ))
+      );
+  }
 }

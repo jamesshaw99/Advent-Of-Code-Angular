@@ -10,6 +10,7 @@ interface Rule {
 }
 
 export class year2020day16 extends day {
+  override title = "Ticket Translation";
 private rules: Rule[] = [];
     private nearbyTickets: number[][] = [];
     private myTicket: number[] = [];

@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { Dir } from "../../helpers/dir";
 
 export class year2022day7 extends day {
+  override title = "No Space Left On Device";
     private dirs = new Map<string, Dir>();
     private root!: Dir;
 

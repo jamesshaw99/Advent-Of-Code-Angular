@@ -13,6 +13,7 @@ const DELTAS: Record<string, [number, number]> = {
 };
 
 export class year2022day9 extends day {
+  override title = "Rope Bridge";
     override part1(): string {
         return `Tail visited positions: ${this.simulate(2)}`;
     }

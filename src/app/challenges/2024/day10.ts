@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Point } from '../../models/point';
 
 export class year2024day10 extends day {
+  override title = "Hoof It";
   map: number[][] = [];
 
   override preChallenge(): void {

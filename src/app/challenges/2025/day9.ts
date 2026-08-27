@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { Point } from '../../models/point';
 
 export class year2025day9 extends day {
+  override title = "Movie Theater";
   redTiles: Point[] = [];
   redTilesSet!: Set<string>;
   edgeTiles!: Set<string>;

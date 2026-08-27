@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2022day3 extends day {
+  override title = "Rucksack Reorganization";
   letters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   override part1(): string {

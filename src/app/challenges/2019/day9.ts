@@ -2,6 +2,7 @@ import { day } from '../../helpers/day';
 import { ProgramExecutor } from '../../helpers/intcode/program-executor';
 
 export class year2019day9 extends day {
+  override title = "Sensor Boost";
   private text = '';
 
   override preChallenge(): void {

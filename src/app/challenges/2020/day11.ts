@@ -2,6 +2,7 @@ import { day } from "../../helpers/day";
 import { Point } from "../../models/point";
 
 export class year2020day11 extends day {
+  override title = "Seating System";
     private grid:string[][] = [];
   private readonly DIRECTIONS:Point[] = [
     {x: -1, y: -1},

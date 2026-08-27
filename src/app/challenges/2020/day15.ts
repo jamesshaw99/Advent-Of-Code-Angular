@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2020day15 extends day {
+  override title = "Rambunctious Recitation";
     private lastNumber = 0;
     private turnNumber = 0;
     private occurrences = new Map<number, [number | undefined, number]>();

@@ -1,6 +1,7 @@
 import { day } from '../../helpers/day';
 
 export class year2019day1 extends day {
+  override title = "The Tyranny of the Rocket Equation";
   private list!: number[];
 
   override preChallenge(): void {

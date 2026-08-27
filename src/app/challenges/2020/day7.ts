@@ -6,6 +6,7 @@ interface BagRule {
 }
 
 export class year2020day7 extends day {
+  override title = "Handy Haversacks";
 private bagRules = new Map<string, BagRule>();
 
   override preChallenge(): void {

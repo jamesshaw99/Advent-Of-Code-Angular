@@ -1,6 +1,7 @@
 import { day } from "../../helpers/day";
 
 export class year2022day6 extends day {
+  override title = "Tuning Trouble";
     buffer = '';
 
     override preChallenge(): void {

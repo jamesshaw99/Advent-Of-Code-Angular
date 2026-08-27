@@ -22,6 +22,7 @@ const CART_TRACK: Record<string, string> = { '^': '|', v: '|', '<': '-', '>': '-
 const CART_FACING: Record<string, Facing> = { '^': 'up', v: 'down', '<': 'left', '>': 'right' };
 
 export class year2018day13 extends day {
+  override title = "Mine Cart Madness";
   private tracks = new Map<string, string>();
   private carts: Cart[] = [];
 

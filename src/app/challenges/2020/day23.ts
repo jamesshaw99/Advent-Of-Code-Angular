@@ -2,6 +2,7 @@ import { CupCircle } from "../../helpers/CupCircle";
 import { day } from "../../helpers/day";
 
 export class year2020day23 extends day {
+  override title = "Crab Cups";
   private initialCups: number[] = [];
 
   override preChallenge(): void {
