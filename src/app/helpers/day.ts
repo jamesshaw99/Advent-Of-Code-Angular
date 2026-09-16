@@ -3,6 +3,14 @@ export class day {
   input: string[] = [];
   title = '';
 
+  /**
+   * Set by a challenge that wants a pool of `md5-mining.worker.ts` ports available via
+   * {@link import('./miningPortsRegistry').getMiningPorts} while it runs (see
+   * `ParallelMd5Miner`). `RunnerService` reads this before dispatching the challenge to decide
+   * whether to spin up the pool.
+   */
+  usesParallelMining = false;
+
   async run(input: string[]): Promise<{ part1: string; part2: string; timePart1: number; timePart2: number }> {
     this.input = input;
     this.preChallenge();

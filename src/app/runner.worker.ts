@@ -1,7 +1,8 @@
 import { challengesByYear } from './helpers/challenge-definitions';
+import { setMiningPorts } from './helpers/miningPortsRegistry';
 
 addEventListener('message', async ({ data }) => {
-  const { year, day, input } = data;
+  const { year, day, input, miningPorts } = data;
 
   try {
     const challenge = challengesByYear[year]?.[day];
@@ -10,6 +11,7 @@ addEventListener('message', async ({ data }) => {
       throw new Error(`Challenge for Year ${year}, Day ${day} not found.`);
     }
 
+    setMiningPorts(miningPorts ?? null);
     const { part1, part2, timePart1, timePart2 } = await challenge.run(input);
     postMessage({ part1, part2, timePart1, timePart2 });
   }  catch (err: unknown) {
@@ -18,5 +20,7 @@ addEventListener('message', async ({ data }) => {
     } else {
       postMessage({ error: 'An unknown error occurred in the worker' });
     }
+  } finally {
+    setMiningPorts(null);
   }
 });

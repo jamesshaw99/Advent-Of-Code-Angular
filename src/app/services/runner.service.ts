@@ -19,6 +19,7 @@ export class RunnerService {
       number,
       {
         run: (input: string[]) => Promise<ChallengeResult>;
+        usesParallelMining: boolean;
       }
     >
   > = {};
@@ -34,9 +35,35 @@ export class RunnerService {
       for (const [dayNum, instance] of Object.entries(daysForYear)) {
         this.challenges[yearInt][Number(dayNum)] = {
           run: (input: string[]) => instance.run(input),
+          usesParallelMining: instance.usesParallelMining,
         };
       }
     }
+  }
+
+  /**
+   * Spins up a pool of `md5-mining.worker.ts` instances for a challenge that opted in via
+   * `day.usesParallelMining` (2016 days 5 and 14). These must be created here, from the main
+   * thread: `new Worker(new URL(...))` doesn't resolve correctly in this project's dev build
+   * when the calling code itself lives inside another worker's bundle (see `ParallelMd5Miner`).
+   * Each pool worker gets one side of a `MessageChannel`; the other side is transferred into
+   * the challenge's own worker alongside its input, so the challenge can talk to the pool
+   * directly without going through the main thread again.
+   */
+  private createMiningPool(): { workers: Worker[]; ports: MessagePort[] } {
+    const workerCount = Math.max(1, Math.min(8, navigator.hardwareConcurrency ?? 4));
+    const workers: Worker[] = [];
+    const ports: MessagePort[] = [];
+
+    for (let i = 0; i < workerCount; i++) {
+      const worker = new Worker(new URL('../md5-mining.worker.ts', import.meta.url));
+      const channel = new MessageChannel();
+      worker.postMessage({ port: channel.port1 }, [channel.port1]);
+      workers.push(worker);
+      ports.push(channel.port2);
+    }
+
+    return { workers, ports };
   }
 
   getYears(): YearInfo[] {
@@ -115,12 +142,14 @@ export class RunnerService {
       const worker = new Worker(
         new URL('../runner.worker.ts', import.meta.url)
       );
+      const miningPool = challenge.usesParallelMining ? this.createMiningPool() : null;
       let settled = false;
 
       const timer = setTimeout(() => {
         if (settled) return;
         settled = true;
         worker.terminate();
+        miningPool?.workers.forEach(w => w.terminate());
         reject(`Day ${day} of ${year} timed out after ${timeoutMs}ms`);
       }, timeoutMs);
 
@@ -131,20 +160,30 @@ export class RunnerService {
         signal?.removeEventListener('abort', onAbort);
         fn();
         worker.terminate();
+        miningPool?.workers.forEach(w => w.terminate());
       };
 
       const onAbort = () => finish(() => reject(`Day ${day} of ${year} was cancelled`));
       signal?.addEventListener('abort', onAbort);
 
       worker.onmessage = ({ data }) => {
-        finish(() => (data.error ? reject(data.stack) : resolve(data)));
+        finish(() => {
+          if (!data.error) {
+            resolve(data);
+            return;
+          }
+          const error = new Error(data.error);
+          error.stack = data.stack ?? error.stack;
+          reject(error);
+        });
       };
       worker.onerror = (err) => {
         finish(() => reject(err));
       };
       this.inputService.loadInput(year, day).subscribe({
         next: (input) => {
-          worker.postMessage({ year, day, input });
+          const ports = miningPool?.ports ?? [];
+          worker.postMessage({ year, day, input, miningPorts: ports }, ports);
         },
         error: (err) => {
           finish(() => reject(`Input loading failed: ${err}`));
@@ -159,16 +198,20 @@ export class RunnerService {
     input: string[],
     timeoutMs = 10000
   ): Promise<ChallengeResult> {
+    const challenge = this.challenges[year]?.[day];
+
     return new Promise((resolve, reject) => {
       const worker = new Worker(
         new URL('../runner.worker.ts', import.meta.url)
       );
+      const miningPool = challenge?.usesParallelMining ? this.createMiningPool() : null;
       let settled = false;
 
       const timer = setTimeout(() => {
         if (settled) return;
         settled = true;
         worker.terminate();
+        miningPool?.workers.forEach(w => w.terminate());
         reject(`Day ${day} of ${year} timed out after ${timeoutMs}ms`);
       }, timeoutMs);
 
@@ -178,15 +221,25 @@ export class RunnerService {
         clearTimeout(timer);
         fn();
         worker.terminate();
+        miningPool?.workers.forEach(w => w.terminate());
       };
 
       worker.onmessage = ({ data }) => {
-        finish(() => (data.error ? reject(data.stack) : resolve(data)));
+        finish(() => {
+          if (!data.error) {
+            resolve(data);
+            return;
+          }
+          const error = new Error(data.error);
+          error.stack = data.stack ?? error.stack;
+          reject(error);
+        });
       };
       worker.onerror = (err) => {
         finish(() => reject(err));
       };
-      worker.postMessage({ year, day, input });
+      const ports = miningPool?.ports ?? [];
+      worker.postMessage({ year, day, input, miningPorts: ports }, ports);
     });
   }
 }

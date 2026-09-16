@@ -1,3 +1,28 @@
+import { year2016day1 } from '../challenges/2016/day1';
+import { year2016day2 } from '../challenges/2016/day2';
+import { year2016day3 } from '../challenges/2016/day3';
+import { year2016day4 } from '../challenges/2016/day4';
+import { year2016day5 } from '../challenges/2016/day5';
+import { year2016day6 } from '../challenges/2016/day6';
+import { year2016day7 } from '../challenges/2016/day7';
+import { year2016day8 } from '../challenges/2016/day8';
+import { year2016day9 } from '../challenges/2016/day9';
+import { year2016day10 } from '../challenges/2016/day10';
+import { year2016day11 } from '../challenges/2016/day11';
+import { year2016day12 } from '../challenges/2016/day12';
+import { year2016day13 } from '../challenges/2016/day13';
+import { year2016day14 } from '../challenges/2016/day14';
+import { year2016day15 } from '../challenges/2016/day15';
+import { year2016day16 } from '../challenges/2016/day16';
+import { year2016day17 } from '../challenges/2016/day17';
+import { year2016day18 } from '../challenges/2016/day18';
+import { year2016day19 } from '../challenges/2016/day19';
+import { year2016day20 } from '../challenges/2016/day20';
+import { year2016day21 } from '../challenges/2016/day21';
+import { year2016day22 } from '../challenges/2016/day22';
+import { year2016day23 } from '../challenges/2016/day23';
+import { year2016day24 } from '../challenges/2016/day24';
+import { year2016day25 } from '../challenges/2016/day25';
 import { year2017day1 } from '../challenges/2017/day1';
 import { year2017day2 } from '../challenges/2017/day2';
 import { year2017day3 } from '../challenges/2017/day3';
@@ -213,6 +238,33 @@ import { year2025day12 } from '../challenges/2025/day12';
 import { day } from './day';
 
 export const challengesByYear: Record<number, Record<number, InstanceType<typeof day>>> = {
+  2016: {
+    1: new year2016day1(),
+    2: new year2016day2(),
+    3: new year2016day3(),
+    4: new year2016day4(),
+    5: new year2016day5(),
+    6: new year2016day6(),
+    7: new year2016day7(),
+    8: new year2016day8(),
+    9: new year2016day9(),
+    10: new year2016day10(),
+    11: new year2016day11(),
+    12: new year2016day12(),
+    13: new year2016day13(),
+    14: new year2016day14(),
+    15: new year2016day15(),
+    16: new year2016day16(),
+    17: new year2016day17(),
+    18: new year2016day18(),
+    19: new year2016day19(),
+    20: new year2016day20(),
+    21: new year2016day21(),
+    22: new year2016day22(),
+    23: new year2016day23(),
+    24: new year2016day24(),
+    25: new year2016day25(),
+  },
   2017: {
     1: new year2017day1(),
     2: new year2017day2(),

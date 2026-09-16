@@ -252,11 +252,15 @@ describe('RunnerService', () => {
 
             // Assert
             expect(workerSpy).toHaveBeenCalled();
-            expect(mockWorker.postMessage).toHaveBeenCalledWith({
-                year: 2024,
-                day: 1,
-                input: ['test input'],
-            });
+            expect(mockWorker.postMessage).toHaveBeenCalledWith(
+                {
+                    year: 2024,
+                    day: 1,
+                    input: ['test input'],
+                    miningPorts: [],
+                },
+                []
+            );
             expect(result).toEqual(mockWorkerResult);
             expect(mockWorker.terminate).toHaveBeenCalled();
         });
@@ -285,6 +289,23 @@ describe('RunnerService', () => {
             // Act & Assert
             await expect(service.runChallenge(2024, 1)).rejects.toEqual('Input loading failed: Input loading error');
             expect(mockWorker.postMessage).not.toHaveBeenCalled();
+            expect(mockWorker.terminate).toHaveBeenCalled();
+        });
+
+        it('should reject with the worker-reported error message (not an undefined stack) when the challenge itself throws', async () => {
+            // Arrange
+            inputService.loadInput.mockReturnValue(of(['test input']));
+
+            setTimeout(() => {
+                if (mockWorker.onmessage) {
+                    mockWorker.onmessage({
+                        data: { error: 'Something went wrong inside the challenge' },
+                    } as MessageEvent);
+                }
+            }, 10);
+
+            // Act & Assert
+            await expect(service.runChallenge(2024, 1)).rejects.toThrow('Something went wrong inside the challenge');
             expect(mockWorker.terminate).toHaveBeenCalled();
         });
     });
