@@ -8,7 +8,7 @@ Advent of Code is an annual event where a programming puzzle is released every d
 
 The goal of this project is to demonstrate my problem-solving skills and proficiency in Angular development, while also making use of TypeScript and other modern web technologies.
 
-I have also made use of the Karma Jasmine testing framework to unit test as i go.
+I have also made use of the Vitest framework to unit test as i go.
 
 ## Original repo
 
