@@ -1,4 +1,5 @@
 import { year2026day6 } from '../day6';
+import { Point } from '../../../models/point';
 
 describe('2026 day 6', () => {
   let instance: year2026day6;
@@ -30,37 +31,37 @@ describe('2026 day 6', () => {
   });
 
   describe('place', () => {
-    it('should place light 7 using the example anchors', () => {
-      // Arrange
-      const anchors: [string, [number, number]][] = [['1', [11, 20]], ['2', [10, 22]], ['3', [12, 20]]];
+    const exampleAnchors: [string, Point][] = [
+      ['1', { x: 11, y: 20 }],
+      ['2', { x: 10, y: 22 }],
+      ['3', { x: 12, y: 20 }],
+    ];
 
+    it('should place light 7 using the example anchors', () => {
       // Act
-      const result = instance.place('7', anchors);
+      const result = instance.place('7', exampleAnchors);
 
       // Assert
-      expect(result).toEqual([12, 22]);
+      expect(result).toEqual({ x: 12, y: 22 });
     });
 
     it('should put each anchor light exactly on its target', () => {
-      // Arrange
-      const anchors: [string, [number, number]][] = [['1', [11, 20]], ['2', [10, 22]], ['3', [12, 20]]];
-
       // Act
-      const result = anchors.map(([id]) => instance.place(id, anchors));
+      const result = exampleAnchors.map(([id]) => instance.place(id, exampleAnchors));
 
       // Assert
-      expect(result).toEqual([[11, 20], [10, 22], [12, 20]]);
+      expect(result).toEqual(exampleAnchors.map(([, target]) => target));
     });
 
     it('should handle a grid that is scaled and turned at an angle', () => {
       // Arrange
-      const anchors: [string, [number, number]][] = [['4', [0, 0]], ['2', [4, 6]], ['3', [6, -4]]];
+      const anchors: [string, Point][] = [['4', { x: 0, y: 0 }], ['2', { x: 4, y: 6 }], ['3', { x: 6, y: -4 }]];
 
       // Act
       const result = instance.place('7', anchors);
 
       // Assert
-      expect(result).toEqual([10, 2]);
+      expect(result).toEqual({ x: 10, y: 2 });
     });
   });
 
@@ -70,12 +71,12 @@ describe('2026 day 6', () => {
       const result = instance.gridCoordinates();
 
       // Assert
-      const [x6, y6] = result.get('6')!;
+      const middle = result.get('6')!;
       for (const neighbour of instance.wires.get('6')!) {
-        const [x, y] = result.get(neighbour)!;
-        expect(Math.abs(x - x6) + Math.abs(y - y6)).toBe(1);
+        const { x, y } = result.get(neighbour)!;
+        expect(Math.abs(x - middle.x) + Math.abs(y - middle.y)).toBe(1);
       }
-      expect(result.get('6')).toEqual([1, 1]);
+      expect(middle).toEqual({ x: 1, y: 1 });
     });
   });
 

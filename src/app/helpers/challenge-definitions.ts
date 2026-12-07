@@ -241,6 +241,7 @@ import { year2026day3 } from '../challenges/2026/day3';
 import { year2026day4 } from '../challenges/2026/day4';
 import { year2026day5 } from '../challenges/2026/day5';
 import { year2026day6 } from '../challenges/2026/day6';
+import { year2026day7 } from '../challenges/2026/day7';
 import { day } from './day';
 
 export const challengesByYear: Record<number, Record<number, InstanceType<typeof day>>> = {
@@ -508,5 +509,6 @@ export const challengesByYear: Record<number, Record<number, InstanceType<typeof
     4: new year2026day4(),
     5: new year2026day5(),
     6: new year2026day6(),
+    7: new year2026day7(),
   },
 };

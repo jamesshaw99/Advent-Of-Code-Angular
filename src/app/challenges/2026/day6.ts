@@ -1,14 +1,13 @@
 import { day } from '../../helpers/day';
 import { bfs } from '../../helpers/graphSearch';
-
-export type Point = [number, number];
+import { Point } from '../../models/point';
 
 export class year2026day6 extends day {
   override title = 'Obscured Airfield';
   readonly ANCHORS: [string, Point][] = [
-    ['1', [47, 30]],
-    ['2', [29, 59]],
-    ['3', [56, 35]],
+    ['1', { x: 47, y: 30 }],
+    ['2', { x: 29, y: 59 }],
+    ['3', { x: 56, y: 35 }],
   ];
   wires = new Map<string, Set<string>>();
 
@@ -27,7 +26,7 @@ export class year2026day6 extends day {
   }
 
   override part2(): string {
-    const [x, y] = this.place('2026', this.ANCHORS);
+    const { x, y } = this.place('2026', this.ANCHORS);
     return `Light 2026 sits at ${x},${y}`;
   }
 
@@ -51,11 +50,6 @@ export class year2026day6 extends day {
     return new Map([...visited].map(([light, { distance }]) => [light, distance]));
   }
 
-  /**
-   * In an n×n grid the corners are the only lights with exactly two wires, and the middle light
-   * is the only one exactly n - 1 steps from every corner. A breadth-first search from each
-   * corner gives those distances, so the middle is found in time linear in the number of lights.
-   */
   middleLight(): string {
     if (this.wires.size === 1) {
       return [...this.wires.keys()][0];
@@ -74,11 +68,6 @@ export class year2026day6 extends day {
     throw new Error('No light sits exactly in the middle of the grid');
   }
 
-  /**
-   * Gives every light a column and row in one fixed orientation. With corner `a` at (0, 0) and a
-   * neighbouring corner `b` at (side - 1, 0), a light at (x, y) is x + y steps from `a` and
-   * (side - 1 - x) + y steps from `b`, so both coordinates follow from those two distances.
-   */
   gridCoordinates(): Map<string, Point> {
     const side = Math.round(Math.sqrt(this.wires.size));
     const edge = side - 1;
@@ -91,42 +80,36 @@ export class year2026day6 extends day {
     for (const light of this.wires.keys()) {
       const a = fromA.get(light)!;
       const b = fromB.get(light)!;
-      coordinates.set(light, [(a - b + edge) / 2, (a + b - edge) / 2]);
+      coordinates.set(light, { x: (a - b + edge) / 2, y: (a + b - edge) / 2 });
     }
     return coordinates;
   }
 
-  /**
-   * Any flip, rotation, scale and shift of the grid is a linear map plus an offset, and three
-   * anchor lights that are not in a line fix that map exactly, so it absorbs whichever
-   * orientation `gridCoordinates` happened to pick. Writing the light's grid offset from the
-   * first anchor in terms of the other two anchors' offsets (Cramer's rule) keeps everything in
-   * integers until one final division by the determinant.
-   */
   place(light: string, anchors: [string, Point][]): Point {
     const grid = this.gridCoordinates();
     const [[id0, target0], [id1, target1], [id2, target2]] = anchors;
     const origin = grid.get(id0)!;
     const offset = (id: string): Point => {
-      const [x, y] = grid.get(id)!;
-      return [x - origin[0], y - origin[1]];
+      const { x, y } = grid.get(id)!;
+      return { x: x - origin.x, y: y - origin.y };
     };
 
-    const [ax, ay] = offset(id1);
-    const [bx, by] = offset(id2);
-    const [wx, wy] = offset(light);
-    const determinant = ax * by - ay * bx;
+    const a = offset(id1);
+    const b = offset(id2);
+    const w = offset(light);
+    const determinant = a.x * b.y - a.y * b.x;
     if (determinant === 0) {
       throw new Error('The anchor lights are in a line, so they do not fix the orientation');
     }
 
-    const alongA = by * wx - bx * wy;
-    const alongB = ax * wy - ay * wx;
-    const towardsA: Point = [target1[0] - target0[0], target1[1] - target0[1]];
-    const towardsB: Point = [target2[0] - target0[0], target2[1] - target0[1]];
+    const alongA = b.y * w.x - b.x * w.y;
+    const alongB = a.x * w.y - a.y * w.x;
+    const towardsA: Point = { x: target1.x - target0.x, y: target1.y - target0.y };
+    const towardsB: Point = { x: target2.x - target0.x, y: target2.y - target0.y };
 
-    return [0, 1].map(axis =>
-      target0[axis] + (alongA * towardsA[axis] + alongB * towardsB[axis]) / determinant
-    ) as Point;
+    return {
+      x: target0.x + (alongA * towardsA.x + alongB * towardsB.x) / determinant,
+      y: target0.y + (alongA * towardsA.y + alongB * towardsB.y) / determinant,
+    };
   }
 }

@@ -17,14 +17,7 @@ export class year2026day4 extends day {
   override part2(): string {
     return `The single barcode needs ${this.minimumInstructions(this.barcodes.join(''))} instructions`;
   }
-
-  /**
-   * The printer repeats its instructions, so a barcode can be printed from `period` instructions
-   * exactly when every position with the same index modulo `period` agrees on its known colour.
-   * Periods are tried from 1 upwards; the barcode's full length always works. Only the known
-   * positions are checked, and one slot buffer is shared across periods by stamping each slot
-   * with the period that last wrote it, so a clash ends a period's check without any reset cost.
-   */
+  
   minimumInstructions(barcode: string): number {
     const knownIndexes: number[] = [];
     const knownColours: string[] = [];

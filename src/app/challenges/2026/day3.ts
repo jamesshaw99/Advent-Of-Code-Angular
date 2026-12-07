@@ -38,13 +38,6 @@ export class year2026day3 extends day {
     return inBounds(row, col, this.rows, this.cols) && this.isTree(row, col);
   }
 
-  /**
-   * Walking a square's corners in order gives four edge vectors, each the previous one turned
-   * 90 degrees, and exactly one of them points right and not up (`dCol > 0`, `dRow >= 0`).
-   * So every pair of trees joined by such a vector is taken as that one edge, and the square is
-   * completed by turning the vector to find the other two corners. This counts each square
-   * exactly once, in O(trees²).
-   */
   countRotatedSquares(): number {
     const positions: [number, number][] = [];
     for (let row = 0; row < this.rows; row++) {
