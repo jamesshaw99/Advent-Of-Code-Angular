@@ -1,4 +1,5 @@
 import { day } from '../../helpers/day';
+import { countOccurrences } from '../../helpers/collections';
 
 interface Claim {
   id: number;
@@ -51,17 +52,16 @@ export class year2018day3 extends day {
   }
 
   private buildOverlapCounts(): Map<string, number> {
-    const counts = new Map<string, number>();
+    return countOccurrences(this.claimedCells());
+  }
 
+  private *claimedCells(): Generator<string> {
     for (const claim of this.claims) {
       for (let x = claim.x; x < claim.x + claim.width; x++) {
         for (let y = claim.y; y < claim.y + claim.height; y++) {
-          const key = `${x},${y}`;
-          counts.set(key, (counts.get(key) ?? 0) + 1);
+          yield `${x},${y}`;
         }
       }
     }
-
-    return counts;
   }
 }

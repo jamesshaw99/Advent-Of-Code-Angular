@@ -1,4 +1,5 @@
 import { day } from '../../helpers/day';
+import { countOccurrences } from '../../helpers/collections';
 
 interface Program {
   name: string;
@@ -69,8 +70,7 @@ export class year2017day7 extends day {
     for (;;) {
       const program = programs.get(current)!;
       const childWeights = program.children.map(child => totalWeight(child));
-      const counts = new Map<number, number>();
-      childWeights.forEach(weight => counts.set(weight, (counts.get(weight) ?? 0) + 1));
+      const counts = countOccurrences(childWeights);
 
       if (counts.size <= 1) {
         return program.weight + (targetTotalWeight - totalWeight(current));

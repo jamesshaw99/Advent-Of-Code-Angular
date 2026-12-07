@@ -93,6 +93,10 @@ app.get("/scrape/:year/:day", async (req, res) => {
     writeCachedDescription(year, day, data);
     res.json(data);
   } catch (error) {
+    if (error instanceof LoginPageError) {
+      res.status(401).send(error.message);
+      return;
+    }
     res.status(500).send(`Error scraping challenge data: ${error}`);
   }
 });

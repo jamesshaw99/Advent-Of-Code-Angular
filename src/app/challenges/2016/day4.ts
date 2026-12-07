@@ -1,4 +1,5 @@
 import { day } from '../../helpers/day';
+import { countOccurrences } from '../../helpers/collections';
 
 interface Room {
   encryptedName: string;
@@ -16,14 +17,7 @@ function parseRoom(line: string): Room {
  * excluded), ties broken alphabetically, ordered by descending frequency.
  */
 function computeChecksum(encryptedName: string): string {
-  const counts = new Map<string, number>();
-  for (const char of encryptedName) {
-    if (char !== '-') {
-      counts.set(char, (counts.get(char) ?? 0) + 1);
-    }
-  }
-
-  return [...counts.entries()]
+  return [...countOccurrences(encryptedName.replaceAll('-', '')).entries()]
     .sort(([letterA, countA], [letterB, countB]) => countB - countA || letterA.localeCompare(letterB))
     .slice(0, 5)
     .map(([letter]) => letter)

@@ -1,4 +1,5 @@
 import { day } from "../../helpers/day";
+import { countOccurrences } from "../../helpers/collections";
 import { add3, Point3 } from "../../helpers/vector3";
 
 interface Particle {
@@ -33,16 +34,11 @@ export class year2017day20 extends day {
                 return { position, velocity, acceleration: particle.acceleration };
             });
 
-            const positionCounts = new Map<string, number>();
-            for (const particle of particles) {
-                const key = `${particle.position.x},${particle.position.y},${particle.position.z}`;
-                positionCounts.set(key, (positionCounts.get(key) ?? 0) + 1);
-            }
+            const positionKey = (particle: Particle) =>
+                `${particle.position.x},${particle.position.y},${particle.position.z}`;
+            const positionCounts = countOccurrences(particles.map(positionKey));
 
-            particles = particles.filter(particle => {
-                const key = `${particle.position.x},${particle.position.y},${particle.position.z}`;
-                return positionCounts.get(key) === 1;
-            });
+            particles = particles.filter(particle => positionCounts.get(positionKey(particle)) === 1);
         }
 
         return `Particles remaining after collisions: ${particles.length}`;

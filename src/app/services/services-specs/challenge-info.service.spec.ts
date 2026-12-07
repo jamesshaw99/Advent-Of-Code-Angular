@@ -81,19 +81,56 @@ describe('ChallengeInfoService', () => {
             req.flush(mockResponse);
         });
 
-        it('should handle error when fetching challenge info', () => {
+        it('should return a fallback with an error message when fetching challenge info fails', () => {
             // Arrange
-            const defaultResponse = new ChallengeInfo('No data found', '', '');
+            let result: ChallengeInfo | undefined;
 
             // Act
-            service.getChallengeInfo(2024, 1).subscribe((data) => {
-                // Assert
-                expect(data).toEqual(defaultResponse);
-            });
-
+            service.getChallengeInfo(2024, 1).subscribe((data) => (result = data));
             const req = httpMock.expectOne('http://localhost:3000/scrape/2024/1');
-            expect(req.request.method).toBe('GET');
             req.flush('Error', { status: 500, statusText: 'Server Error' });
+
+            // Assert
+            expect(req.request.method).toBe('GET');
+            expect(result).toEqual(new ChallengeInfo('No data found', '', '', "Couldn't load the puzzle description (HTTP 500)."));
+        });
+
+        it('should report an expired AoC session when the backend returns 401', () => {
+            // Arrange
+            let result: ChallengeInfo | undefined;
+
+            // Act
+            service.getChallengeInfo(2024, 1).subscribe((data) => (result = data));
+            httpMock.expectOne('http://localhost:3000/scrape/2024/1')
+                .flush('expired', { status: 401, statusText: 'Unauthorized' });
+
+            // Assert
+            expect(result?.error).toBe('Your AoC session has expired. Update SESSION_KEY in .env and restart the backend.');
+        });
+
+        it('should report an unreachable backend when the request never connects', () => {
+            // Arrange
+            let result: ChallengeInfo | undefined;
+
+            // Act
+            service.getChallengeInfo(2024, 1).subscribe((data) => (result = data));
+            httpMock.expectOne('http://localhost:3000/scrape/2024/1').error(new ProgressEvent('error'), { status: 0 });
+
+            // Assert
+            expect(result?.error).toBe("Can't reach the backend on localhost:3000. Is it running?");
+        });
+
+        it('should not cache a description that has no part 2 yet', () => {
+            // Arrange
+            const partOneOnly = new ChallengeInfo('Challenge 1', 'Part 1', '');
+            service.getChallengeInfo(2024, 1).subscribe();
+            httpMock.expectOne('http://localhost:3000/scrape/2024/1').flush(partOneOnly);
+
+            // Act
+            service.getChallengeInfo(2024, 1).subscribe();
+
+            // Assert
+            httpMock.expectOne('http://localhost:3000/scrape/2024/1').flush(partOneOnly);
         });
     });
 

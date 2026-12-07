@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { catchError, Observable, of, tap } from 'rxjs';
 import { ChallengeInfo } from '../models/ChallengeInfo';
@@ -22,11 +22,21 @@ export class ChallengeInfoService {
       return of(cached);
     }
     return this.fetchAndCache(year, day).pipe(
-      catchError((error) => {
+      catchError((error: HttpErrorResponse) => {
         console.error(error);
-        return of(new ChallengeInfo());
+        return of(new ChallengeInfo('No data found', '', '', this.describeError(error)));
       })
     );
+  }
+
+  describeError(error: HttpErrorResponse): string {
+    if (error.status === 401) {
+      return 'Your AoC session has expired. Update SESSION_KEY in .env and restart the backend.';
+    }
+    if (error.status === 0) {
+      return "Can't reach the backend on localhost:3000. Is it running?";
+    }
+    return `Couldn't load the puzzle description (HTTP ${error.status}).`;
   }
 
   getKnownTitle(year: number, day: number): string | null {
@@ -38,6 +48,9 @@ export class ChallengeInfoService {
       .get<ChallengeInfo>(`http://localhost:3000/scrape/${year}/${day}`)
       .pipe(
         tap((data) => {
+          if (!data.part2Description) {
+            return;
+          }
           if (!this.challengeInfo[year]) {
             this.challengeInfo[year] = {};
           }

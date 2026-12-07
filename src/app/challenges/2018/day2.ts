@@ -1,4 +1,5 @@
 import { day } from '../../helpers/day';
+import { countOccurrences } from '../../helpers/collections';
 
 export class year2018day2 extends day {
   override title = "Inventory Management System";
@@ -13,10 +14,7 @@ export class year2018day2 extends day {
     let threes = 0;
 
     for (const id of this.ids) {
-      const counts = new Map<string, number>();
-      for (const char of id) {
-        counts.set(char, (counts.get(char) ?? 0) + 1);
-      }
+      const counts = countOccurrences(id);
 
       if ([...counts.values()].includes(2)) {
         twos++;

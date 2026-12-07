@@ -165,6 +165,40 @@ describe('DayComponent', () => {
         });
     });
 
+    describe('fetch notice', () => {
+        async function renderWith(challengeInfo: ChallengeDescription) {
+            mockChallengeInfoService.getChallengeInfo.mockReturnValue(of(challengeInfo));
+            mockRunnerService.runChallenge.mockResolvedValue({ part1: 'a', part2: 'b', timePart1: 0, timePart2: 0 });
+            fixture.detectChanges();
+            mockParams.next({ year: 2026, day: 1 });
+            await flushPromises();
+            fixture.detectChanges();
+            return fixture.nativeElement.querySelector('.fetch-notice') as HTMLElement | null;
+        }
+
+        it('should show the error when the description could not be fetched', async () => {
+            // Arrange
+            const challengeInfo = { title: 'No data found', part1Description: '', part2Description: '', error: 'Your AoC session has expired.' };
+
+            // Act
+            const notice = await renderWith(challengeInfo);
+
+            // Assert
+            expect(notice?.textContent?.trim()).toBe('Your AoC session has expired.');
+        });
+
+        it('should not show a notice when the description loaded', async () => {
+            // Arrange
+            const challengeInfo = { title: 'Day 1', part1Description: '<p>one</p>', part2Description: '<p>two</p>' };
+
+            // Act
+            const notice = await renderWith(challengeInfo);
+
+            // Assert
+            expect(notice).toBeNull();
+        });
+    });
+
     describe('goBack', () => {
         it('should navigate back to the current year view on goBack', async () => {
             // Arrange

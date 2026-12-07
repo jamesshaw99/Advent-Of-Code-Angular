@@ -1,5 +1,5 @@
 const puppeteer = require("puppeteer");
-const { AOC_USER_AGENT } = require("./aoc-client");
+const { AOC_USER_AGENT, LoginPageError } = require("./aoc-client");
 
 async function scrapeChallengeData(year, day) {
   const browser = await puppeteer.launch();
@@ -24,7 +24,9 @@ async function scrapeChallengeData(year, day) {
 
   await page.waitForSelector(".day-desc");
 
-  const challengeData = await page.evaluate(() => {
+  const { loggedIn, ...challengeData } = await page.evaluate(() => {
+    const loggedIn = !!document.querySelector("header .user");
+
     const title = document
       .querySelector("h2")
       .innerText.replaceAll("---", "")
@@ -52,6 +54,7 @@ async function scrapeChallengeData(year, day) {
     }
 
     return {
+      loggedIn,
       title,
       part1Description: part1Description.innerHTML,
       part2Description: part2Description,
@@ -59,6 +62,11 @@ async function scrapeChallengeData(year, day) {
   });
 
   await browser.close();
+
+  if (!loggedIn) {
+    throw new LoginPageError("AoC session is invalid or expired — check SESSION_KEY");
+  }
+
   return challengeData;
 }
 

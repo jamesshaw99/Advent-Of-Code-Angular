@@ -235,6 +235,12 @@ import { year2025day9 } from '../challenges/2025/day9';
 import { year2025day10 } from '../challenges/2025/day10';
 import { year2025day11 } from '../challenges/2025/day11';
 import { year2025day12 } from '../challenges/2025/day12';
+import { year2026day1 } from '../challenges/2026/day1';
+import { year2026day2 } from '../challenges/2026/day2';
+import { year2026day3 } from '../challenges/2026/day3';
+import { year2026day4 } from '../challenges/2026/day4';
+import { year2026day5 } from '../challenges/2026/day5';
+import { year2026day6 } from '../challenges/2026/day6';
 import { day } from './day';
 
 export const challengesByYear: Record<number, Record<number, InstanceType<typeof day>>> = {
@@ -494,5 +500,13 @@ export const challengesByYear: Record<number, Record<number, InstanceType<typeof
     10: new year2025day10(),
     11: new year2025day11(),
     12: new year2025day12(),
+  },
+  2026: {
+    1: new year2026day1(),
+    2: new year2026day2(),
+    3: new year2026day3(),
+    4: new year2026day4(),
+    5: new year2026day5(),
+    6: new year2026day6(),
   },
 };
