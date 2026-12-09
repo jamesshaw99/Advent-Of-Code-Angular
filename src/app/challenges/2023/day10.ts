@@ -1,7 +1,23 @@
 import { day } from '../../helpers/day';
+import { inBounds } from '../../helpers/grid';
+import {
+  oppositeOpening,
+  PIPE_DIRECTIONS,
+  PIPE_DOWN,
+  PIPE_LEFT,
+  PIPE_RIGHT,
+  PIPE_UP,
+  pipeOpenings,
+} from '../../helpers/pipes';
 
 export class year2023day10 extends day {
   override title = "Pipe Maze";
+  readonly MOVE_SIDES: Readonly<Record<number, (typeof PIPE_DIRECTIONS)[number]>> = {
+    1: PIPE_DIRECTIONS[0],
+    2: PIPE_DIRECTIONS[2],
+    3: PIPE_DIRECTIONS[3],
+    4: PIPE_DIRECTIONS[1],
+  };
   grid: string[][] = [];
   visited: boolean[][] = [];
 
@@ -134,33 +150,20 @@ export class year2023day10 extends day {
       return false;
     }
 
-    const currentCell = this.grid[row][col];
-    let neighbourCell;
-
-    switch (dir) {
-      case 1:
-        neighbourCell = row - 1 >= 0 ? this.grid[row - 1][col] : '.';
-        return (
-          'S|JL'.indexOf(currentCell) >= 0 && '|F7'.indexOf(neighbourCell) >= 0
-        );
-      case 2:
-        neighbourCell = row + 1 < numRows ? this.grid[row + 1][col] : '.';
-        return (
-          'S|F7'.indexOf(currentCell) >= 0 && '|LJ'.indexOf(neighbourCell) >= 0
-        );
-      case 3:
-        neighbourCell = col - 1 >= 0 ? this.grid[row][col - 1] : '.';
-        return (
-          'S-7J'.indexOf(currentCell) >= 0 && '-LF'.indexOf(neighbourCell) >= 0
-        );
-      case 4:
-        neighbourCell = col + 1 < numCols ? this.grid[row][col + 1] : '.';
-        return (
-          'S-LF'.indexOf(currentCell) >= 0 && '-7J'.indexOf(neighbourCell) >= 0
-        );
-      default:
-        return false;
+    const side = this.MOVE_SIDES[dir];
+    if (side === undefined) {
+      return false;
     }
+
+    const currentCell = this.grid[row][col];
+    const currentOpenings = currentCell === 'S' ? PIPE_UP | PIPE_RIGHT | PIPE_DOWN | PIPE_LEFT : pipeOpenings(currentCell);
+    const neighbourRow = row + side.dRow;
+    const neighbourCol = col + side.dCol;
+    const neighbourCell = inBounds(neighbourRow, neighbourCol, numRows, numCols)
+      ? this.grid[neighbourRow][neighbourCol]
+      : '.';
+
+    return (currentOpenings & side.bit) !== 0 && (pipeOpenings(neighbourCell) & oppositeOpening(side.bit)) !== 0;
   }
 
   countEnclosedTiles(): number {
